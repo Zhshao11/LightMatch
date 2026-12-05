@@ -1,0 +1,30 @@
+{
+  "server_source": "/mnt/sda/zhushihao/registration_benchmark_os8044_v1/third_party/EfficientLoFTR",
+  "repository_state": "no .git present; cannot independently verify clean/dirty state or commit",
+  "snapshot_declares": {
+    "url": "https://codeload.github.com/zju3dv/EfficientLoFTR/zip/refs/heads/main",
+    "sha256": "6b52a9d7eee7b88b01d0dd0b335c56fcbccb3b22d983a674636249ea166b3e42",
+    "commit": "07e9c1401e71e9c556b1fda9d86d060af36ba176"
+  },
+  "observed_at": "2026-12-05T13:50:54.779668+00:00",
+  "source_file_sha256": {
+    "src/loftr/backbone/__init__.py": "0e24e530ff59f510a09e4b2cb95c4d329148f6c0351a049dd8c8c6353bc34016",
+    "src/loftr/backbone/backbone.py": "a5ea39eab7f0b9769ba72b06d6474eb30af65d6214e26e61fdb36e1a881d9555",
+    "src/loftr/backbone/repvgg.py": "41f7281587bfe666c675676dfd76c7fc001e9d64c7583d476dbff05cc8d26115",
+    "src/loftr/loftr.py": "35d7e3b422bc21250525e104d609db5f206a80e961c52915a70be921c7024316",
+    "src/loftr/loftr_module/fine_preprocess.py": "9893f2e39ef3f67386a779ff2a7eba4663582ed2d0c20bb6ec1127e7bc6da722",
+    "src/loftr/loftr_module/transformer.py": "c30666acf43fc68fbf52d1b090c733b89e15ee0e690879b3d8facb2fe6149174",
+    "src/loftr/utils/coarse_matching.py": "e0bbe86d9883ed208c55a81611696c8f89f1464ae46a7872e236b424cbce8064",
+    "src/loftr/utils/fine_matching.py": "6ce4bc3bce790201387b60dc61bbb37e2ca87809a764594fcb37853570c274c1",
+    "src/loftr/utils/supervision.py": "c24294434916652fa0e69393995d8ba25bf3b8f367b0a78e30562557ec14aa2a",
+    "src/config/default.py": "f6012a217365f2d4a8b0cdb3893aa80e3edb1ea4d8c44dbcefdb80dee46fbd1a",
+    "src/losses/loftr_loss.py": "e0556459870b3be269d1a0675adae6c2c8c5b0c6081ce958ea931bd9c7baccb5",
+    "LICENSE": "8efca11dbcac37a13b1869cbe69ff986805ed87c4cb8881f8b732d698e3e1cc5"
+  },
+  "reused": {
+    "src/loftr/backbone/repvgg.py": "src/lightmatch/models/backbone/repvgg.py"
+  },
+  "weight_reuse": false,
+  "initialization": "random_pytorch_default",
+  "weight_sources": "No checkpoint loaded or downloaded. Historical training weights not inspected or certified."
+}

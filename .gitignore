@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.local/
+*.pt
+*.pth
+*.ckpt
+*.npz
+.env
+configs/*local*
+outputs/**/checkpoints/
+outputs/foundation_v0/DELIVERY.json
+._*
+.DS_Store

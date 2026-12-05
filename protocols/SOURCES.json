@@ -1,0 +1,73 @@
+[
+  {
+    "source": "/Users/shihao/Documents/ChatGPT/研究内容一（重构）/outputs/module_validation_protocol_20261204_v3/OSdataset_256模块验证配置_v3.json",
+    "snapshot": "protocols/module_v3.json",
+    "sha256": "dca2457eb0fc0324eb6fc729dd6eb3286a59cf51523cc6c874c9dcd05131a259",
+    "copied_at": "2026-12-05T13:39:01.614424+00:00"
+  },
+  {
+    "source": "/Users/shihao/Documents/ChatGPT/实验对比/outputs/八项指标独立实现/八项指标计算协议与独立实现.md",
+    "snapshot": "protocols/eight_metrics_zh.md",
+    "sha256": "d0520bfe4cefb4e0308fcc09fe8e7f0ee2c24978cbee90771665c57a3d93aa89",
+    "copied_at": "2026-12-05T13:39:01.614765+00:00"
+  },
+  {
+    "source": "/Users/shihao/Documents/ChatGPT/实验对比/outputs/八项指标独立实现/registration_metrics.py",
+    "snapshot": "src/lightmatch/evaluation/registration_metrics.py",
+    "sha256": "f8d39e34579a7b39f8cd9946813a4e81e9a18ecaa1e126255556ee2edf5c7b7d",
+    "copied_at": "2026-12-05T13:39:01.615014+00:00"
+  },
+  {
+    "source": "/Users/shihao/Documents/ChatGPT/实验对比/outputs/八项指标独立实现_20261205.zip",
+    "sha256": "b96184acb2d7e3aa285885c698b495679a292e138d974eca3a93e5af33d7fd2b",
+    "files": [
+      "八项指标独立实现/SHA256SUMS.txt",
+      "八项指标独立实现/adapter_example.py",
+      "八项指标独立实现/evaluate_cache.py",
+      "八项指标独立实现/fixed24_samples.json",
+      "八项指标独立实现/measure_adapter.py",
+      "八项指标独立实现/registration_metrics.py",
+      "八项指标独立实现/requirements.txt",
+      "八项指标独立实现/verification_cli.json",
+      "八项指标独立实现/verification_cpu.json",
+      "八项指标独立实现/verification_gpu.json",
+      "八项指标独立实现/verify_implementation.py",
+      "八项指标独立实现/八项指标计算协议与独立实现.md"
+    ]
+  },
+  {
+    "source": "/mnt/sda/zhushihao/b0_b3_no_teacher_module_v3_20261205/artifacts/candidate_module_v3_20261204/frozen/subsets/evaluation_instances.json",
+    "snapshot": "protocols/subsets/evaluation_instances.json",
+    "sha256": "e3c5236773bd00295e3bddbe70d5ec71dbd853859f688bfeea5a6296557a791b",
+    "copied_at": "2026-12-05T13:50:54.779668+00:00",
+    "filesystem": "zzvr; metadata only via ssh tar"
+  },
+  {
+    "source": "/mnt/sda/zhushihao/b0_b3_no_teacher_module_v3_20261205/artifacts/candidate_module_v3_20261204/frozen/subsets/freeze.json",
+    "snapshot": "protocols/subsets/freeze.json",
+    "sha256": "ffdf961886b06ba422396b83d08ed4379a489e8b4439173a12124758f8214a7f",
+    "copied_at": "2026-12-05T13:50:54.779668+00:00",
+    "filesystem": "zzvr; metadata only via ssh tar"
+  },
+  {
+    "source": "/mnt/sda/zhushihao/b0_b3_no_teacher_module_v3_20261205/artifacts/candidate_module_v3_20261204/frozen/subsets/groups.json",
+    "snapshot": "protocols/subsets/groups.json",
+    "sha256": "eede721cb2846ee9ac06f51573ecd5ba4e3314f6d2e33a5797b103cefd566407",
+    "copied_at": "2026-12-05T13:50:54.779668+00:00",
+    "filesystem": "zzvr; metadata only via ssh tar"
+  },
+  {
+    "source": "/mnt/sda/zhushihao/b0_b3_no_teacher_module_v3_20261205/artifacts/candidate_module_v3_20261204/frozen/subsets/membership.json",
+    "snapshot": "protocols/subsets/membership.json",
+    "sha256": "14c5ce1fd51af383f3fdd6f98959306d8e28556b580408108e3dce19d186a73a",
+    "copied_at": "2026-12-05T13:50:54.779668+00:00",
+    "filesystem": "zzvr; metadata only via ssh tar"
+  },
+  {
+    "source": "/mnt/sda/zhushihao/b0_b3_no_teacher_module_v3_20261205/artifacts/candidate_module_v3_20261204/frozen/subsets/subset_plan.json",
+    "snapshot": "protocols/subsets/subset_plan.json",
+    "sha256": "bf4e348286402c65069c89b878c81aec7e9d6342304b2013589cbf12c2ac8b16",
+    "copied_at": "2026-12-05T13:50:54.779668+00:00",
+    "filesystem": "zzvr; metadata only via ssh tar"
+  }
+]

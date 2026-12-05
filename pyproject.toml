@@ -1,0 +1,11 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "lightmatch"
+version = "0.0.1"
+description = "Auditable dual-resolution optical-SAR matching reference"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.2", "numpy>=1.24", "opencv-python>=4.8", "loguru>=0.5"]
+[tool.setuptools.packages.find]
+where = ["src"]
