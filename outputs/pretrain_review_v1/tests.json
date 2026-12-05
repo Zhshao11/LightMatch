@@ -1,0 +1,40 @@
+{
+  "tests": 29,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "seconds": 2.550307867000811,
+  "identity": {
+    "code_commit": "f710770ffea478fc7893f08fe39e08fb9d3648d7",
+    "source_tree_sha256": "3aa6814076d810428c3f21e52a7f7d325622cd603356768fe29b939d5fb654a1",
+    "protocol_sha256": "dca2457eb0fc0324eb6fc729dd6eb3286a59cf51523cc6c874c9dcd05131a259",
+    "config_sha256": "2109efce845b8949f7eeee05066b17e01eee53ec04c1b6778801461570162885",
+    "data_identity": "synthetic_and_manifest_metadata_only",
+    "weights_state_sha256": "0731e4faabc5bc07098a93a0af9aa10927dcf49e674743de0bdc810b5afcb17c",
+    "git_dirty": true
+  },
+  "synthetic_optimizer_steps": 5,
+  "optimizer_step_log": [
+    {
+      "test": "test_foundation.Foundation.test_07_gradients_and_one_update",
+      "index": 1
+    },
+    {
+      "test": "test_pretraining_review.PretrainingReview.test_j_full_model_accumulated_resume_is_bitwise_equal",
+      "index": 2
+    },
+    {
+      "test": "test_pretraining_review.PretrainingReview.test_j_full_model_accumulated_resume_is_bitwise_equal",
+      "index": 3
+    },
+    {
+      "test": "test_pretraining_review.PretrainingReview.test_j_full_model_accumulated_resume_is_bitwise_equal",
+      "index": 4
+    },
+    {
+      "test": "test_pretraining_review.PretrainingReview.test_j_full_model_accumulated_resume_is_bitwise_equal",
+      "index": 5
+    }
+  ],
+  "real_image_decodes": 0
+}

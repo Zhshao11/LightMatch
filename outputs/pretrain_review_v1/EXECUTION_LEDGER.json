@@ -1,0 +1,38 @@
+{
+  "scope": "pretrain_review_v1; separate from completed foundation_v0 round",
+  "synthetic_optimizer_steps_this_round": 5,
+  "step_log": [
+    {
+      "test": "test_foundation.Foundation.test_07_gradients_and_one_update",
+      "index": 1
+    },
+    {
+      "test": "test_pretraining_review.PretrainingReview.test_j_full_model_accumulated_resume_is_bitwise_equal",
+      "index": 2
+    },
+    {
+      "test": "test_pretraining_review.PretrainingReview.test_j_full_model_accumulated_resume_is_bitwise_equal",
+      "index": 3
+    },
+    {
+      "test": "test_pretraining_review.PretrainingReview.test_j_full_model_accumulated_resume_is_bitwise_equal",
+      "index": 4
+    },
+    {
+      "test": "test_pretraining_review.PretrainingReview.test_j_full_model_accumulated_resume_is_bitwise_equal",
+      "index": 5
+    }
+  ],
+  "foundation_v0_prior_round_optimizer_steps": 5,
+  "this_round_real_optimizer_steps": 0,
+  "this_round_real_image_decodes": 0,
+  "metadata_only_module_resource_audit": true,
+  "resource_track": "module_train_partition_quick8_v3",
+  "real_resource_measurements_executed": false,
+  "validation_images_decoded": 0,
+  "test_images_decoded": 0,
+  "formal_training_executed": false,
+  "hyperparameter_search": false,
+  "licenses_deferred_by_user": true,
+  "gpu_status": "blocked_no_exclusive_gpu"
+}

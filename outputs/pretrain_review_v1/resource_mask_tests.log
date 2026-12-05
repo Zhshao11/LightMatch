@@ -1,0 +1,9 @@
+test_module_eight_requires_explicit_mask_roles_and_saved_support (test_resource_masks.ResourceMasks) ... ok
+test_public_filter_support_is_not_network_input (test_resource_masks.ResourceMasks) ... ok
+test_19_module_summary_and_resource_adapter (test_foundation.Foundation) ... ok
+test_d_counterfactual_labels_do_not_affect_input_or_prediction (test_pretraining_review.PretrainingReview) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.843s
+
+OK

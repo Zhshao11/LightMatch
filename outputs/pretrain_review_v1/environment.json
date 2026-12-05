@@ -1,0 +1,13 @@
+{
+  "timestamp_utc": "2026-12-05T15:13:57.573405+00:00",
+  "host": "ubuntu",
+  "python": "3.10.20 (main, Mar 11 2026, 17:46:40) [GCC 14.3.0]",
+  "executable": "/home/zzvr/miniconda3/envs/compared/bin/python",
+  "torch": "2.11.0+cu128",
+  "numpy": "2.2.6",
+  "opencv": "5.0.0",
+  "shared_environment_modified": false,
+  "real_image_decodes": 0,
+  "formal_training": false,
+  "git_commit": "8f5e6e6a2d51525ccf89d6a40ff200be10050616"
+}

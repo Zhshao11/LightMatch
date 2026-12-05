@@ -1,0 +1,14 @@
+{
+  "cases": 3,
+  "resource_ids": [
+    "osdataset/256/train/6857",
+    "osdataset/256/train/5581",
+    "osdataset/256/train/3201",
+    "osdataset/256/train/5941",
+    "osdataset/256/train/4833",
+    "osdataset/256/train/2909",
+    "osdataset/256/train/1109",
+    "osdataset/256/train/857"
+  ],
+  "optimizer_steps": 0
+}

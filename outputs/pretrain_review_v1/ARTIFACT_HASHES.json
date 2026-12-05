@@ -1,0 +1,15 @@
+{
+  "outputs/pretrain_review_v1/EXECUTION_LEDGER.json": "a9915107bfceafbfc700aa8ccd2b67899b2cb4fbafa68006b464dc40674c2808",
+  "outputs/pretrain_review_v1/HASHES.json": "6d79fdf15bfbbad9601b0e314e63d2af1caebd88116fa491ada3e7c8a40cf76c",
+  "outputs/pretrain_review_v1/REPORT.md": "b70a5301ea8c5b24327213383a48d21e4b43010a59b938b8ea018e98fe50adbd",
+  "outputs/pretrain_review_v1/audit.log": "1db62051ce46a9dcd0510b816274ae16050f3ca77f4fc01a1d8ab66dada94e6b",
+  "outputs/pretrain_review_v1/environment.json": "d96e5fc9cebfb8bfa6c09b9ec3e7f1145b30314d6a717fc10d64d8b5893510c6",
+  "outputs/pretrain_review_v1/geometry_audit.json": "4748a313ee050bc2bb4019665922953e97215499111a8c5e8f186cb64d8fdd97",
+  "outputs/pretrain_review_v1/gpu_smoke.json": "1cd5c3b793a30686958b60ac4e8d576a206c96c06dcced884eb14897144da2ca",
+  "outputs/pretrain_review_v1/gpu_smoke.log": "1b637fa37dbdfe325f2cad66c5cfe63ea4d73692d47b98b4c2dfad0670ce71d6",
+  "outputs/pretrain_review_v1/resource_mask_tests.json": "cb8cdc29cbd1dd3e16232e695fdaf15dd6438bd5d48dfc6e15113cfc79726bb6",
+  "outputs/pretrain_review_v1/resource_mask_tests.log": "2d8dbf5a9dc80a55eaa8ebbc40d89fb248603bf6056a3f1a8a1067b43bd32966",
+  "outputs/pretrain_review_v1/resume_equivalence.json": "10b02e98c085d24fbf33e5adf09a855bc80e926d928a6b3492e6592406ac6fcb",
+  "outputs/pretrain_review_v1/tests.json": "5d4b7f9b0fa0018ebba2db6f43e741e8acacf4b11d03140c8e070d9c2d3d26b0",
+  "outputs/pretrain_review_v1/tests.log": "348e0382a7e07f4614fd4037c0fdec78d572116b27d4d10f5961fc04e97a17f4"
+}

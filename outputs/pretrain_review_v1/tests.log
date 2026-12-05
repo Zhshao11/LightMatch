@@ -1,0 +1,34 @@
+test_01_roundtrip_state_and_no_teacher (test_foundation.Foundation) ... ok
+test_02_unequal_padding_partial_all_invalid (test_foundation.Foundation) ... ok
+test_03_coordinate_chain_resize_crop_pad (test_foundation.Foundation) ... ok
+test_04_affine_direction_and_ignore_multilabel (test_foundation.Foundation) ... ok
+test_05_sort_budget_ties_dedup_empty_dustbin (test_foundation.Foundation) ... ok
+test_06_window_border_and_outside_target (test_foundation.Foundation) ... ok
+test_07_gradients_and_one_update (test_foundation.Foundation) ... ok
+test_08_inference_has_no_truth_and_is_unchanged_by_labels (test_foundation.Foundation) ... ok
+test_09_only_candidate_windows_enhanced (test_foundation.Foundation) ... ok
+test_10_metrics_adapter_hand_computable (test_foundation.Foundation) ... ok
+test_11_failure_denominator (test_foundation.Foundation) ... ok
+test_12_access_guards_without_image_read (test_foundation.Foundation) ... ok
+test_13_protocol_and_checkpoint_identity (test_foundation.Foundation) ... ok
+test_14_shared_parameters_independent_statistics (test_foundation.Foundation) ... ok
+test_15_reused_block_fusion_regression (test_foundation.Foundation) ... ok
+test_16_semantic_contract (test_foundation.Foundation) ... ok
+test_17_online_affine_seed_and_parent_positions (test_foundation.Foundation) ... ok
+test_18_all_invalid_supervision_is_finite (test_foundation.Foundation) ... ok
+test_19_module_summary_and_resource_adapter (test_foundation.Foundation) ... ok
+test_a_sampler_unique_stratified_legal_reproducible (test_pretraining_review.PretrainingReview) ... ok
+test_b_sampler_sparse_empty_and_no_global_rng_consumption (test_pretraining_review.PretrainingReview) ... ok
+test_c_reference_support_is_not_shared_with_prediction (test_pretraining_review.PretrainingReview) ... ok
+test_d_counterfactual_labels_do_not_affect_input_or_prediction (test_pretraining_review.PretrainingReview) ... ok
+test_e_path_logs_are_separate_and_do_not_replace_native_ids (test_pretraining_review.PretrainingReview) ... ok
+test_f_local_uniform_and_two_mode_expectation_can_be_wrong (test_pretraining_review.PretrainingReview) ... ok
+test_g_window_outside_is_logged_not_mislabeled_as_rejected (test_pretraining_review.PretrainingReview) ... ok
+test_h_resource_eight_metadata_identity_only (test_pretraining_review.PretrainingReview) ... ok
+test_i_save_rejects_partial_accumulation_or_pending_gradients (test_pretraining_review.PretrainingReview) ... ok
+test_j_full_model_accumulated_resume_is_bitwise_equal (test_pretraining_review.PretrainingReview) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 1.050s
+
+OK
