@@ -19,7 +19,7 @@ $PY scripts/train.py --synthetic-smoke --steps 1
 $PY scripts/frozen_forward.py --execute --pairs 4 --device cpu
 $PY scripts/diagnose.py --device cpu
 $PY third_party/metrics_toolkit/verify_implementation.py --resources \
-  --output outputs/foundation_v0/metric_verification.json
+  > outputs/foundation_v0/metric_verification.json
 ```
 
 测试和更新应在单次审查允许的总更新预算内执行；`--steps`只允许1…5。`run_tests.py`本身有一次合成更新，计入总预算。交付记录区分初步运行与最终代码运行；本轮总共5次合成optimizer.step，真实数据0次。真实冻结前向每次脚本最多4个不同训练pair，四个身份固定取epoch0完整父流的首四个选中成员。没有任何val/test图像解码。

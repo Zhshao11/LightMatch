@@ -1,0 +1,22 @@
+{
+  "outputs/foundation_v0/EXECUTION_LEDGER.json": "efefda4d50928341b9bcca4b7fcabc79f70ea05f19c5bd90505051f695d81fc9",
+  "outputs/foundation_v0/HASHES.json": "e64c47e6bab0cd38b4652dc14afea026f484903eb51945d5ceaf2b26a2440912",
+  "outputs/foundation_v0/REPORT.md": "7e7c10f592f20a7117cd723f981b0d5f7d6574374e87383bd7d44e380ad74ae6",
+  "outputs/foundation_v0/REVIEW.md": "cf711cb32bdfb51e3ca7e7bdc385e972ed9673e70d74ec672c312f806ef7e02e",
+  "outputs/foundation_v0/cli_safety.json": "d9d1b0e82e876fa67c2f0a47cbe7fd924855b9d9b922d5aac64ec41b01346578",
+  "outputs/foundation_v0/diagnostic_cpu.json": "b1dcb3285a40e881edc33320d155970db074e92bb13b846f1a629972ff2bd13f",
+  "outputs/foundation_v0/diagnostic_cpu.log": "b1dcb3285a40e881edc33320d155970db074e92bb13b846f1a629972ff2bd13f",
+  "outputs/foundation_v0/environment.json": "a89b07f505f32b055aa44a03711d8ad4e1eff99c6d6c6ac0b6558504350bb706",
+  "outputs/foundation_v0/frozen_forward.json": "892975f09a7f23c0010f59b714e90e8ae4fb5c4f3a97488d1daf250bd3e42567",
+  "outputs/foundation_v0/frozen_forward.log": "892975f09a7f23c0010f59b714e90e8ae4fb5c4f3a97488d1daf250bd3e42567",
+  "outputs/foundation_v0/gpu_inventory.txt": "1a04c16501621e4ea76801bbaf2775af766c51007ee8fb1ed9f96f9139c4720f",
+  "outputs/foundation_v0/gpu_processes.txt": "4144c24c173adf10c7911ecaa292d6058e5d8a36fe1d09cb679aa7a26634d3d8",
+  "outputs/foundation_v0/metric_verification.json": "58ddc559abd55c1acc256709439ab45f70e265c4f361f7d1255d135e1f4e1f26",
+  "outputs/foundation_v0/preflight.log": "cf9197578d7508eff03137311c50abe6eccd7712336829aba264e3a4ea7557dd",
+  "outputs/foundation_v0/preliminary_synthetic_smoke.json": "5572678082995f8288606d7404c549766c9a8ce839702fe3f32e4f72dbbcb9e4",
+  "outputs/foundation_v0/protocol_audit.json": "cf9197578d7508eff03137311c50abe6eccd7712336829aba264e3a4ea7557dd",
+  "outputs/foundation_v0/synthetic_smoke.json": "487fb4184e83a222c8b41bddbe84e4bdd79865b48e825b296fb485247334ee49",
+  "outputs/foundation_v0/synthetic_smoke.log": "487fb4184e83a222c8b41bddbe84e4bdd79865b48e825b296fb485247334ee49",
+  "outputs/foundation_v0/tests.json": "90599a5b34e9b88855d15c6c5cf3c9759b26e0cd62ca373ad750dbf9e934fbe2",
+  "outputs/foundation_v0/tests.log": "12908acec09bd985bc129e801f71dc848c9aab48d7407b3649b80b1244de8c52"
+}

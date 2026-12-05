@@ -1,0 +1,49 @@
+[
+  {
+    "command": [
+      "scripts/train.py"
+    ],
+    "returncode": 0,
+    "stdout": "{\n  \"mode\": \"safe_preflight\",\n  \"protocol\": {\n    \"roles\": {\n      \"module_train\": {\n        \"count\": 1500,\n        \"canonical_sha256\": \"18681f0279f6f7d5135b44cb5632e59f2edb85df1f826bda0f648364d773c11e\",\n        \"parents\": 372,\n        \"within_role_duplicate_content\": {\n          \"optical_sha256\": 0,\n          \"sar_sha256\": 0\n        }\n      },\n      \"module_val\": {\n        \"count\": 176,\n        \"canonical_sha256\": \"687206b98e930bf76c364c2b7fba084a393dc418f03404caa7f936cc5de227ba\",\n        \"parents\": 44,\n        \"within_role_duplicate_content\": {\n          \"optical_sha256\": 0,\n          \"sar_sha256\": 0\n        }\n      },\n      \"module_test\": {\n        \"count\": 316,\n        \"canonical_sha256\": \"8287a8af72929bbee86782a75c9e846e165a3054ebfbca709c13de2a150990a1\",\n        \"parents\": 78,\n        \"within_role_duplicate_content\": {\n          \"optical_sha256\": 0,\n          \"sar_sha256\": 0\n        }\n      }\n    },\n    \"identity\": \"cece5ef14a72fe3dbd1ad14ffcec96c6347ce75cc57f2955157586632b9e06eb\",\n    \"scene_independence\": \"unproven; distributed512 parent separation only\",\n    \"images_decoded\": 0\n  },\n  \"formal_enabled\": false\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "scripts/train.py",
+      "--execute-formal"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/mnt/sda/zhushihao/LightMatch/scripts/train.py\", line 91, in <module>\n    elif args.execute_formal:formal(args,cfg)\n  File \"/mnt/sda/zhushihao/LightMatch/scripts/train.py\", line 45, in formal\n    if not cfg['execution']['allow_formal_training']:raise PermissionError('Review gate: enable allow_formal_training in a new reviewed config first')\nPermissionError: Review gate: enable allow_formal_training in a new reviewed config first\n"
+  },
+  {
+    "command": [
+      "scripts/train.py",
+      "--synthetic-smoke",
+      "--steps",
+      "6"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/mnt/sda/zhushihao/LightMatch/scripts/train.py\", line 90, in <module>\n    if args.synthetic_smoke:smoke(args,cfg)\n  File \"/mnt/sda/zhushihao/LightMatch/scripts/train.py\", line 19, in smoke\n    if not 1<=args.steps<=5:raise ValueError('Synthetic updates must be 1..5')\nValueError: Synthetic updates must be 1..5\n"
+  },
+  {
+    "command": [
+      "scripts/frozen_forward.py"
+    ],
+    "returncode": 0,
+    "stdout": "Safe preflight; pass --execute to decode <=4 module_train pairs\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "scripts/frozen_forward.py",
+      "--execute",
+      "--pairs",
+      "5"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/mnt/sda/zhushihao/LightMatch/scripts/frozen_forward.py\", line 8, in <module>\n    if not 1<=a.pairs<=4:raise ValueError('Maximum four training pairs')\nValueError: Maximum four training pairs\n"
+  }
+]

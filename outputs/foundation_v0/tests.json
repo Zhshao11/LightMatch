@@ -1,0 +1,18 @@
+{
+  "tests": 19,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "seconds": 0.7985968390130438,
+  "identity": {
+    "code_commit": "ab9059a726fa5c9867b331e49ad3e2234c437536",
+    "source_tree_sha256": "53abe2843e2f049a60a190f66d475977c45f0456b1344cb57e6db96df7006240",
+    "protocol_sha256": "dca2457eb0fc0324eb6fc729dd6eb3286a59cf51523cc6c874c9dcd05131a259",
+    "config_sha256": "427f105b457eed0ddae63965411a4889dac850cdaa56c9acff5ffc8ae990624e",
+    "data_identity": "synthetic_and_manifest_metadata_only",
+    "weights_state_sha256": "2abb8e2d7d489bdaa241ba942ed63f0b836a08b491a5fd964a8cc50fc9ea4eeb",
+    "git_dirty": true
+  },
+  "synthetic_optimizer_steps": 1,
+  "real_image_decodes": 0
+}

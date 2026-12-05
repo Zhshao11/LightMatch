@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-05",
+  "synthetic_optimizer_steps_total": 5,
+  "synthetic_optimizer_steps_by_run": [
+    {
+      "run": "preliminary synthetic smoke",
+      "steps": 2,
+      "code": "uncommitted; retained preliminary_synthetic_smoke.json"
+    },
+    {
+      "run": "preliminary 18-test suite",
+      "steps": 1,
+      "code": "uncommitted"
+    },
+    {
+      "run": "final 19-test suite",
+      "steps": 1,
+      "code": "ab9059a726fa5c9867b331e49ad3e2234c437536"
+    },
+    {
+      "run": "final synthetic smoke",
+      "steps": 1,
+      "code": "ab9059a726fa5c9867b331e49ad3e2234c437536"
+    }
+  ],
+  "synthetic_warmup_updates": 0,
+  "real_optimizer_steps": 0,
+  "distinct_real_training_pairs": [
+    "osdataset/256/train/6694",
+    "osdataset/256/train/3510",
+    "osdataset/256/train/143",
+    "osdataset/256/train/4530"
+  ],
+  "real_frozen_pair_forward_calls": 8,
+  "real_frozen_explanation": "Same four module_train pairs each forwarded once before and once after deterministic sampler finalization; final evidence records the second pass. No additional pair identities accessed.",
+  "validation_image_decodes": 0,
+  "test_image_decodes": 0,
+  "formal_training_started": false,
+  "background_jobs_started": false,
+  "other_tasks_stopped": false,
+  "shared_environment_modified": false,
+  "gpu_smoke_status": "not_executed_all_devices_have_other_compute_processes"
+}

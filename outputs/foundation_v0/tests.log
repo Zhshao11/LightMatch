@@ -1,0 +1,24 @@
+test_01_roundtrip_state_and_no_teacher (test_foundation.Foundation) ... ok
+test_02_unequal_padding_partial_all_invalid (test_foundation.Foundation) ... ok
+test_03_coordinate_chain_resize_crop_pad (test_foundation.Foundation) ... ok
+test_04_affine_direction_and_ignore_multilabel (test_foundation.Foundation) ... ok
+test_05_sort_budget_ties_dedup_empty_dustbin (test_foundation.Foundation) ... ok
+test_06_window_border_and_outside_target (test_foundation.Foundation) ... ok
+test_07_gradients_and_one_update (test_foundation.Foundation) ... ok
+test_08_inference_has_no_truth_and_is_unchanged_by_labels (test_foundation.Foundation) ... ok
+test_09_only_candidate_windows_enhanced (test_foundation.Foundation) ... ok
+test_10_metrics_adapter_hand_computable (test_foundation.Foundation) ... ok
+test_11_failure_denominator (test_foundation.Foundation) ... ok
+test_12_access_guards_without_image_read (test_foundation.Foundation) ... ok
+test_13_protocol_and_checkpoint_identity (test_foundation.Foundation) ... ok
+test_14_shared_parameters_independent_statistics (test_foundation.Foundation) ... ok
+test_15_reused_block_fusion_regression (test_foundation.Foundation) ... ok
+test_16_semantic_contract (test_foundation.Foundation) ... ok
+test_17_online_affine_seed_and_parent_positions (test_foundation.Foundation) ... ok
+test_18_all_invalid_supervision_is_finite (test_foundation.Foundation) ... ok
+test_19_module_summary_and_resource_adapter (test_foundation.Foundation) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.673s
+
+OK

@@ -1,0 +1,36 @@
+{
+  "roles": {
+    "module_train": {
+      "count": 1500,
+      "canonical_sha256": "18681f0279f6f7d5135b44cb5632e59f2edb85df1f826bda0f648364d773c11e",
+      "parents": 372,
+      "within_role_duplicate_content": {
+        "optical_sha256": 0,
+        "sar_sha256": 0
+      }
+    },
+    "module_val": {
+      "count": 176,
+      "canonical_sha256": "687206b98e930bf76c364c2b7fba084a393dc418f03404caa7f936cc5de227ba",
+      "parents": 44,
+      "within_role_duplicate_content": {
+        "optical_sha256": 0,
+        "sar_sha256": 0
+      }
+    },
+    "module_test": {
+      "count": 316,
+      "canonical_sha256": "8287a8af72929bbee86782a75c9e846e165a3054ebfbca709c13de2a150990a1",
+      "parents": 78,
+      "within_role_duplicate_content": {
+        "optical_sha256": 0,
+        "sar_sha256": 0
+      }
+    }
+  },
+  "identity": "cece5ef14a72fe3dbd1ad14ffcec96c6347ce75cc57f2955157586632b9e06eb",
+  "scene_independence": "unproven; distributed512 parent separation only",
+  "images_decoded": 0,
+  "config_identity": "verified",
+  "execution": "preflight_only_no_images_no_optimizer"
+}

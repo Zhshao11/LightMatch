@@ -1,0 +1,208 @@
+{
+  "kind": "synthetic_engineering_diagnostic_not_formal_metrics",
+  "identity": {
+    "code_commit": "ab9059a726fa5c9867b331e49ad3e2234c437536",
+    "source_tree_sha256": "53abe2843e2f049a60a190f66d475977c45f0456b1344cb57e6db96df7006240",
+    "protocol_sha256": "dca2457eb0fc0324eb6fc729dd6eb3286a59cf51523cc6c874c9dcd05131a259",
+    "config_sha256": "427f105b457eed0ddae63965411a4889dac850cdaa56c9acff5ffc8ae990624e",
+    "data_identity": {
+      "kind": "synthetic",
+      "size": 256,
+      "seed": 20261204
+    },
+    "weights_state_sha256": "0731e4faabc5bc07098a93a0af9aa10927dcf49e674743de0bdc810b5afcb17c",
+    "git_dirty": true
+  },
+  "parameters": {
+    "Params": 87361,
+    "Params_M": 0.087361,
+    "trainable_parameters": 87361
+  },
+  "device": "cpu",
+  "gpu_metadata": null,
+  "forward_ms": [
+    44.264632975682616,
+    35.84884398151189,
+    25.796319998335093
+  ],
+  "warmup": 2,
+  "repeats": 3,
+  "diagnostics": {
+    "stage_ms": {
+      "feature_extraction": 7.808894966728985,
+      "coarse_context": 5.848002037964761,
+      "coarse_correlation_selection": 9.540083003230393,
+      "window_sampling": 1.183209998998791,
+      "local_enhancement": 1.1333809816278517,
+      "local_correlation_readout": 1.362498034723103
+    },
+    "features": [
+      {
+        "input_hw": [
+          256,
+          256
+        ],
+        "fine_hw": [
+          128,
+          128
+        ],
+        "middle_hw": [
+          64,
+          64
+        ],
+        "coarse_hw": [
+          32,
+          32
+        ],
+        "channels": [
+          24,
+          48,
+          96
+        ],
+        "strides": [
+          2,
+          4,
+          8
+        ],
+        "center_offset_xy": [
+          0,
+          0
+        ]
+      },
+      {
+        "input_hw": [
+          256,
+          256
+        ],
+        "fine_hw": [
+          128,
+          128
+        ],
+        "middle_hw": [
+          64,
+          64
+        ],
+        "coarse_hw": [
+          32,
+          32
+        ],
+        "channels": [
+          24,
+          48,
+          96
+        ],
+        "strides": [
+          2,
+          4,
+          8
+        ],
+        "center_offset_xy": [
+          0,
+          0
+        ]
+      }
+    ],
+    "coarse_matrix_shape": [
+      1024,
+      1024
+    ],
+    "candidate_count": 21,
+    "enhanced_shape": [
+      42,
+      24,
+      9,
+      9
+    ]
+  },
+  "peak": {
+    "allocated_MiB": null,
+    "reserved_MiB": null
+  },
+  "registered_forward_GFLOPs": 0.88500392,
+  "registered_breakdown": {
+    "aten.convolution": 502950912,
+    "aten.addmm": 46399488,
+    "aten.mm": 335544656,
+    "aten.bmm": 108864
+  },
+  "observed_packets_without_direct_formula_includes_decomposed_wrappers": {
+    "aten.isfinite": 6,
+    "aten.all": 14,
+    "aten.is_nonzero": 11,
+    "aten.min": 2,
+    "aten.lt": 69,
+    "aten.max": 3,
+    "aten.gt": 10,
+    "aten.unsqueeze": 49,
+    "aten.to": 28,
+    "aten.mul": 141,
+    "aten.conv2d": 16,
+    "aten.batch_norm": 12,
+    "aten.add": 150,
+    "aten.relu": 6,
+    "aten.arange": 5,
+    "aten.meshgrid": 2,
+    "aten.stack": 3,
+    "aten.reshape": 24,
+    "aten.ge": 73,
+    "aten.lift_fresh": 12,
+    "aten.detach_": 12,
+    "aten.le": 8,
+    "aten.__and__": 124,
+    "aten.div": 19,
+    "aten.floor": 8,
+    "aten.sub": 8,
+    "aten.select": 160,
+    "aten.flatten": 17,
+    "aten.new_zeros": 8,
+    "aten.clamp": 64,
+    "aten.expand": 34,
+    "aten.gather": 32,
+    "aten.numpy_T": 37,
+    "aten.rsub": 32,
+    "aten.transpose": 2,
+    "aten.linear": 16,
+    "aten.matmul": 7,
+    "aten.bitwise_not": 4,
+    "aten.masked_fill": 4,
+    "aten.softmax": 5,
+    "aten.sum": 4,
+    "aten.clamp_min": 5,
+    "aten.layer_norm": 4,
+    "aten.gelu": 6,
+    "aten.linalg_vector_norm": 2,
+    "aten.expand_as": 2,
+    "aten.cat": 3,
+    "aten.slice": 13,
+    "aten.argmax": 2,
+    "aten.clamp_max": 1,
+    "aten.index": 14,
+    "aten.eq": 1,
+    "aten.__iand__": 1,
+    "aten.argsort": 1,
+    "aten.permute": 2,
+    "aten.contiguous": 2,
+    "aten.einsum": 1,
+    "aten.any": 2,
+    "aten.eye": 2,
+    "aten.allclose": 2,
+    "aten.linalg_det": 2,
+    "aten.abs": 2,
+    "aten.linalg_inv": 2
+  },
+  "scope": "1MAC=2FLOPs; excludes elementwise,normalization,softmax,bilinear_gather,indexing,argsort,transfers,OpenCV; no opaque custom CUDA kernels",
+  "environment": {
+    "python": "3.10.20",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.2.6",
+    "opencv": "5.0.0",
+    "cpu_threads": 4,
+    "opencv_threads": 1,
+    "precision": "FP32",
+    "TF32": false,
+    "cudnn_benchmark": false,
+    "CPU_exclusive": false,
+    "deterministic_algorithms": true
+  },
+  "optimizer_objects": 0
+}

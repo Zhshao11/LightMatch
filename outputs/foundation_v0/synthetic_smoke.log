@@ -1,0 +1,118 @@
+{
+  "identity": {
+    "code_commit": "ab9059a726fa5c9867b331e49ad3e2234c437536",
+    "source_tree_sha256": "53abe2843e2f049a60a190f66d475977c45f0456b1344cb57e6db96df7006240",
+    "protocol_sha256": "dca2457eb0fc0324eb6fc729dd6eb3286a59cf51523cc6c874c9dcd05131a259",
+    "config_sha256": "427f105b457eed0ddae63965411a4889dac850cdaa56c9acff5ffc8ae990624e",
+    "data_identity": {
+      "kind": "synthetic_translation",
+      "seed": 20261204,
+      "shape": [
+        1,
+        1,
+        64,
+        64
+      ],
+      "reference": "translate_x_2px"
+    },
+    "weights_state_sha256": "fe8170ac7b7cce1daebf86ec47c39764f8ebbf2802295e3f06be04758e2a2c6d",
+    "git_dirty": true
+  },
+  "steps": 1,
+  "records": [
+    {
+      "step": 0,
+      "loss": 11.129095077514648,
+      "gradients": {
+        "backbone": 7.3563761711120605,
+        "context": 3.7449724674224854,
+        "coarse": 1.9357727766036987,
+        "fine": 0.8953928351402283
+      },
+      "elapsed_ms": 34.31430098135024,
+      "coarse": 4.151556015014648,
+      "fine": 6.9775390625,
+      "coarse_rows": 120,
+      "native_fine_targets": 5,
+      "training_only_fine_targets": 16,
+      "training_only_ids": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          9
+        ]
+      ]
+    }
+  ],
+  "changed_parameter_tensors": {
+    "backbone": 32,
+    "context": 18,
+    "coarse": 3,
+    "fine": 4
+  },
+  "initial_state_sha256": "0731e4faabc5bc07098a93a0af9aa10927dcf49e674743de0bdc810b5afcb17c",
+  "final_state_sha256": "fe8170ac7b7cce1daebf86ec47c39764f8ebbf2802295e3f06be04758e2a2c6d",
+  "real_training_updates": 0,
+  "warmup_forward_backward": 1,
+  "peak_allocated_MiB": null,
+  "peak_reserved_MiB": null
+}
