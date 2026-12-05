@@ -27,8 +27,15 @@ def run_identity(root,config,model,data_identity):
 
 def save_checkpoint(path,model,optimizer,scheduler,identity,cursor):
     import random,numpy as np
-    state=dict(model=model.state_dict(),optimizer=optimizer.state_dict(),scheduler=scheduler.state_dict(),identity=identity,cursor=cursor,torch_rng=torch.get_rng_state(),numpy_rng=np.random.get_state(),python_rng=random.getstate(),cuda_rng=torch.cuda.get_rng_state_all() if torch.cuda.is_available() else [])
-    Path(path).parent.mkdir(parents=True,exist_ok=True);torch.save(state,path)
+    if cursor.get('accumulation',0)!=0 or any(p.grad is not None for group in optimizer.param_groups for p in group['params']):
+        raise ValueError('Checkpoints require an effective-batch boundary and cleared gradients')
+    if identity['weights_state_sha256']!=state_hash(model):raise ValueError('Stale checkpoint weight identity')
+    cuda_devices=sorted({p.device.index for p in model.parameters() if p.is_cuda})
+    cuda_rng={device:torch.cuda.get_rng_state(device) for device in cuda_devices}
+    state=dict(model=model.state_dict(),optimizer=optimizer.state_dict(),scheduler=scheduler.state_dict(),identity=identity,cursor=cursor,torch_rng=torch.get_rng_state(),numpy_rng=np.random.get_state(),python_rng=random.getstate(),cuda_rng=cuda_rng)
+    path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
+    temporary=path.with_name(path.name+'.tmp')
+    torch.save(state,temporary);temporary.replace(path)
 
 def load_checkpoint(path,model,optimizer,scheduler,expected_identity):
     import random,numpy as np
@@ -36,9 +43,11 @@ def load_checkpoint(path,model,optimizer,scheduler,expected_identity):
     for key in ('protocol_sha256','config_sha256','data_identity','source_tree_sha256'):
         if state['identity'][key]!=expected_identity[key]:raise ValueError('Checkpoint identity mismatch: '+key)
     if state['cursor'].get('accumulation',0)!=0:raise ValueError('Only completed effective-batch checkpoints supported')
+    devices={p.device.index for p in model.parameters() if p.is_cuda}
+    if set(state['cuda_rng'])!=devices:raise ValueError('Resume CUDA device/RNG scope mismatch')
     model.load_state_dict(state['model'])
     if state_hash(model)!=state['identity']['weights_state_sha256']:raise ValueError('Checkpoint weight identity mismatch')
     optimizer.load_state_dict(state['optimizer']);scheduler.load_state_dict(state['scheduler'])
     torch.set_rng_state(state['torch_rng']);np.random.set_state(state['numpy_rng']);random.setstate(state['python_rng'])
-    if state['cuda_rng']:torch.cuda.set_rng_state_all(state['cuda_rng'])
+    for device,rng in state['cuda_rng'].items():torch.cuda.set_rng_state(rng,device)
     return state['cursor']

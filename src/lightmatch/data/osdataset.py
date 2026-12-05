@@ -3,7 +3,7 @@ from pathlib import Path
 import numpy as np
 import cv2,torch
 from lightmatch.identity import sha256
-from lightmatch.evaluation.registration_metrics import reference_support
+from .inputs import split_support_masks, MASK_POLICY
 from .protocol import audit
 
 def online_affine(pair_id,token,base_seed=20261204):
@@ -52,5 +52,5 @@ class OSData:
         else:matrix=next(x['A_forward'] for x in self.instances[role] if x['pair_id']==row['pair_id'])
         matrix=np.asarray(matrix,dtype=np.float64)
         aug=cv2.warpAffine(images[1],matrix,(256,256),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT,borderValue=0)
-        m0,m1=reference_support(matrix)
-        return dict(image0=torch.from_numpy(images[0].copy())[None,None].float()/255,image1=torch.from_numpy(aug.copy())[None,None].float()/255,mask0=torch.from_numpy(m0)[None],mask1=torch.from_numpy(m1)[None],reference=torch.tensor(np.vstack([matrix,[0,0,1]]),dtype=torch.float32),pair_id=row['pair_id'],supervision_quality='nominal_geometry_not_physical_ground_truth')
+        masks=split_support_masks(matrix)
+        return dict(image0=torch.from_numpy(images[0].copy())[None,None].float()/255,image1=torch.from_numpy(aug.copy())[None,None].float()/255,**masks,mask_policy=MASK_POLICY,presentation_token=token,reference=torch.tensor(np.vstack([matrix,[0,0,1]]),dtype=torch.float32),pair_id=row['pair_id'],supervision_quality='nominal_geometry_not_physical_ground_truth')

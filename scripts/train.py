@@ -4,6 +4,8 @@ from lightmatch.models.matcher import LightMatch
 from lightmatch.losses.supervision import training_loss
 from lightmatch.identity import run_identity,state_hash,save_checkpoint,load_checkpoint
 from lightmatch.data.protocol import audit
+from lightmatch.data.inputs import prediction_inputs, supervision_masks
+from lightmatch.training import train_presentations
 
 def optimizer_for(model,cfg):
     opt=torch.optim.AdamW(model.parameters(),lr=cfg['optimizer']['lr'],weight_decay=cfg['optimizer']['weight_decay'])
@@ -19,13 +21,16 @@ def smoke(args,cfg):
     if not 1<=args.steps<=5:raise ValueError('Synthetic updates must be 1..5')
     model=LightMatch(cfg).to(args.device).train();opt,sched=optimizer_for(model,cfg)
     data,matrix=synthetic(args.device);before=state_hash(model);records=[]
+    identity_for=lambda token:dict(seed=cfg['seed'],pair_id='synthetic_translation',presentation_token=token)
+    masks=(data['image_valid_mask0'],data['image_valid_mask1'].clone())
+    masks[1][:,:,:2]=False
     initial={name:p.detach().clone() for name,p in model.named_parameters()}
     # Bounded training-mode forward/backward warmup, no parameter update.
-    warm_output=model(**data);warm_loss,_=training_loss(model,warm_output,matrix);warm_loss.backward();opt.zero_grad(set_to_none=True)
+    warm_output=model(**data);warm_loss,_=training_loss(model,warm_output,matrix,sampling_identity=identity_for(0),supervision_support_masks=masks);warm_loss.backward();opt.zero_grad(set_to_none=True)
     if args.device.startswith('cuda'):torch.cuda.synchronize();torch.cuda.reset_peak_memory_stats()
     for step in range(args.steps):
         if args.device.startswith('cuda'):torch.cuda.synchronize()
-        start=time.perf_counter();output=model(**data);loss,detail=training_loss(model,output,matrix)
+        start=time.perf_counter();output=model(**data);loss,detail=training_loss(model,output,matrix,sampling_identity=identity_for(step),supervision_support_masks=masks)
         if not torch.isfinite(loss):raise FloatingPointError('Nonfinite loss')
         loss.backward()
         gradients={name:float(sum((p.grad.detach().square().sum() for p in module.parameters() if p.grad is not None),torch.tensor(0.,device=args.device)).sqrt()) for name,module in [('backbone',model.backbone),('context',model.context),('coarse',model.coarse),('fine',model.fine)]}
@@ -53,26 +58,23 @@ def formal(args,cfg):
     if args.resume:cursor=load_checkpoint(args.resume,model,opt,sched,identity)
     batch=cfg['optimizer']['effective_batch'];checkpoint_dir=Path(args.checkpoint_dir)
     for epoch in range(cursor['epoch'],cfg['execution']['epochs']):
-        model.train();opt.zero_grad(set_to_none=True);pending=0
-        presentations=list(ds.presentations(epoch,cursor['parent_cursor'] if epoch==cursor['epoch'] else 0))
-        for rank,(position,row,token) in enumerate(presentations):
-            sample=ds.load('module_train',row,token=token)
-            inputs={k:v.to(args.device) for k,v in sample.items() if k in ('image0','image1','mask0','mask1')}
-            output=model(**inputs);loss,_=training_loss(model,output,sample['reference'].to(args.device))
-            # Last partial effective batch uses its real denominator; no dropped samples.
-            group_start=(rank//batch)*batch;denom=min(batch,len(presentations)-group_start)
-            if not torch.isfinite(loss):raise FloatingPointError('Nonfinite loss')
-            (loss/denom).backward();pending+=1;cursor.update(epoch=epoch,parent_cursor=position+1,presentations=cursor['presentations']+1)
-            if pending==denom:
-                if any(p.grad is not None and not torch.isfinite(p.grad).all() for p in model.parameters()):raise FloatingPointError('Nonfinite gradient')
-                opt.step();opt.zero_grad(set_to_none=True);sched.step();pending=0
-                cursor['accumulation']=0
-                if (rank+1)%100==0:save_checkpoint(checkpoint_dir/'latest.pt',model,opt,sched,run_identity(ROOT,cfg,model,ds.audit['identity']),cursor)
+        checkpoint_dir.mkdir(parents=True,exist_ok=True)
+        def boundary(current):
+            if current['updates']%25==0:
+                save_checkpoint(checkpoint_dir/'latest.pt',model,opt,sched,
+                                run_identity(ROOT,cfg,model,ds.audit['identity']),current)
+            return False
+        with (checkpoint_dir/'training.jsonl').open('a') as log:
+            def presentation(record):
+                log.write(json.dumps(record,allow_nan=False)+'\n');log.flush()
+            train_presentations(model,opt,sched,ds,epoch,cursor,device=args.device,
+                                effective_batch=batch,seed=cfg['seed'],on_boundary=boundary,
+                                on_presentation=presentation)
         model.eval();rows=[]
         with torch.inference_mode():
             for row in ds.roles['module_val']:
-                s=ds.load('module_val',row);out=model(**{k:v.to(args.device) for k,v in s.items() if k in ('image0','image1','mask0','mask1')})
-                rows.append(evaluate(out,s['pair_id'],s['reference'].numpy(),s['mask0'][0].numpy(),s['mask1'][0].numpy()))
+                s=ds.load('module_val',row);out=model(**prediction_inputs(s,args.device))
+                rows.append(evaluate(out,s['pair_id'],s['reference'].numpy(),s['evaluation_support_mask0'][0].numpy(),s['evaluation_support_mask1'][0].numpy()))
         summary=summarize_module(rows,[x['pair_id'] for x in ds.roles['module_val']],json.loads((ROOT/'protocols/subsets/groups.json').read_text()))
         write_json(checkpoint_dir/f'validation_epoch_{epoch}.json',dict(summary=summary,rows=rows))
         better=summary['SR_percent']>cursor['best_sr']

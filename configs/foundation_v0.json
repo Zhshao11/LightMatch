@@ -40,7 +40,13 @@
     "coarse_weight": 1.0,
     "fine_weight": 1.0,
     "training_auxiliary_budget": 16,
-    "reliability": "nominal_geometry_only"
+    "reliability": "nominal_geometry_only",
+    "fine_sigma_px": 2.0,
+    "auxiliary_strata": [
+      4,
+      4
+    ],
+    "auxiliary_sampling": "spatial_stratified_unique_source_v1"
   },
   "optimizer": {
     "name": "AdamW",
@@ -54,5 +60,7 @@
     "allow_formal_training": false,
     "epochs": 2
   },
-  "protocol_sha256": "dca2457eb0fc0324eb6fc729dd6eb3286a59cf51523cc6c874c9dcd05131a259"
+  "protocol_sha256": "dca2457eb0fc0324eb6fc729dd6eb3286a59cf51523cc6c874c9dcd05131a259",
+  "input_mask_policy": "raster_support_only_no_reference_v1",
+  "resource_track": "module_train_partition_quick8_v3"
 }

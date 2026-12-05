@@ -17,9 +17,9 @@ def synthetic(device='cpu',size=64):
     from lightmatch.geometry import sample_map
     image=torch.rand(1,1,size,size,device=device)
     target=torch.zeros_like(image);target[:,:,:,2:]=image[:,:,:,:-2]
-    mask0=torch.ones(1,size,size,dtype=torch.bool,device=device);mask1=mask0.clone();mask1[:,:,:2]=False
+    mask0=torch.ones(1,size,size,dtype=torch.bool,device=device);mask1=mask0.clone()
     matrix=torch.tensor([[1.,0,2],[0,1,0],[0,0,1]],device=device)
-    return dict(image0=image,image1=target,mask0=mask0,mask1=mask1),matrix
+    return dict(image0=image,image1=target,image_valid_mask0=mask0,image_valid_mask1=mask1),matrix
 
 def write_json(path,value):
     path=Path(path);path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+'\n')

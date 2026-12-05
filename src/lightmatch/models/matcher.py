@@ -20,9 +20,9 @@ class LightMatch(nn.Module):
         if mask is None:mask=torch.ones((1,*image.shape[-2:]),dtype=torch.bool,device=image.device)
         if mask.shape!=(1,*image.shape[-2:]) or mask.dtype!=torch.bool or mask.device!=image.device:raise ValueError('Mask must be boolean [1,H,W] on image device')
         return mask
-    def forward(self,image0,image1,*,mask0=None,mask1=None,frame0=None,frame1=None,diagnostics=False):
+    def forward(self,image0,image1,*,image_valid_mask0=None,image_valid_mask1=None,frame0=None,frame1=None,diagnostics=False):
         # Deliberately no GT/label/dictionary input accepted.
-        mask0=self._validate(image0,mask0);mask1=self._validate(image1,mask1)
+        mask0=self._validate(image0,image_valid_mask0);mask1=self._validate(image1,image_valid_mask1)
         if image0.device!=image1.device:raise ValueError('Image devices differ')
         stages={}
         def stage(name,fn):
@@ -52,4 +52,4 @@ class LightMatch(nn.Module):
             h,w=frame.original_hw;valid=valid&torch.isfinite(points).all(-1)&((points>=0)&(points<=points.new_tensor([w-1,h-1]))).all(-1)
         score=coarse['confidence'][ids[:,0],ids[:,1]]*fine['local_score']
         state='ok' if valid.any() else ('all_invalid' if not f0['coarse_valid'].any() or not f1['coarse_valid'].any() else 'no_valid_matches')
-        return dict(source_xy=source,target_xy=target,confidence=score,valid=valid,status=state,coarse_ids=ids,candidate_origin='inference_only',features=(f0,f1),coarse=coarse,fine=fine,diagnostics=dict(stage_ms=stages,features=[f0['metadata'],f1['metadata']],coarse_matrix_shape=list(coarse['logits'].shape),candidate_count=len(ids),enhanced_shape=self.fine.last_enhanced_shape))
+        return dict(source_xy=source,target_xy=target,confidence=score,valid=valid,status=state,coarse_ids=ids,candidate_origin='inference_only',features=(f0,f1),coarse=coarse,fine=fine,diagnostics=dict(input_mask_kind='image_valid_mask_only',local_rejection='not_implemented_support_check_only',stage_ms=stages,features=[f0['metadata'],f1['metadata']],coarse_matrix_shape=list(coarse['logits'].shape),candidate_count=len(ids),enhanced_shape=self.fine.last_enhanced_shape))

@@ -2,6 +2,7 @@ from common import *
 import argparse
 from lightmatch.models.matcher import LightMatch
 from lightmatch.data.osdataset import OSData
+from lightmatch.data.inputs import prediction_inputs
 from lightmatch.identity import run_identity,state_hash
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--execute',action='store_true');p.add_argument('--pairs',type=int,default=4);p.add_argument('--device',default='cpu');a=p.parse_args();cfg=setup()
@@ -12,7 +13,7 @@ if __name__=='__main__':
     with torch.inference_mode():
         for position,row,token in list(ds.presentations(0))[:a.pairs]:
             s=ds.load('module_train',row,token=token)
-            out=model(**{k:v.to(a.device) for k,v in s.items() if k in ('image0','image1','mask0','mask1')})
+            out=model(**prediction_inputs(s,a.device))
             records.append(dict(pair_id=s['pair_id'],parent_position=position,token=token,status=out['status'],valid_matches=int(out['valid'].sum()),diagnostics=out['diagnostics']))
     if before!=state_hash(model):raise RuntimeError('Frozen forward changed weights/buffers')
     result=dict(identity=run_identity(ROOT,cfg,model,ds.audit['identity']),pairs=records,image_access_log=ds.decoded,parameter_updates=0,backward_calls=0,optimizer_objects=0,state_unchanged=True)

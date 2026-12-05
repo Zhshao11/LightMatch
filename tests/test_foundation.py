@@ -31,8 +31,8 @@ class Foundation(unittest.TestCase):
         m0=torch.ones(1,33,49,dtype=torch.bool);m0[:,:,40:]=False
         m1=torch.ones(1,48,40,dtype=torch.bool);m1[:,10:15,4:9]=False
         with torch.inference_mode():
-            o=self.model(a,b,mask0=m0,mask1=m1)
-            empty=self.model(a,b,mask0=torch.zeros_like(m0),mask1=m1)
+            o=self.model(a,b,image_valid_mask0=m0,image_valid_mask1=m1)
+            empty=self.model(a,b,image_valid_mask0=torch.zeros_like(m0),image_valid_mask1=m1)
         self.assertEqual(empty['status'],'all_invalid');self.assertEqual(len(empty['source_xy']),0)
         self.assertTrue(torch.isfinite(empty['coarse']['confidence']).all())
         for f in o['features']:self.assertTrue(supported(f['mask'],f['coarse_xy'][f['coarse_valid']]).all())
@@ -71,15 +71,15 @@ class Foundation(unittest.TestCase):
         row[:,-1]=1.;self.assertEqual(len(select_candidates(conf,row,col,torch.ones(4,4,dtype=torch.bool),4,0)),0)
         self.assertEqual(len(select_candidates(conf,row,col,torch.zeros(4,4,dtype=torch.bool),4,0)),0)
     def test_06_window_border_and_outside_target(self):
-        data,m=synthetic();f0=self.model.backbone(data['image0'],data['mask0'],'optical');f1=self.model.backbone(data['image1'],data['mask1'],'sar')
-        fine=self.model.fine(f0['fine'],f1['fine'],torch.tensor([[0.,0.]]),torch.tensor([[0.,0.]]),data['mask0'],data['mask1'])
+        data,m=synthetic();f0=self.model.backbone(data['image0'],data['image_valid_mask0'],'optical');f1=self.model.backbone(data['image1'],data['image_valid_mask1'],'sar')
+        fine=self.model.fine(f0['fine'],f1['fine'],torch.tensor([[0.,0.]]),torch.tensor([[0.,0.]]),data['image_valid_mask0'],data['image_valid_mask1'])
         self.assertFalse(fine['local_allowed'].all());self.assertTrue(torch.isfinite(fine['target_input']).all())
         outside=torch.tensor([[1.,0,40],[0,1,0],[0,0,1.]])
-        loss,n=fine_loss(fine,outside,data['mask0'],data['mask1'],self.cfg['supervision'])
+        loss,n=fine_loss(fine,outside,data['image_valid_mask0'],data['image_valid_mask1'],self.cfg['supervision'])
         self.assertEqual(n,0);self.assertEqual(float(loss.detach()),0.)
     def test_07_gradients_and_one_update(self):
         self.model.train();data,m=synthetic();before={n:p.detach().clone() for n,p in self.model.named_parameters()}
-        out=self.model(**data);loss,detail=training_loss(self.model,out,m);loss.backward()
+        out=self.model(**data);loss,detail=training_loss(self.model,out,m,sampling_identity=dict(seed=self.cfg['seed'],pair_id='synthetic_test',presentation_token=0),supervision_support_masks=(data['image_valid_mask0'],data['image_valid_mask1']));loss.backward()
         for branch in ('backbone','context','coarse','fine'):
             grads=[p.grad for n,p in self.model.named_parameters() if n.startswith(branch+'.') and p.grad is not None]
             self.assertTrue(grads and all(torch.isfinite(g).all() for g in grads));self.assertGreater(sum(float(g.norm()) for g in grads),0)
@@ -102,7 +102,7 @@ class Foundation(unittest.TestCase):
         seen.clear()
         with torch.inference_mode():self.model(**data,diagnostics=True)
         self.assertEqual(seen,[(k,24,9,9),(k,24,9,9)])
-        seen.clear();data['mask0'].zero_()
+        seen.clear();data['image_valid_mask0'].zero_()
         with torch.inference_mode():self.model(**data)
         self.assertEqual(seen,[]);hook.remove()
     def test_10_metrics_adapter_hand_computable(self):
@@ -162,14 +162,14 @@ class Foundation(unittest.TestCase):
         permutation=torch.randperm(8044,generator=torch.Generator().manual_seed(20261206)).tolist()
         for position,row,token in rows:self.assertEqual(row['pair_id'],str(permutation[position]));self.assertEqual(token,2*8044+position)
     def test_18_all_invalid_supervision_is_finite(self):
-        data,m=synthetic();data['mask0'].zero_();data['mask1'].zero_()
-        out=self.model(**data);loss,detail=training_loss(self.model,out,m)
+        data,m=synthetic();data['image_valid_mask0'].zero_();data['image_valid_mask1'].zero_()
+        out=self.model(**data);loss,detail=training_loss(self.model,out,m,sampling_identity=dict(seed=self.cfg['seed'],pair_id='synthetic_test',presentation_token=0),supervision_support_masks=(data['image_valid_mask0'],data['image_valid_mask1']))
         self.assertTrue(torch.isfinite(loss));self.assertEqual(float(loss.detach()),0.)
         self.assertEqual(detail['coarse_rows'],0);self.assertEqual(detail['training_only_fine_targets'],0)
 
     def test_19_module_summary_and_resource_adapter(self):
         from lightmatch.evaluation.module_summary import summarize_module
-        from lightmatch.evaluation.adapter import resource_bundle,forward_fn
+        from lightmatch.evaluation.adapter import resource_bundle,forward_fn,prepare_image_pair
         base=dict(NCM=0,initial_correct_unique=0,NOM=0)
         rows=[dict(base,pair_id='a',solved=True,rmse_px=2),dict(base,pair_id='b',solved=True,rmse_px=3),dict(base,pair_id='c',solved=False,rmse_px=None)]
         s=summarize_module(rows,['a','b','c'],dict(a='g1',b='g1',c='g2'))
@@ -177,8 +177,8 @@ class Foundation(unittest.TestCase):
         self.assertEqual(s['RMSE_pixel'],2.5);self.assertEqual(s['bootstrap']['groups'],2)
         with self.assertRaises(ValueError):resource_bundle(self.model,[],{})
         data,_=synthetic()
-        pair=core.InferencePair('s',(data['image0'][0,0].numpy()*255).astype(np.uint8),(data['image1'][0,0].numpy()*255).astype(np.uint8),data['mask0'][0].numpy(),data['mask1'][0].numpy())
-        with torch.inference_mode():source,target,score=forward_fn(self.model,core.prepare_grayscale(pair,'cpu'))
+        pair=core.InferencePair('s',(data['image0'][0,0].numpy()*255).astype(np.uint8),(data['image1'][0,0].numpy()*255).astype(np.uint8),data['image_valid_mask0'][0].numpy(),data['image_valid_mask1'][0].numpy())
+        with torch.inference_mode():source,target,score=forward_fn(self.model,prepare_image_pair(pair,'cpu'))
         self.assertEqual(source.shape,target.shape);self.assertEqual(score.shape,(len(source),))
 
 if __name__=='__main__':unittest.main(verbosity=2)

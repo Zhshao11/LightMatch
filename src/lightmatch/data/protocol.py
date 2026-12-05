@@ -24,3 +24,29 @@ def audit(root):
     for a,b in itertools.combinations(roles,2):
         if ids[a]&ids[b] or parents[a]&parents[b] or any(content[a][k]&content[b][k] for k in content[a]):raise ValueError('Cross-role identity/content leakage')
     return dict(roles=result,identity=canonical(roles),scene_independence='unproven; distributed512 parent separation only',images_decoded=0)
+
+
+def module_resource_manifest(root):
+    """Verify the reviewed eight-instance track using metadata only."""
+    root=Path(root)
+    audit(root)
+    protocol=json.loads((root/'protocols/module_v3.json').read_text())
+    resource=protocol['resource_measurement']
+    ids=resource['pair_ids']
+    roles=json.loads((root/'protocols/subsets/subset_plan.json').read_text())['roles']
+    records={r['pair_id']:r for r in roles['module_val']}
+    instances=json.loads((root/'protocols/subsets/evaluation_instances.json').read_text())['instances']['module_val']
+    transforms={r['pair_id']:r for r in instances}
+    if len(ids)!=8 or len(set(ids))!=8 or any(p not in records or p not in transforms for p in ids):
+        raise ValueError('Module resource identities must be eight distinct frozen module_val instances')
+    return dict(profile_id=resource['profile_id'],pair_ids=ids,
+                ordered_instances=[dict(record=records[p],instance=transforms[p]) for p in ids],
+                manifest_sha256=canonical([dict(record=records[p],instance=transforms[p]) for p in ids]),
+                evaluation_instances_file_sha256=sha256(root/'protocols/subsets/evaluation_instances.json'),
+                rounds=resource['rounds'],warmup=resource['warmup_per_pair_per_round'],
+                repeats=resource['repeats_per_pair_per_round'],
+                measured_E2E_runs=resource['measured_E2E_runs'],
+                measured_network_runs=resource['measured_network_runs'],
+                timing_order=resource['order'],images_decoded=0,
+                execution_enabled=False,
+                scope='module engineering resource proxy; separate from full official-val 24-pair track')
