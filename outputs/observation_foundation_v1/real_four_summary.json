@@ -1,0 +1,49 @@
+{
+  "schema_version": "lightmatch.observation.v1",
+  "records": 4,
+  "candidate_coverage": {
+    "numerator": 7,
+    "denominator": 3607,
+    "ratio": 0.0019406709176601053,
+    "available_pairs": 4,
+    "missing_pairs": 0
+  },
+  "candidate_condition_window": {
+    "numerator": 7,
+    "denominator": 92,
+    "ratio": 0.07608695652173914,
+    "available_pairs": 4,
+    "missing_pairs": 0
+  },
+  "native_windows": 92,
+  "status_counts": {
+    "ok": 4
+  },
+  "geometry_status_counts": {
+    "defined": 4
+  },
+  "native_supervised_errors": {
+    "count": 7,
+    "sum": 39.24895513057709,
+    "mean": 5.606993590082441,
+    "median": 6.441031455993652,
+    "p90": 7.84373779296875,
+    "status": "ok"
+  },
+  "coarse_ranking": {
+    "before": {
+      "denominator": 3607,
+      "rank1_numerator": 346,
+      "rank1_ratio": 0.09592459107291378,
+      "topk_numerator": 1130,
+      "topk_ratio": 0.31327973385084557
+    },
+    "after": {
+      "denominator": 3607,
+      "rank1_numerator": 359,
+      "rank1_ratio": 0.09952869420571112,
+      "topk_numerator": 1044,
+      "topk_ratio": 0.2894372054338786
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "python": "3.10.20",
+  "torch": "2.11.0+cu128",
+  "numpy": "2.2.6",
+  "opencv": "5.0.0",
+  "precision": "FP32",
+  "TF32": false,
+  "autocast": false,
+  "torch_threads": 4,
+  "opencv_threads": 1,
+  "shared_packages_modified": false,
+  "CPU_exclusive": false,
+  "execution_commit": "3af77b0a2d71845b6dde669e21bb0ed935107e83"
+}

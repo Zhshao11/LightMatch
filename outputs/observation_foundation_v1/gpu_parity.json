@@ -1,0 +1,62 @@
+{
+  "status": "passed",
+  "identity": {
+    "code_commit": "3af77b0a2d71845b6dde669e21bb0ed935107e83",
+    "source_tree_sha256": "5c4a82f2553faed358a21cceaa9e1779c350f2634888d0c6dab6c71dfed335d7",
+    "protocol_sha256": "dca2457eb0fc0324eb6fc729dd6eb3286a59cf51523cc6c874c9dcd05131a259",
+    "config_sha256": "2109efce845b8949f7eeee05066b17e01eee53ec04c1b6778801461570162885",
+    "data_identity": {
+      "kind": "synthetic_cuda_parity",
+      "size": 256
+    },
+    "weights_state_sha256": "83d8f3f81f555c90c0fb2014feed7cdbc2d6d8893cdc3395043a51f7784d4582",
+    "git_dirty": true
+  },
+  "physical_gpu": "GPU-cb2b0088-8405-6617-efa1-a749f688608a",
+  "gpu_metadata": "4, GPU-cb2b0088-8405-6617-efa1-a749f688608a, NVIDIA GeForce RTX 5090, 580.178.04, 32607 MiB",
+  "checks": {
+    "output_equal": true,
+    "loss_equal": true,
+    "every_parameter_gradient_equal": true,
+    "parameter_and_buffer_state_equal": true,
+    "optimizer_state_equal": true,
+    "rng_unchanged": true
+  },
+  "off": {
+    "loss": 13.590441703796387,
+    "gradients": {
+      "backbone": 2.361090630236329,
+      "context": 3.339641909285611,
+      "coarse": 1.8728286088358435,
+      "fine": 0.7095549849182512
+    },
+    "state_sha256": "83d8f3f81f555c90c0fb2014feed7cdbc2d6d8893cdc3395043a51f7784d4582"
+  },
+  "on": {
+    "loss": 13.590441703796387,
+    "gradients": {
+      "backbone": 2.361090630236329,
+      "context": 3.339641909285611,
+      "coarse": 1.8728286088358435,
+      "fine": 0.7095549849182512
+    },
+    "state_sha256": "83d8f3f81f555c90c0fb2014feed7cdbc2d6d8893cdc3395043a51f7784d4582"
+  },
+  "precision": "FP32",
+  "TF32": false,
+  "autocast": false,
+  "deterministic_algorithms": true,
+  "input_shape": [
+    1,
+    1,
+    256,
+    256
+  ],
+  "optimizer_steps": 0,
+  "optimizer_state_note": "empty states (gradient-only)",
+  "peak_allocated_MiB": 193.9267578125,
+  "peak_reserved_MiB": 246.0,
+  "real_image_decodes": 0,
+  "exclusive_gpu_checks_passed": true,
+  "timestamp_utc": "2026-12-07T09:27:24.993393+00:00"
+}

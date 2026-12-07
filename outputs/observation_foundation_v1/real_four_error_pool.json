@@ -1,0 +1,18 @@
+{
+  "schema": "lightmatch.observation.v1",
+  "unit": "original_target_pixels",
+  "errors_by_sample": {
+    "osdataset/256/train/6694": [
+      6.441031455993652,
+      6.268209457397461,
+      8.646242141723633,
+      1.7064971923828125,
+      7.102143287658691,
+      7.308734893798828,
+      1.7760967016220093
+    ],
+    "osdataset/256/train/3510": [],
+    "osdataset/256/train/143": [],
+    "osdataset/256/train/4530": []
+  }
+}

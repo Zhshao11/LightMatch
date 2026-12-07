@@ -1,0 +1,33 @@
+{
+  "real_backward_calls": 0,
+  "real_optimizer_steps": 0,
+  "real_pair_ids": [
+    "osdataset/256/train/6694",
+    "osdataset/256/train/3510",
+    "osdataset/256/train/143",
+    "osdataset/256/train/4530"
+  ],
+  "real_off_forwards": 4,
+  "real_on_forwards": 4,
+  "real_unique_pairs": 4,
+  "decoded_real_images": 8,
+  "validation_image_decodes": 0,
+  "test_image_decodes": 0,
+  "GPU_optimizer_steps_total": 2,
+  "GPU_final_recheck_steps": 0,
+  "CPU_final_acceptance_optimizer_steps": 7,
+  "CPU_prior_development_regression_steps": 16,
+  "CPU_optimizer_steps_total": 23,
+  "prior_CPU_explanation": "Initial 11-case selected suite:1; preliminary full 38-case suite:5; intermediate run_tests 38-case:5; intermediate discovery 38-case:5. Final 45-case suite:7. Read-only prechecks and data scripts:0.",
+  "unique_final_test_cases": 45,
+  "test_runs_not_added_to_unique_case_count": true,
+  "formal_training": false,
+  "overfit_training": false,
+  "hyperparameter_search": false,
+  "eight_or_twenty_four_resource_benchmark": false,
+  "existing_untracked_gpu_acceptance_directory": "preserved, not silently added to this branch",
+  "existing_baseline_identity_json": "preserved as pre-existing untracked artifact, not submitted",
+  "historical_records": "tracked historical records preserved; final regression writes redirected to this output directory",
+  "new_learnable_parameters": 0,
+  "new_dependencies": 0
+}

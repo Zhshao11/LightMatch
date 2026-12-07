@@ -1,0 +1,22 @@
+{
+  "final_gradient_parity": {
+    "output_equal": true,
+    "loss_equal": true,
+    "every_parameter_gradient_equal": true,
+    "parameter_and_buffer_state_equal": true,
+    "optimizer_state_equal": true,
+    "rng_unchanged": true
+  },
+  "final_execution_commit": "3af77b0a2d71845b6dde669e21bb0ed935107e83",
+  "preliminary_updated_parameter_state_equal": true,
+  "preliminary_off_on_loss_and_gradient_norms_equal": true,
+  "gpu_optimizer_steps_total_this_task": 2,
+  "final_gradient_check_steps": 0,
+  "updated_optimizer_state_comparison": "not captured on preliminary GPU run; strict full updated optimizer equality tested on CPU",
+  "preliminary_execution": "recorded before final observation-boundary tightening; raw run HEAD was reviewed base with task modifications; script subsequently committed at 262ec87e2199e69de3f63266eedd65b0be48da6e",
+  "files": [
+    "preliminary_gpu_update_parity.json",
+    "gpu_parity.json"
+  ],
+  "use": "engineering parity only, never formal timing/memory score"
+}

@@ -1,0 +1,87 @@
+{
+  "status": "passed",
+  "identity": {
+    "code_commit": "3af77b0a2d71845b6dde669e21bb0ed935107e83",
+    "source_tree_sha256": "5c4a82f2553faed358a21cceaa9e1779c350f2634888d0c6dab6c71dfed335d7",
+    "protocol_sha256": "dca2457eb0fc0324eb6fc729dd6eb3286a59cf51523cc6c874c9dcd05131a259",
+    "config_sha256": "2109efce845b8949f7eeee05066b17e01eee53ec04c1b6778801461570162885",
+    "data_identity": "cece5ef14a72fe3dbd1ad14ffcec96c6347ce75cc57f2955157586632b9e06eb",
+    "weights_state_sha256": "0731e4faabc5bc07098a93a0af9aa10927dcf49e674743de0bdc810b5afcb17c",
+    "git_dirty": true
+  },
+  "pairs": [
+    {
+      "pair_id": "osdataset/256/train/6694",
+      "token": 1,
+      "off_on_prediction_equal": true
+    },
+    {
+      "pair_id": "osdataset/256/train/3510",
+      "token": 11,
+      "off_on_prediction_equal": true
+    },
+    {
+      "pair_id": "osdataset/256/train/143",
+      "token": 20,
+      "off_on_prediction_equal": true
+    },
+    {
+      "pair_id": "osdataset/256/train/4530",
+      "token": 23,
+      "off_on_prediction_equal": true
+    }
+  ],
+  "historical_manifest_sha256": "892975f09a7f23c0010f59b714e90e8ae4fb5c4f3a97488d1daf250bd3e42567",
+  "decoded_images": [
+    {
+      "pair_id": "osdataset/256/train/6694",
+      "role": "module_train",
+      "modality": "optical"
+    },
+    {
+      "pair_id": "osdataset/256/train/6694",
+      "role": "module_train",
+      "modality": "sar"
+    },
+    {
+      "pair_id": "osdataset/256/train/3510",
+      "role": "module_train",
+      "modality": "optical"
+    },
+    {
+      "pair_id": "osdataset/256/train/3510",
+      "role": "module_train",
+      "modality": "sar"
+    },
+    {
+      "pair_id": "osdataset/256/train/143",
+      "role": "module_train",
+      "modality": "optical"
+    },
+    {
+      "pair_id": "osdataset/256/train/143",
+      "role": "module_train",
+      "modality": "sar"
+    },
+    {
+      "pair_id": "osdataset/256/train/4530",
+      "role": "module_train",
+      "modality": "optical"
+    },
+    {
+      "pair_id": "osdataset/256/train/4530",
+      "role": "module_train",
+      "modality": "sar"
+    }
+  ],
+  "forward_calls": 8,
+  "off_passes_per_pair": 1,
+  "on_passes_per_pair": 1,
+  "state_unchanged": true,
+  "backwards": 0,
+  "optimizer_objects": 0,
+  "optimizer_steps": 0,
+  "validation_image_decodes": 0,
+  "test_image_decodes": 0,
+  "statement": "Random initialization wiring only, not method accuracy or generalization results"
+}

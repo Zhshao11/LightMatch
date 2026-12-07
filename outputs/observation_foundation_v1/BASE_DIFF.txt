@@ -1,0 +1,8 @@
+A	scripts/observation_acceptance.py
+A	scripts/observation_gpu_smoke.py
+A	scripts/observation_real_four.py
+A	scripts/observation_synthetic.py
+M	src/lightmatch/models/context/simple.py
+M	src/lightmatch/models/matcher.py
+A	src/lightmatch/observation.py
+A	tests/test_observation.py

@@ -1,0 +1,20 @@
+{
+  "identity": {
+    "code_commit": "3af77b0a2d71845b6dde669e21bb0ed935107e83",
+    "source_tree_sha256": "5c4a82f2553faed358a21cceaa9e1779c350f2634888d0c6dab6c71dfed335d7",
+    "protocol_sha256": "dca2457eb0fc0324eb6fc729dd6eb3286a59cf51523cc6c874c9dcd05131a259",
+    "config_sha256": "2109efce845b8949f7eeee05066b17e01eee53ec04c1b6778801461570162885",
+    "data_identity": {
+      "kind": "synthetic_translation_x2_and_invalid",
+      "size": 64,
+      "seed": 20261204
+    },
+    "weights_state_sha256": "0731e4faabc5bc07098a93a0af9aa10927dcf49e674743de0bdc810b5afcb17c",
+    "git_dirty": true
+  },
+  "records": 2,
+  "real_image_decodes": 0,
+  "optimizer_steps": 0,
+  "formal_training": false,
+  "resource_eight_instances_loaded": false
+}

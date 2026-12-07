@@ -1,0 +1,44 @@
+{
+  "sample_id": "synthetic/random_translation",
+  "window_ids": [
+    "w0",
+    "w1",
+    "w2"
+  ],
+  "source_ids": [
+    9,
+    18,
+    27
+  ],
+  "source_xy": [
+    [
+      8.0,
+      8.0
+    ],
+    [
+      16.0,
+      16.0
+    ],
+    [
+      24.0,
+      24.0
+    ]
+  ],
+  "target_center_xy": [
+    [
+      8.0,
+      8.0
+    ],
+    [
+      16.0,
+      16.0
+    ],
+    [
+      24.0,
+      24.0
+    ]
+  ],
+  "fine_stride": 2,
+  "window_side": 9,
+  "support_rule": "image_valid_mask_bilinear_strict_gt_0.999_zero_border"
+}
