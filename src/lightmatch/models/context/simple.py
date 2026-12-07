@@ -17,6 +17,10 @@ class CrossContext(nn.Module):
         score=self.q(a)@self.k(b).T/a.shape[-1]**.5
         p=safe_softmax(score,valid_a[:,None]&valid_b[None,:])
         z=self.norm(a+p@self.v(b));return self.outnorm(z+self.ff(z))*valid_a[:,None]
-    def forward(self,f0,f1):
+    def forward(self,f0,f1,*,capture=False):
         a,b=self.prepare(f0),self.prepare(f1)
-        return self.interact(a,b,f0['coarse_valid'],f1['coarse_valid']),self.interact(b,a,f1['coarse_valid'],f0['coarse_valid'])
+        a_after=self.interact(a,b,f0['coarse_valid'],f1['coarse_valid'])
+        b_after=self.interact(b,a,f1['coarse_valid'],f0['coarse_valid'])
+        if capture:
+            return a_after,b_after,a,b
+        return a_after,b_after

@@ -20,7 +20,7 @@ class LightMatch(nn.Module):
         if mask is None:mask=torch.ones((1,*image.shape[-2:]),dtype=torch.bool,device=image.device)
         if mask.shape!=(1,*image.shape[-2:]) or mask.dtype!=torch.bool or mask.device!=image.device:raise ValueError('Mask must be boolean [1,H,W] on image device')
         return mask
-    def forward(self,image0,image1,*,image_valid_mask0=None,image_valid_mask1=None,frame0=None,frame1=None,diagnostics=False):
+    def forward(self,image0,image1,*,image_valid_mask0=None,image_valid_mask1=None,frame0=None,frame1=None,diagnostics=False,observation=None):
         # Deliberately no GT/label/dictionary input accepted.
         mask0=self._validate(image0,image_valid_mask0);mask1=self._validate(image1,image_valid_mask1)
         if image0.device!=image1.device:raise ValueError('Image devices differ')
@@ -34,7 +34,11 @@ class LightMatch(nn.Module):
                 stages[name]=(time.perf_counter()-start)*1000
             return value
         f0,f1=stage('feature_extraction',lambda:(self.backbone(image0,mask0,'optical'),self.backbone(image1,mask1,'sar')))
-        a,b=stage('coarse_context',lambda:self.context(f0,f1))
+        capture_observation=observation is not None and (getattr(observation,'mode',None) or (observation.get('mode') if isinstance(observation,dict) else 'scalar')) != 'off'
+        if capture_observation:
+            a,b,a_before,b_before=stage('coarse_context',lambda:self.context(f0,f1,capture=True))
+        else:
+            a,b=stage('coarse_context',lambda:self.context(f0,f1))
         coarse=stage('coarse_correlation_selection',lambda:self.coarse(a,b,f0['coarse_valid'],f1['coarse_valid']))
         ids=coarse['ids'];xy0=f0['coarse_xy'][ids[:,0]];xy1=f1['coarse_xy'][ids[:,1]]
         if len(ids):
@@ -52,4 +56,13 @@ class LightMatch(nn.Module):
             h,w=frame.original_hw;valid=valid&torch.isfinite(points).all(-1)&((points>=0)&(points<=points.new_tensor([w-1,h-1]))).all(-1)
         score=coarse['confidence'][ids[:,0],ids[:,1]]*fine['local_score']
         state='ok' if valid.any() else ('all_invalid' if not f0['coarse_valid'].any() or not f1['coarse_valid'].any() else 'no_valid_matches')
-        return dict(source_xy=source,target_xy=target,confidence=score,valid=valid,status=state,coarse_ids=ids,candidate_origin='inference_only',features=(f0,f1),coarse=coarse,fine=fine,diagnostics=dict(input_mask_kind='image_valid_mask_only',local_rejection='not_implemented_support_check_only',stage_ms=stages,features=[f0['metadata'],f1['metadata']],coarse_matrix_shape=list(coarse['logits'].shape),candidate_count=len(ids),enhanced_shape=self.fine.last_enhanced_shape))
+        result=dict(source_xy=source,target_xy=target,confidence=score,valid=valid,status=state,coarse_ids=ids,candidate_origin='inference_only',features=(f0,f1),coarse=coarse,fine=fine,diagnostics=dict(input_mask_kind='image_valid_mask_only',local_rejection='not_implemented_support_check_only',stage_ms=stages,features=[f0['metadata'],f1['metadata']],coarse_matrix_shape=list(coarse['logits'].shape),candidate_count=len(ids),enhanced_shape=self.fine.last_enhanced_shape))
+        if capture_observation:
+            result['observation_capture']={
+                'coarse_before0':a_before.detach(), 'coarse_before1':b_before.detach(),
+                'coarse_after0':a.detach(), 'coarse_after1':b.detach(),
+                'source_valid0':f0['coarse_valid'].detach(), 'source_valid1':f1['coarse_valid'].detach(),
+                'source_xy0':f0['coarse_xy'].detach(), 'source_xy1':f1['coarse_xy'].detach(),
+                'input_hw0':tuple(f0['metadata']['input_hw']), 'input_hw1':tuple(f1['metadata']['input_hw']),
+            }
+        return result
