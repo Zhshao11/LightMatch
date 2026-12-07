@@ -330,9 +330,11 @@ def build_observation(output,request,*,source_positive,reference=None,supervisio
                       labels=None,sample_id=None,data_identity=None,protocol_sha256=None,config_sha256=None,
                       source_code_commit=None,source_tree_sha256=None,weights_state_sha256=None,
                       error_pool=None,training_detail=None):
+    if 'pair_outputs' in output:raise ValueError('Use build_batch_observations for a batched output')
     req=request_config(request)
     if req.mode=='off':return None
     if not sample_id:raise ValueError('Explicit sample identity required')
+    if 'sample_id' in output and output['sample_id']!=sample_id:raise ValueError('Output/observation sample ID mismatch')
     if req.mode=='detail' and sample_id not in req.detail_sample_ids:
         raise ValueError('Detail export requires explicit sample allowlist')
     capture=output.get('observation_capture')
@@ -430,6 +432,7 @@ def attach_geometry(record,*,pair_id,predictions,reference,mask0=None,mask1=None
     from lightmatch.evaluation import registration_metrics as core
     from lightmatch.evaluation.adapter import prediction_arrays
     if record['sample_id']!=pair_id:raise ValueError('Observation/geometry sample identity mismatch')
+    if 'sample_id' in predictions and predictions['sample_id']!=pair_id:raise ValueError('Prediction/geometry sample identity mismatch')
     source,target,score=prediction_arrays(predictions)
     try:
         row=core.evaluate_pair(pair_id,source,target,score,reference,mask0=mask0,mask1=mask1,width=width,height=height)
@@ -481,3 +484,46 @@ def write_jsonl(path,records):
 def write_summary(path,summary):
     path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(json.dumps(summary,ensure_ascii=False,allow_nan=False,indent=2)+'\n')
+
+
+@torch.no_grad()
+def build_batch_observations(output,request,*,references,supervision_masks,known_sources=None,
+                              data_identities=None,error_pool=None,training_detail=None,**run_identity):
+    """Explicit row/ID join; never interpret a flattened cross-pair match set."""
+    pairs=output['pair_outputs'];batch=len(pairs)
+    if references.shape!=(batch,3,3) or any(mask.shape[0]!=batch for mask in supervision_masks):
+        raise ValueError('Observation reference/support batch mismatch')
+    if data_identities is not None and set(data_identities)!=set(output['sample_ids']):
+        raise ValueError('Observation data identity map does not match the batch')
+    records=[]
+    for index,pair in enumerate(pairs):
+        masks=tuple(mask[index:index+1] for mask in supervision_masks)
+        known=None if known_sources is None else known_sources[index]
+        # Callers provide unchanged supervision configuration in the identity
+        # envelope explicitly; no labels are inferred from candidate outputs.
+        config=run_identity['supervision_config']
+        labels=nominal_labels(pair,references[index],masks,config,known_source=known)
+        identity={k:v for k,v in run_identity.items() if k!='supervision_config'}
+        detail=None if training_detail is None else training_detail['pair_details'][index]
+        if detail is not None and detail['sample_id']!=pair['sample_id']:raise ValueError('Training/observation identity mismatch')
+        record=build_observation(pair,request,source_positive=labels['positive'],labels=labels,
+            reference=references[index],supervision_masks=masks,sample_id=pair['sample_id'],
+            data_identity=None if data_identities is None else data_identities[pair['sample_id']],
+            error_pool=error_pool,training_detail=detail,**identity)
+        if record is not None:record['batch_index']=index
+        records.append(record)
+    return records
+
+
+@torch.no_grad()
+def fixed_window_batch_diagnostic(model,output,manifests,image_masks,*,detail_limit=64):
+    pairs={pair['sample_id']:pair for pair in output['pair_outputs']}
+    if len({manifest.sample_id for manifest in manifests})!=len(manifests):raise ValueError('Duplicate fixed-window sample')
+    records=[]
+    for manifest in manifests:
+        if manifest.sample_id not in pairs:raise ValueError('Fixed-window sample is absent from current batch')
+        pair=pairs[manifest.sample_id];index=pair['batch_index']
+        record=fixed_window_diagnostic(model,pair['features'],manifest,
+                    tuple(mask[index:index+1] for mask in image_masks),detail_limit=detail_limit)
+        record['batch_index']=index;records.append(record)
+    return records

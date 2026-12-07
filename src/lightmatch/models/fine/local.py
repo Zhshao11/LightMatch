@@ -11,9 +11,9 @@ class LocalRefiner(nn.Module):
         self.register_buffer('offsets',torch.stack((x,y),-1).float()*2)
         self.enhance=nn.Sequential(nn.Conv2d(cin,cfg['dim'],3,padding=1),nn.GELU(),nn.Conv2d(cfg['dim'],cfg['dim'],3,padding=1),nn.GELU())
         self.last_enhanced_shape=None
-    def sample(self,feat,xy):
+    def sample(self,feat,xy,*,batch_indices=None):
         positions=xy[:,None,None,:]+self.offsets
-        patches=sample_map(feat,positions,stride=2).permute(0,3,1,2).contiguous()
+        patches=sample_map(feat,positions,stride=2,batch_indices=batch_indices).permute(0,3,1,2).contiguous()
         return patches,positions
     def enhance_windows(self,p0,p1):
         self.last_enhanced_shape=list(torch.cat([p0,p1]).shape)

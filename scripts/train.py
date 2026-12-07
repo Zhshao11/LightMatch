@@ -5,7 +5,7 @@ from lightmatch.losses.supervision import training_loss
 from lightmatch.identity import run_identity,state_hash,save_checkpoint,load_checkpoint
 from lightmatch.data.protocol import audit
 from lightmatch.data.inputs import prediction_inputs, supervision_masks
-from lightmatch.training import train_presentations
+from lightmatch.training import train_actual_batches
 
 def optimizer_for(model,cfg):
     opt=torch.optim.AdamW(model.parameters(),lr=cfg['optimizer']['lr'],weight_decay=cfg['optimizer']['weight_decay'])
@@ -67,8 +67,8 @@ def formal(args,cfg):
         with (checkpoint_dir/'training.jsonl').open('a') as log:
             def presentation(record):
                 log.write(json.dumps(record,allow_nan=False)+'\n');log.flush()
-            train_presentations(model,opt,sched,ds,epoch,cursor,device=args.device,
-                                effective_batch=batch,seed=cfg['seed'],on_boundary=boundary,
+            train_actual_batches(model,opt,sched,ds,epoch,cursor,device=args.device,
+                                actual_batch=batch,drop_last=True,seed=cfg['seed'],on_boundary=boundary,
                                 on_presentation=presentation)
         model.eval();rows=[]
         with torch.inference_mode():

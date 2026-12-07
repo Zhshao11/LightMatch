@@ -22,5 +22,19 @@ class FeatureBackbone(nn.Module):
         shallow=layers[0](x); middle=layers[1](shallow); coarse=layers[2](middle)
         points=grid(coarse.shape[-2:],8,image.device)
         return dict(coarse=coarse,fine=shallow,coarse_xy=points,
-                    coarse_valid=supported(mask,points),mask=mask,
+                    coarse_valid=(supported(mask,points) if image.shape[0]==1 else torch.stack([supported(mask[i:i+1],points) for i in range(image.shape[0])])),mask=mask,
                     metadata=dict(input_hw=list(image.shape[-2:]),fine_hw=list(shallow.shape[-2:]),middle_hw=list(middle.shape[-2:]),coarse_hw=list(coarse.shape[-2:]),channels=[shallow.shape[1],middle.shape[1],coarse.shape[1]],strides=[2,4,8],center_offset_xy=[0,0]))
+
+
+def split_features(features,index):
+    """A graph-preserving view of a single pair, after the genuinely batched CNN.
+
+    The batch index is retained explicitly. Coarse positions are the common
+    per-raster grid, never concatenated across images.
+    """
+    batch=features['coarse'].shape[0]
+    if not 0<=index<batch:raise IndexError('Feature batch index')
+    valid=features['coarse_valid']
+    return dict(coarse=features['coarse'][index:index+1],fine=features['fine'][index:index+1],
+                coarse_xy=features['coarse_xy'],coarse_valid=valid if batch==1 else valid[index],
+                mask=features['mask'][index:index+1],metadata=features['metadata'],batch_index=index)

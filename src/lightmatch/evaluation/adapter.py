@@ -23,6 +23,7 @@ class ResourcePair:
 
 
 def prediction_arrays(output):
+    if 'pair_outputs' in output:raise ValueError('Split batched predictions before geometry; use batch_prediction_arrays')
     valid=output['valid']
     return tuple(output[k][valid].detach().double().cpu().numpy() for k in ('source_xy','target_xy','confidence'))
 
@@ -85,3 +86,7 @@ def resource_bundle(model,samples,metadata):
         raise ValueError('Only the reviewed module-eight track or synthetic contracts are supported here')
     return dict(model=model,samples=samples,prepare_inputs=prepare_image_pair,
                 forward_fn=forward_fn,opaque_ops_present=False,opaque_specs=(),metadata=metadata)
+
+
+def batch_prediction_arrays(output):
+    return {pair['sample_id']:prediction_arrays(pair) for pair in output['pair_outputs']}
