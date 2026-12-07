@@ -55,10 +55,10 @@ def fine_loss(fine,matrix,mask0,mask1,cfg,*,return_sum=False):
     mean=terms.mean();count=int(usable.sum())
     return (mean,count,terms.sum()) if return_sum else (mean,count)
 
-def training_loss(model,output,matrix,*,sampling_identity,supervision_support_masks):
+def training_loss(model,output,matrix,*,sampling_identity,supervision_support_masks,diagnostics=True):
     if 'pair_outputs' in output:
         return training_loss_batch(model,output,matrix,sampling_identity=sampling_identity,
-                                   supervision_support_masks=supervision_support_masks)
+                                   supervision_support_masks=supervision_support_masks,diagnostics=diagnostics)
     cfg=model.config['supervision'];f0,f1=output['features']
     if cfg['auxiliary_sampling']!='spatial_stratified_unique_source_v1':
         raise ValueError('Unknown auxiliary sampling algorithm')
@@ -71,12 +71,18 @@ def training_loss(model,output,matrix,*,sampling_identity,supervision_support_ma
     auxiliary,n_aux,aux_sum=fine_loss(aux,matrix,*supervision_support_masks,cfg,return_sum=True)
     fine=(native*n_native+auxiliary*n_aux)/max(n_native+n_aux,1)
     native_ids=output['coarse_ids']
-    native_report=local_window_report(output['fine'],matrix,supervision_support_masks,f0['metadata']['input_hw'],
-                        coarse_scores=output['coarse']['confidence'][native_ids[:,0],native_ids[:,1]])
-    aux_report=local_window_report(aux,matrix,supervision_support_masks,f0['metadata']['input_hw'])
-    eligible=f0['coarse_xy'][labels['positive'].any(-1)]
-    aux_report['spatial']=spatial_coverage(f0['coarse_xy'][ids[:,0]],f0['metadata']['input_hw'],
-                                          strata=tuple(cfg['auxiliary_strata']),eligible_xy=eligible)
+    if diagnostics:
+        native_report=local_window_report(output['fine'],matrix,supervision_support_masks,f0['metadata']['input_hw'],
+                            coarse_scores=output['coarse']['confidence'][native_ids[:,0],native_ids[:,1]])
+        aux_report=local_window_report(aux,matrix,supervision_support_masks,f0['metadata']['input_hw'])
+        eligible=f0['coarse_xy'][labels['positive'].any(-1)]
+        aux_report['spatial']=spatial_coverage(f0['coarse_xy'][ids[:,0]],f0['metadata']['input_hw'],
+                                              strata=tuple(cfg['auxiliary_strata']),eligible_xy=eligible)
+    else:
+        native_report=dict(windows=len(native_ids),effective_supervised=n_native,
+                           effective_supervision_ratio=n_native/len(native_ids) if len(native_ids) else 0.)
+        aux_report=dict(windows=len(ids),effective_supervised=n_aux,
+                        effective_supervision_ratio=n_aux/len(ids) if len(ids) else 0.)
     native_report['loss']=float(native.detach());aux_report['loss']=float(auxiliary.detach())
     if 'sample_id' in output:
         for report in (native_report,aux_report):report.update(sample_id=output['sample_id'],batch_index=output['batch_index'])
@@ -90,7 +96,7 @@ def training_loss(model,output,matrix,*,sampling_identity,supervision_support_ma
         training_only_ids=ids.detach().cpu().tolist(),sampling_identity=dict(sampling_identity),
         auxiliary_seed=str(sampling_seed(sampling_identity)),
         native_path=native_report,auxiliary_path=aux_report,
-        coarse_labels=coarse_label_report(labels,f0['coarse_xy'],f0['metadata']['input_hw'],cfg))
+        coarse_labels=coarse_label_report(labels,f0['coarse_xy'],f0['metadata']['input_hw'],cfg) if diagnostics else None)
 
 
 def reduce_pair_objectives(losses):
@@ -104,7 +110,7 @@ def reduce_pair_objectives(losses):
     return sum(losses)/len(losses)
 
 
-def training_loss_batch(model,output,matrices,*,sampling_identity,supervision_support_masks):
+def training_loss_batch(model,output,matrices,*,sampling_identity,supervision_support_masks,diagnostics=True):
     pairs=output['pair_outputs'];batch=len(pairs)
     if matrices.shape!=(batch,3,3) or len(sampling_identity)!=batch:
         raise ValueError('Batched supervision matrices/identities do not match actual pairs')
@@ -114,7 +120,7 @@ def training_loss_batch(model,output,matrices,*,sampling_identity,supervision_su
     losses=[];details=[]
     for index,pair in enumerate(pairs):
         loss,detail=training_loss(model,pair,matrices[index],sampling_identity=sampling_identity[index],
-                    supervision_support_masks=tuple(mask[index:index+1] for mask in supervision_support_masks))
+                    supervision_support_masks=tuple(mask[index:index+1] for mask in supervision_support_masks),diagnostics=diagnostics)
         losses.append(loss);detail.update(sample_id=pair['sample_id'],batch_index=index)
         details.append(detail)
     return reduce_pair_objectives(losses),dict(batch_size=batch,sample_ids=list(output['sample_ids']),
