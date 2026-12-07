@@ -34,8 +34,14 @@ class LightMatch(nn.Module):
                 stages[name]=(time.perf_counter()-start)*1000
             return value
         f0,f1=stage('feature_extraction',lambda:(self.backbone(image0,mask0,'optical'),self.backbone(image1,mask1,'sar')))
-        capture_observation=observation is not None and (getattr(observation,'mode',None) or (observation.get('mode') if isinstance(observation,dict) else 'scalar')) != 'off'
-        if capture_observation:
+        capture_observation=False
+        capture_ranking=False
+        if observation is not None:
+            from lightmatch.observation import request_config
+            observation=request_config(observation)
+            capture_observation=observation.mode!='off'
+            capture_ranking=capture_observation and 'ranking' in observation.items
+        if capture_ranking:
             a,b,a_before,b_before=stage('coarse_context',lambda:self.context(f0,f1,capture=True))
         else:
             a,b=stage('coarse_context',lambda:self.context(f0,f1))
@@ -59,10 +65,13 @@ class LightMatch(nn.Module):
         result=dict(source_xy=source,target_xy=target,confidence=score,valid=valid,status=state,coarse_ids=ids,candidate_origin='inference_only',features=(f0,f1),coarse=coarse,fine=fine,diagnostics=dict(input_mask_kind='image_valid_mask_only',local_rejection='not_implemented_support_check_only',stage_ms=stages,features=[f0['metadata'],f1['metadata']],coarse_matrix_shape=list(coarse['logits'].shape),candidate_count=len(ids),enhanced_shape=self.fine.last_enhanced_shape))
         if capture_observation:
             result['observation_capture']={
-                'coarse_before0':a_before.detach(), 'coarse_before1':b_before.detach(),
-                'coarse_after0':a.detach(), 'coarse_after1':b.detach(),
                 'source_valid0':f0['coarse_valid'].detach(), 'source_valid1':f1['coarse_valid'].detach(),
                 'source_xy0':f0['coarse_xy'].detach(), 'source_xy1':f1['coarse_xy'].detach(),
                 'input_hw0':tuple(f0['metadata']['input_hw']), 'input_hw1':tuple(f1['metadata']['input_hw']),
+                'fine_window_side':self.fine.cfg['window'],
+                'target_input_to_original':torch.linalg.inv(frame1.original_to_input).detach(),
             }
+            if capture_ranking:
+                result['observation_capture'].update(coarse_before0=a_before.detach(),coarse_before1=b_before.detach(),
+                                                     coarse_after0=a.detach(),coarse_after1=b.detach())
         return result

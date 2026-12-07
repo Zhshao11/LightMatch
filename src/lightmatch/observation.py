@@ -1,329 +1,483 @@
-"""Read-only, bounded observations for the existing LightMatch forward path.
+"""Read-only external diagnostics for LightMatch; no trainable parameters.
 
-The model only captures detached coarse tensors when an ObservationRequest is
-explicitly supplied. Reference geometry, supervision masks, and metric code are
-accepted here, outside ``LightMatch.forward``.
+Forward captures only requested, detached tensors from the same computation.
+Labels, reference support, ranking and metrics are combined *outside* forward.
 """
 from __future__ import annotations
-
-from dataclasses import dataclass, asdict
+from collections import Counter
+from dataclasses import dataclass
+import hashlib
 import json
+import math
 from pathlib import Path
-from typing import Any
 
 import numpy as np
 import torch
 
 from lightmatch.geometry import supported, transform
-from lightmatch.losses.diagnostics import fine_target_geometry, local_window_report
+from lightmatch.losses.diagnostics import local_window_report
 from lightmatch.losses.sampling import spatial_coverage
 
-SCHEMA_VERSION = "lightmatch.observation.v1"
-OBSERVATION_VERSION = "observation_foundation_v1"
+SCHEMA_VERSION = 'lightmatch.observation.v1'
+OBSERVATION_VERSION = 'observation_foundation_v1'
+ITEMS = ('ranking', 'candidate', 'local', 'workload')
 
 
 @dataclass(frozen=True)
 class ObservationRequest:
-    mode: str = "scalar"  # scalar | detail | off
+    mode: str = 'scalar'
+    items: tuple = ITEMS
     detail_limit: int = 64
+    detail_sample_ids: tuple = ()
     rank_top_k: int = 5
+    rank_block_rows: int = 32
 
     def __post_init__(self):
-        if self.mode not in ("scalar", "detail", "off"):
-            raise ValueError("mode must be scalar, detail, or off")
-        if self.detail_limit < 0 or self.rank_top_k < 1:
-            raise ValueError("detail_limit must be nonnegative and rank_top_k positive")
+        if self.mode not in ('scalar', 'detail', 'off'):
+            raise ValueError('Observation mode must be scalar, detail, or off')
+        if not isinstance(self.detail_limit, int) or not 0 <= self.detail_limit <= 1024:
+            raise ValueError('detail_limit must be an integer in [0,1024]')
+        if self.rank_top_k != 5 or not 1 <= self.rank_block_rows <= 256:
+            raise ValueError('Diagnostic top5 is fixed; block rows must be in [1,256]')
+        if set(self.items)-set(ITEMS) or len(self.items)!=len(set(self.items)):
+            raise ValueError('Unknown or repeated observation item')
+        if not all(isinstance(s,str) and s for s in self.detail_sample_ids):
+            raise ValueError('Detail sample IDs must be explicit nonempty strings')
 
 
-def observation_enabled(request: ObservationRequest | dict | None) -> bool:
-    if request is None:
-        return False
-    mode = request.mode if isinstance(request, ObservationRequest) else request.get("mode", "scalar")
-    return mode != "off"
+def request_config(request):
+    if isinstance(request,ObservationRequest):return request
+    if isinstance(request,dict):return ObservationRequest(**request)
+    raise TypeError('Expected ObservationRequest or its configuration dictionary')
 
 
-def _request(request):
-    if request is None:
-        return ObservationRequest()
-    return request if isinstance(request, ObservationRequest) else ObservationRequest(**request)
+def observation_enabled(request):
+    return request is not None and request_config(request).mode!='off'
 
 
-def _detach_cpu(value):
-    if isinstance(value, torch.Tensor):
-        return value.detach().cpu()
+def canonical(value):
+    return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False).encode()).hexdigest()
+
+
+def stats(values):
+    a=np.asarray(values,dtype=np.float64).reshape(-1)
+    if not np.isfinite(a).all():raise ValueError('Error statistics require finite values')
+    if not len(a):return dict(count=0,sum=None,mean=None,median=None,p90=None,status='no_valid_errors')
+    return dict(count=len(a),sum=float(a.sum()),mean=float(a.mean()),
+                median=float(np.quantile(a,.5,method='linear')),p90=float(np.quantile(a,.9,method='linear')),status='ok')
+
+
+def ratio(n,d):return n/d if d else None
+
+
+def _bounded(rows,limit):
+    return dict(rows=rows[:limit],actual_count=min(len(rows),limit),total_count=len(rows),
+                limit=limit,truncated=len(rows)>limit)
+
+
+def _json_safe(value):
+    if isinstance(value,torch.Tensor):
+        if value.requires_grad or value.grad_fn is not None:raise ValueError('Attached computation graph in observation export')
+        return _json_safe(value.cpu().tolist())
+    if isinstance(value,np.ndarray):return _json_safe(value.tolist())
+    if isinstance(value,dict):return {k:_json_safe(v) for k,v in value.items()}
+    if isinstance(value,(tuple,list)):return [_json_safe(v) for v in value]
+    if isinstance(value,(float,np.floating)):return float(value) if np.isfinite(value) else None
+    if isinstance(value,np.integer):return int(value)
     return value
 
 
-def _scalar(value):
-    value = float(value)
-    if not np.isfinite(value):
-        raise ValueError("observation scalar is non-finite")
-    return value
+class ErrorPool:
+    """Exact finite errors kept separately for pooled quantiles; no feature graphs.
 
-
-def _stats(values):
-    values = torch.as_tensor(values, dtype=torch.float64).flatten()
-    values = values[torch.isfinite(values)]
-    if not len(values):
-        return {"count": 0, "sum": None, "mean": None, "median": None, "p90": None}
-    return {"count": int(len(values)), "sum": _scalar(values.sum()),
-            "mean": _scalar(values.mean()), "median": _scalar(torch.quantile(values, .5)),
-            "p90": _scalar(torch.quantile(values, .9))}
-
-
-def _stable_ranks(scores, valid):
-    """Ranks are one-based, descending score, ascending target ID ties."""
-    order = torch.argsort(scores.masked_fill(~valid, -torch.inf), descending=True, stable=True)
-    ranks = torch.empty_like(order)
-    ranks[order] = torch.arange(1, len(order) + 1, device=order.device)
-    return ranks
+    Scalar pair records contain only count/sum/quantiles. This external accumulator
+    retains actual finite errors and sample IDs; it never retains model tensors.
+    """
+    def __init__(self):self.values={}
+    def add(self,sample_id,values):
+        if sample_id in self.values:raise ValueError('Duplicate error-pool sample ID')
+        array=np.asarray(values,dtype=np.float64).reshape(-1)
+        if not np.isfinite(array).all():raise ValueError('Nonfinite pooling input')
+        self.values[sample_id]=array.tolist()
+    def summary(self,expected_ids):
+        if set(expected_ids)!=set(self.values):raise ValueError('Error pool does not contain the same pair records')
+        return stats([v for key in expected_ids for v in self.values[key]])
+    def export(self):return dict(schema=SCHEMA_VERSION,unit='original_target_pixels',errors_by_sample=self.values)
 
 
 @torch.no_grad()
-def _rank_one(features0, features1, valid0, valid1, positive, top_k):
-    if not len(features0) or not len(features1):
-        return dict(source_count=0, positive_source_count=0, unknown_source_count=0,
-                    rank1_numerator=0, topk_numerator=0, denominator=0,
-                    best_positive_ranks=[], status="empty")
-    scores = torch.nn.functional.normalize(features0, dim=-1) @ torch.nn.functional.normalize(features1, dim=-1).T
-    allowed = valid0[:, None] & valid1[None, :]
-    source_reliable = positive.any(-1) & valid0
-    unknown = valid0 & ~positive.any(-1)
-    ranks = []
-    for i in torch.nonzero(source_reliable, as_tuple=False).flatten().tolist():
-        order_rank = _stable_ranks(scores[i], allowed[i])
-        best = int(order_rank[positive[i] & valid1].min())
-        ranks.append(best)
-    ranks_t = torch.as_tensor(ranks, dtype=torch.long)
-    k = min(top_k, int(positive.shape[1]))
-    return dict(source_count=int(valid0.sum()), positive_source_count=len(ranks),
-                unknown_source_count=int(unknown.sum()), rank1_numerator=int((ranks_t == 1).sum()),
-                topk_numerator=int((ranks_t <= k).sum()), denominator=len(ranks),
-                best_positive_ranks=ranks, top_k=k, status="ok" if ranks else "no_reliable_positive")
+def nominal_labels(output,reference_input,supervision_masks,cfg,*,known_source=None):
+    """Reuse existing coarse label rules without changing supervision or inference.
+
+    `known_source=False` is an explicit external unknown annotation. With nominal
+    OS geometry, it defaults to valid source reference support; this remains
+    proxy geometry, never an assertion of physical cross-modal reliability.
+    """
+    from lightmatch.losses.supervision import direction_labels
+    f0,f1=output['features']
+    labels=direction_labels(f0['coarse_xy'],f1['coarse_xy'],*supervision_masks,reference_input,cfg)
+    known=labels['source_valid'] if known_source is None else known_source.bool() & labels['source_valid']
+    if known.shape!=labels['source_valid'].shape:raise ValueError('Unknown/source grid mismatch')
+    labels['known_source']=known.detach()
+    return labels
 
 
-def _ranking_pair(before, after, valid0, valid1, positive, top_k):
-    return {"before": _rank_one(before, after.new_tensor([]) if False else before, valid0, valid1, positive, top_k)}
+def _classification(valid0,valid1,positive,labels=None):
+    positive=positive.detach().bool() & valid0[:,None] & valid1[None,:]
+    if labels is None:
+        known=valid0.clone();covisible=positive.any(-1)
+    else:
+        known=labels['known_source'].detach().bool() & valid0
+        covisible=labels['covisible'].detach().bool()
+    eligible=valid0 & known & covisible & positive.any(-1)
+    return positive,dict(eligible=eligible,unknown=valid0 & ~known,
+                         unmatchable=valid0 & known & ~covisible,
+                         visible_without_positive=valid0 & known & covisible & ~positive.any(-1))
 
 
 @torch.no_grad()
-def coarse_ranking_report(capture, positive, *, top_k=5):
-    """Compare pre/post interaction descriptors with identical diagnostic readout."""
-    positive = positive.bool().detach()
-    v0, v1 = capture["source_valid0"].bool(), capture["source_valid1"].bool()
-    def one(left, right):
-        return _rank_one(left, right, v0, v1, positive, top_k)
-    return dict(before=one(capture["coarse_before0"], capture["coarse_before1"]),
-                after=one(capture["coarse_after0"], capture["coarse_after1"]),
-                readout="cosine_normalized_descriptors; stable descending score, target ID ascending ties",
+def coarse_ranking_report(capture,positive,*,labels=None,top_k=5,block_rows=32,detail_limit=0):
+    """Same cosine readout before/after; blockwise, deterministic target-ID ties."""
+    v0,v1=capture['source_valid0'],capture['source_valid1']
+    positive,classes=_classification(v0,v1,positive,labels)
+    eligible=classes['eligible'];targets=torch.nonzero(v1).flatten()
+    selected=torch.nonzero(eligible).flatten()
+    def one(left,right):
+        left=torch.nn.functional.normalize(left.detach(),dim=-1)
+        right=torch.nn.functional.normalize(right.detach(),dim=-1)
+        ranks=[];rows=[]
+        for start in range(0,len(selected),block_rows):
+            ids=selected[start:start+block_rows]
+            scores=left[ids]@right[targets].T
+            for offset,source_id in enumerate(ids.tolist()):
+                # targets is ascending; stable sorting breaks ties by target ID.
+                order=torch.argsort(scores[offset],descending=True,stable=True)
+                hits=positive[source_id,targets[order]]
+                best=int(torch.nonzero(hits).flatten()[0])+1
+                ranks.append(best)
+                if len(rows)<detail_limit:
+                    rows.append(dict(source_id=source_id,best_legal_positive_rank=best,
+                                     top_target_id=int(targets[order[0]])))
+        histogram=dict(sorted(Counter(ranks).items()))
+        r=np.asarray(ranks,dtype=np.int64)
+        return dict(denominator=len(ranks),rank1_numerator=int((r==1).sum()),
+                    rank1_ratio=ratio(int((r==1).sum()),len(ranks)),
+                    topk_numerator=int((r<=min(5,len(targets))).sum()),
+                    topk_ratio=ratio(int((r<=min(5,len(targets))).sum()),len(ranks)),
+                    top_k=min(5,len(targets)),best_positive_rank=stats(r),
+                    rank_histogram={str(k):v for k,v in histogram.items()},
+                    status='ok' if len(ranks) else 'no_reliable_positive',
+                    detail=dict(rows=rows,actual_count=len(rows),total_count=len(ranks),
+                                limit=detail_limit,truncated=len(ranks)>len(rows)))
+    before=one(capture['coarse_before0'],capture['coarse_before1'])
+    after=one(capture['coarse_after0'],capture['coarse_after1'])
+    return dict(before=before,after=after,source_count=int(v0.sum()),legal_target_count=int(v1.sum()),
+                unknown_source_count=int(classes['unknown'].sum()),
+                unmatchable_source_count=int(classes['unmatchable'].sum()),
+                visible_without_positive_source_count=int(classes['visible_without_positive'].sum()),
+                invalid_source_count=int((~v0).sum()),
+                readout='L2-normalized cosine; score descending; target ID ascending ties; no dustbin',
                 used_for_candidate_selection=False,
-                source_set="same valid source positions with at least one supplied positive target")
-
-
-def _ratio(numerator, denominator):
-    return None if denominator == 0 else _scalar(numerator / denominator)
+                diagnostic_work=dict(dot_products_per_phase=len(selected)*len(targets),
+                                     descriptor_dim=int(capture['coarse_before0'].shape[-1]),block_rows=block_rows))
 
 
 @torch.no_grad()
-def candidate_report(output, positive, matrix, supervision_masks, *, strata=(4, 4), detail_limit=0):
-    """Report only actual inference candidates; auxiliary IDs never enter here."""
-    f0, f1 = output["features"]
-    ids = output["coarse_ids"].detach()
-    fine = output["fine"]
-    geom = fine_target_geometry(fine, matrix, *supervision_masks)
-    positive = positive.bool().detach()
-    eligible = positive.any(-1) & f0["coarse_valid"]
-    candidate_source = ids[:, 0] if len(ids) else ids.new_empty(0)
-    source_has_candidate = torch.zeros(len(eligible), dtype=torch.bool, device=eligible.device)
-    source_has_valid = torch.zeros(len(eligible), dtype=torch.bool, device=eligible.device)
-    for row, source_id in enumerate(candidate_source.tolist()):
-        if 0 <= source_id < len(eligible) and eligible[source_id]:
-            source_has_candidate[source_id] = True
-            if bool(geom["usable"][row]):
-                source_has_valid[source_id] = True
-    candidate_count = len(ids)
-    usable = geom["usable"]
-    inside = geom["inside"]
-    support_invalid = inside & ~geom["target_supported"]
-    details = []
-    limit = min(detail_limit, candidate_count)
-    for i in range(limit):
-        details.append(dict(candidate_id=i, source_id=int(ids[i, 0]), target_id=int(ids[i, 1]),
-                            source_xy=fine["source_input"][i].detach().cpu().tolist(),
-                            target_xy=fine["target_input"][i].detach().cpu().tolist(),
-                            valid=bool(fine["valid"][i]), target_inside=bool(inside[i]),
-                            support_valid=bool(geom["target_supported"][i])))
-    return dict(
-        path="native_inference_candidates",
-        candidate_count=candidate_count,
-        unique_source_count=int(torch.unique(candidate_source).numel()) if candidate_count else 0,
-        valid_output_count=int(fine["valid"].sum()),
-        fixed_eligible_source_count=int(eligible.sum()),
-        source_with_candidate_count=int(source_has_candidate.sum()),
-        source_with_valid_coverage_count=int(source_has_valid.sum()),
-        effective_coverage_numerator=int(source_has_valid.sum()),
-        effective_coverage_denominator=int(eligible.sum()),
-        effective_coverage_ratio=_ratio(int(source_has_valid.sum()), int(eligible.sum())),
-        no_candidate_eligible_source_count=int((eligible & ~source_has_candidate).sum()),
-        candidate_without_legal_target_source_count=int((source_has_candidate & ~source_has_valid).sum()),
-        condition_window_inside_count=int(inside.sum()),
-        condition_window_inside_ratio=_ratio(int(inside.sum()), candidate_count),
-        empty_or_unsupported_window_count=int((~geom["target_supported"]).sum()),
-        window_inside_but_supervision_invalid_count=int(support_invalid.sum()),
-        target_outside_window_count=int((~inside).sum()),
-        unknown_or_unreliable_target_count=int((~geom["target_supported"]).sum()),
-        spatial=dict(eligible=spatial_coverage(f0["coarse_xy"][eligible], f0["metadata"]["input_hw"], strata=strata),
-                     candidate=spatial_coverage(f0["coarse_xy"][source_has_candidate], f0["metadata"]["input_hw"], strata=strata),
-                     effective=spatial_coverage(f0["coarse_xy"][source_has_valid], f0["metadata"]["input_hw"], strata=strata)),
-        details=details,
-        detail_actual_count=limit,
-        detail_limit=detail_limit,
-        detail_truncated=limit < candidate_count,
-        labels="nominal_geometry_only",
-    )
+def actual_sampling_support(positions,allowed,truth):
+    """Require the target point's bilinear stencil on the actual regular grid.
+
+    A point in the bounding rectangle but next to a masked/hole sample does not
+    pass. Only corners with nonzero bilinear weight are required, hence exact
+    valid grid centers and valid boundary centers are accepted. No clamping of
+    an outside reference target to an edge label.
+    """
+    n=positions.shape[0]
+    if n==0:
+        empty=torch.zeros(0,dtype=torch.bool,device=positions.device)
+        return dict(inside_bounds=empty,sampleable=empty,any_support=empty)
+    points=positions.shape[1];w=math.isqrt(points)
+    if w*w!=points or w<2:raise ValueError('Expected an actual square regular fine grid')
+    xstep=positions[:,1,0]-positions[:,0,0]
+    ystep=positions[:,w,1]-positions[:,0,1]
+    if (xstep<=0).any() or (ystep<=0).any():raise ValueError('Unexpected fine-grid steps')
+    xy=(truth-positions[:,0])/torch.stack([xstep,ystep],-1)
+    finite=torch.isfinite(xy).all(-1)
+    inside=finite & ((xy>=0)&(xy<=w-1)).all(-1)
+    safe=torch.where(torch.isfinite(xy),xy,torch.zeros_like(xy))
+    low=safe.floor().long();fraction=safe-low
+    sampleable=inside.clone()
+    batch=torch.arange(n,device=positions.device)
+    for dx,dy in ((0,0),(1,0),(0,1),(1,1)):
+        index=low+low.new_tensor([dx,dy])
+        weight=(fraction[:,0] if dx else 1-fraction[:,0])*(fraction[:,1] if dy else 1-fraction[:,1])
+        in_grid=((index>=0)&(index<w)).all(-1)
+        flat=index[:,1].clamp(0,w-1)*w+index[:,0].clamp(0,w-1)
+        sampleable &= (weight==0) | (in_grid & allowed[batch,flat])
+    return dict(inside_bounds=inside,sampleable=sampleable,any_support=allowed.any(-1))
 
 
 @torch.no_grad()
-def local_report(output, matrix, supervision_masks, *, detail_limit=0):
-    if not len(output["fine"]["source_input"]):
-        return dict(windows=0, targets_inside=0, targets_outside=0,
-                    effective_supervised=0, effective_supervision_ratio=None,
-                    supervised_error_px=_stats([]), nonfinite_prediction_count=0,
-                    failure_counts={"no_valid_support": 0, "target_outside_window": 0,
-                                    "nonfinite_prediction": 0}, detail=[],
-                    detail_actual_count=0, detail_truncated=False,
-                    status="empty_native_windows")
-    report = local_window_report(output["fine"], matrix, supervision_masks,
-                                 output["features"][0]["metadata"]["input_hw"],
-                                 coarse_scores=output["coarse"]["confidence"][output["coarse_ids"][:, 0], output["coarse_ids"][:, 1]])
-    geom = fine_target_geometry(output["fine"], matrix, *supervision_masks)
-    errors = (output["fine"]["target_input"] - geom["truth"]).norm(dim=-1)
-    report["supervised_error_px"] = _stats(errors[geom["usable"]])
-    report["nonfinite_prediction_count"] = int((~torch.isfinite(output["fine"]["target_input"]).all(-1)).sum())
-    report["failure_counts"] = {
-        "no_valid_support": int((~geom["target_supported"]).sum()),
-        "target_outside_window": int((~geom["inside"]).sum()),
-        "nonfinite_prediction": report["nonfinite_prediction_count"],
-    }
-    if detail_limit:
-        report["detail"] = report.get("per_window", [])[:detail_limit]
-        report["detail_actual_count"] = min(detail_limit, report["windows"])
-        report["detail_truncated"] = report["windows"] > detail_limit
+def window_geometry(output,reference_input,supervision_masks,positive,labels=None):
+    f0,f1=output['features'];fine=output['fine'];ids=output['coarse_ids'].detach()
+    positive,classes=_classification(f0['coarse_valid'],f1['coarse_valid'],positive,labels)
+    truth=transform(fine['source_input'].detach(),reference_input)
+    n=len(ids)
+    if n:
+        support=actual_sampling_support(fine['local_positions'].detach(),fine['local_allowed'].detach(),truth)
+        source_support=supported(supervision_masks[0],fine['source_input'].detach())
+        target_support=torch.isfinite(truth).all(-1)&supported(supervision_masks[1],truth)
+        known=(labels['known_source'][ids[:,0]] if labels is not None else source_support)
+        eligible=classes['eligible'][ids[:,0]]
     else:
-        report["detail"] = []
-        report["detail_actual_count"] = 0
-        report["detail_truncated"] = bool(report["windows"])
-    return report
+        empty=torch.zeros(0,dtype=torch.bool,device=truth.device)
+        support=dict(inside_bounds=empty,sampleable=empty,any_support=empty)
+        source_support=target_support=known=eligible=empty
+    # This diagnostic is intentionally stricter than the existing fine loss's
+    # rectangle test. The training label/loss code is left unchanged.
+    covered=support['sampleable'] & source_support & target_support & known & eligible
+    return dict(truth=truth,classes=classes,covered=covered,eligible=eligible,known=known,
+                source_supported=source_support,target_supported=target_support,**support)
 
 
 @torch.no_grad()
-def fixed_window_diagnostic(model, feature_pair, source_xy, target_xy, image_masks, *,
-                            detail_limit=64, sample_id=None, scale_xy=(2.0, 2.0),
-                            support_rule="image_valid_mask_only"):
-    """Run the existing sample → enhance → readout path on a frozen window list."""
-    f0, f1 = feature_pair
-    source_xy, target_xy = source_xy.detach(), target_xy.detach()
-    p0, pos0 = model.fine.sample(f0["fine"], source_xy)
-    p1, pos1 = model.fine.sample(f1["fine"], target_xy)
-    e0, e1 = model.fine.enhance_windows(p0, p1)
-    fine = model.fine.readout(e0, e1, pos0, pos1, *image_masks)
-    result = {key: _detach_cpu(value) for key, value in fine.items()}
-    result.update(path="fixed_common_windows", source_xy=_detach_cpu(source_xy), target_center_xy=_detach_cpu(target_xy),
-                  window_count=len(source_xy), detail_actual_count=min(detail_limit, len(source_xy)),
-                  detail_limit=detail_limit, detail_truncated=len(source_xy) > detail_limit,
-                  window_identity=dict(sample_id=sample_id, source_xy_order="continuous_xy",
-                                       target_center_xy_order="continuous_xy", scale_xy=list(scale_xy),
-                                       support_rule=support_rule))
-    if detail_limit:
-        result["detail"] = [dict(source_xy=result["source_input"][i].tolist(),
-                                 target_xy=result["target_input"][i].tolist(),
-                                 valid=bool(result["valid"][i]), score=_scalar(result["local_score"][i]))
-                             for i in range(result["detail_actual_count"])]
-    else:
-        result["detail"] = []
+def candidate_report(output,positive,reference_input,supervision_masks,*,labels=None,detail_limit=0):
+    f0,_=output['features'];ids=output['coarse_ids'].detach();fine=output['fine']
+    geo=window_geometry(output,reference_input,supervision_masks,positive,labels)
+    eligible=geo['classes']['eligible'];has=torch.zeros_like(eligible);covered=torch.zeros_like(eligible)
+    for index,source in enumerate(ids[:,0].tolist()):
+        has[source]=True
+        if geo['covered'][index]:covered[source]=True
+    n=len(ids);denom=int(eligible.sum());num=int((eligible&covered).sum())
+    condition=int(geo['covered'].sum())
+    details=[]
+    for i in range(min(n,detail_limit)):
+        details.append(dict(candidate_id=i,source_id=int(ids[i,0]),target_id=int(ids[i,1]),
+            source_input_xy=fine['source_input'][i].detach().cpu().tolist(),
+            target_prediction_input_xy=_json_safe(fine['target_input'][i].detach()),
+            target_window_center_input_xy=output['features'][1]['coarse_xy'][ids[i,1]].detach().cpu().tolist(),
+            inside_rectangle=bool(geo['inside_bounds'][i]),actual_grid_support=bool(geo['sampleable'][i]),
+            nominal_covered=bool(geo['covered'][i]),output_valid=bool(fine['valid'][i])))
+    return dict(path='native',labels='nominal_geometry_only',candidate_count=n,
+        unique_source_count=int(torch.unique(ids[:,0]).numel()) if n else 0,
+        fixed_eligible_source_count=denom,effective_coverage_numerator=num,effective_coverage_denominator=denom,
+        effective_coverage_ratio=ratio(num,denom),no_candidate_eligible_source_count=int((eligible&~has).sum()),
+        candidate_without_legal_target_source_count=int((eligible&has&~covered).sum()),
+        condition_window_inside_count=condition,condition_window_denominator=n,condition_window_inside_ratio=ratio(condition,n),
+        inside_rectangle_count=int(geo['inside_bounds'].sum()),actual_grid_contains_target_count=int(geo['sampleable'].sum()),
+        empty_or_unsupported_window_count=int((~geo['any_support']).sum()),
+        window_inside_but_supervision_invalid_count=int((geo['sampleable'] & (~geo['source_supported']|~geo['target_supported'])).sum()),
+        rectangle_inside_but_grid_support_invalid_count=int((geo['inside_bounds']&~geo['sampleable']).sum()),
+        target_outside_window_count=int((~geo['inside_bounds']&torch.isfinite(geo['truth']).all(-1)).sum()),
+        unknown_target_count=int((~geo['known']).sum()),
+        spatial={key:spatial_coverage(f0['coarse_xy'][mask],f0['metadata']['input_hw']) for key,mask in
+                 (('eligible',eligible),('candidate',has),('effective',covered&eligible))},
+        detail=dict(rows=details,actual_count=len(details),total_count=n,limit=detail_limit,truncated=n>len(details)))
+
+
+@torch.no_grad()
+def local_report(output,reference_input,supervision_masks,positive,*,labels=None,detail_limit=0,error_pool=None,sample_id=None):
+    fine=output['fine'];geo=window_geometry(output,reference_input,supervision_masks,positive,labels)
+    prediction=fine['target_input'].detach();finite=torch.isfinite(prediction).all(-1)
+    # Errors are in the original target frame. With no Frame, input==original.
+    capture=output.get('observation_capture',{})
+    p=capture.get('target_input_to_original')
+    original_pred=transform(prediction,p) if p is not None else prediction
+    original_truth=transform(geo['truth'],p) if p is not None else geo['truth']
+    finite &= torch.isfinite(original_pred).all(-1)&torch.isfinite(original_truth).all(-1)
+    error=(original_pred-original_truth).norm(dim=-1)
+    use=geo['covered']&finite&output['valid'].detach()
+    values=error[use].cpu().tolist()
+    if error_pool is not None:error_pool.add(sample_id,values)
+    # Reuse existing loss-path diagnostics, but strip every unbounded detail list.
+    legacy=local_window_report(fine,reference_input,supervision_masks,output['features'][0]['metadata']['input_hw'])
+    groups={name:stats(fine['local_score'][mask & torch.isfinite(fine['local_score'])].detach().cpu().tolist()) for name,mask in
+            (('inside',geo['covered']),('outside_or_unsupported',~geo['covered']))}
+    details=[]
+    for i in range(min(len(prediction),detail_limit)):
+        details.append(dict(candidate_id=i,output_valid=bool(fine['valid'][i]),
+            finite_prediction=bool(finite[i]),nominal_target_covered=bool(geo['covered'][i]),
+            prediction_original_target_xy=_json_safe(original_pred[i]),
+            error_original_target_px=float(error[i]) if bool(use[i]) else None))
+    return dict(path='native',windows=len(prediction),valid_outputs=int(output['valid'].sum()),
+        invalid_outputs=int((~output['valid']).sum()),nominal_valid_target_count=int(geo['covered'].sum()),
+        targets_inside=int(geo['covered'].sum()),targets_outside_or_unsupported=int((~geo['covered']).sum()),
+        training_effective_target_count=legacy['effective_supervised'],
+        supervised_error_px=stats(values),error_population='finite valid predictions with nominal target covered by actual grid/support',
+        coordinate_system='original target continuous xy',unit='original_target_pixels',
+        nonfinite_prediction_count=int((~finite).sum()),
+        failure_counts=dict(no_valid_support=int((~geo['any_support']).sum()),
+                            target_not_sampleable=int((~geo['sampleable']).sum()),
+                            unknown_target=int((~geo['known']).sum()),
+                            nonfinite_prediction=int((~finite).sum()),invalid_output=int((~fine['valid']).sum())),
+        near_uniform_count=legacy['near_uniform_count'],separated_two_peak_count=legacy['separated_two_peak_count'],
+        confidence_by_window_membership=groups,
+        detail=dict(rows=details,actual_count=len(details),total_count=len(prediction),limit=detail_limit,truncated=len(prediction)>len(details)))
+
+
+def _loss_report(detail):
+    """Reuse existing native/auxiliary loss diagnostics; never rerun the loss."""
+    if detail is None:return dict(status='not_computed',native=None,auxiliary=None)
+    result=dict(status='provided_by_existing_training_loss')
+    for key,path in (('native','native_path'),('auxiliary','auxiliary_path')):
+        d=detail[path]
+        result[key]=dict(path=key,windows=d['windows'],effective_target_count=d['effective_supervised'],
+                         effective_target_ratio=d['effective_supervision_ratio'],loss=d['loss'],spatial=d['spatial'])
     return result
 
 
-def attach_geometry(record, *, pair_id, predictions, reference, mask0=None, mask1=None, data_identity=None):
-    """Attach the unchanged independent metric-core result to an observation."""
-    from lightmatch.evaluation.adapter import evaluate
+@torch.no_grad()
+def build_observation(output,request,*,source_positive,reference=None,supervision_masks=None,
+                      labels=None,sample_id=None,data_identity=None,protocol_sha256=None,config_sha256=None,
+                      source_code_commit=None,source_tree_sha256=None,weights_state_sha256=None,
+                      error_pool=None,training_detail=None):
+    req=request_config(request)
+    if req.mode=='off':return None
+    if not sample_id:raise ValueError('Explicit sample identity required')
+    if req.mode=='detail' and sample_id not in req.detail_sample_ids:
+        raise ValueError('Detail export requires explicit sample allowlist')
+    capture=output.get('observation_capture')
+    if capture is None:raise ValueError('Enabled capture from the same forward is required')
+    limit=req.detail_limit if req.mode=='detail' else 0
+    if (set(req.items)&{'candidate','local'}) and (reference is None or supervision_masks is None):
+        raise ValueError('Requested label observations require external reference and support')
+    result=dict(schema_version=SCHEMA_VERSION,observation_version=OBSERVATION_VERSION,sample_id=sample_id,
+        data_identity=data_identity,source_code_commit=source_code_commit,source_tree_sha256=source_tree_sha256,
+        weights_state_sha256=weights_state_sha256,protocol_sha256=protocol_sha256,config_sha256=config_sha256,
+        mode=req.mode,requested_items=list(req.items),input_hw=[list(capture['input_hw0']),list(capture['input_hw1'])],
+        coordinate_system=dict(ranking='source/target coarse grid IDs',windows='input continuous xy',
+                               localization='original target continuous xy',geometry='original protocol xy'),
+        unit=dict(windows='input_pixels',localization='original_target_pixels'),
+        paths=dict(native='inference_only',auxiliary='training_loss_only',fixed='external_frozen_windows_only'),
+        output_status=output['status'],native_match_count=int(output['valid'].sum()),
+        candidate=None,local=None,coarse_ranking=None,workload=None,geometry=None,
+        training_paths=_loss_report(training_detail))
+    if 'ranking' in req.items:
+        result['coarse_ranking']=coarse_ranking_report(capture,source_positive,labels=labels,
+                                                      block_rows=req.rank_block_rows,detail_limit=limit)
+    if 'candidate' in req.items:
+        result['candidate']=candidate_report(output,source_positive,reference,supervision_masks,labels=labels,detail_limit=limit)
+    if 'local' in req.items:
+        result['local']=local_report(output,reference,supervision_masks,source_positive,labels=labels,
+                                     detail_limit=limit,error_pool=error_pool,sample_id=sample_id)
+    if 'workload' in req.items:
+        f0,f1=output['features'];k=len(output['coarse_ids'])
+        result['workload']=dict(native=dict(valid_coarse_positions=[int(f0['coarse_valid'].sum()),int(f1['coarse_valid'].sum())],
+            coarse_correlation_shape=list(output['coarse']['logits'].shape),candidate_count=k,
+            local_window_hw=[capture['fine_window_side']]*2,
+            input_native_windows=k,local_window_side=capture['fine_window_side'],
+            enhanced_local_tensor_shape=output['diagnostics']['enhanced_shape'],
+            output_valid_matches=int(output['valid'].sum())),
+            diagnostic=(result.get('coarse_ranking') or {}).get('diagnostic_work'),
+            timing_scope='observations are excluded from formal speed measurements')
+    details=[part.get('detail',{}) for part in (result['candidate'] or {},result['local'] or {})]
+    if result['coarse_ranking']:details += [result['coarse_ranking'][phase]['detail'] for phase in ('before','after')]
+    result['detail_export']=dict(limit_per_item=limit,exported_rows=sum(d.get('actual_count',0) for d in details),
+                                truncated=any(d.get('truncated',False) for d in details))
+    return _json_safe(result)
+
+
+@dataclass(frozen=True)
+class FrozenWindows:
+    sample_id: str
+    window_ids: tuple
+    source_ids: tuple
+    source_xy: tuple
+    target_center_xy: tuple
+    fine_stride: int=2
+    window_side: int=9
+    support_rule: str='image_valid_mask_bilinear_strict_gt_0.999_zero_border'
+    @property
+    def identity(self):return canonical(self.__dict__)
+    def validate(self):
+        n=len(self.window_ids)
+        if not self.sample_id or len(set(self.window_ids))!=n or any(len(v)!=n for v in (self.source_ids,self.source_xy,self.target_center_xy)):
+            raise ValueError('Frozen window identity/order mismatch')
+        if self.fine_stride!=2 or self.window_side!=9 or self.support_rule!='image_valid_mask_bilinear_strict_gt_0.999_zero_border':
+            raise ValueError('Frozen window scale/support rule differs from v0')
+        if any(np.asarray(v).shape!=(n,2) for v in (self.source_xy,self.target_center_xy)) and n:
+            raise ValueError('Frozen window coordinates must be Nx2')
+        if not np.isfinite(np.asarray(self.source_xy)).all() or not np.isfinite(np.asarray(self.target_center_xy)).all():
+            raise ValueError('Nonfinite frozen-window coordinates')
+
+
+@torch.no_grad()
+def fixed_window_diagnostic(model,feature_pair,windows,image_masks,*,detail_limit=64):
+    """Offline only: existing local forward, bounded JSON output, no backbone call."""
+    windows.validate()
+    if model.training:raise ValueError('Fixed-window diagnostics require eval mode')
+    if not 0<=detail_limit<=1024:raise ValueError('Invalid fixed-window detail limit')
+    f0,f1=feature_pair;device=f0['fine'].device
+    source=torch.tensor(windows.source_xy,device=device,dtype=f0['fine'].dtype).reshape(-1,2)
+    target=torch.tensor(windows.target_center_xy,device=device,dtype=f1['fine'].dtype).reshape(-1,2)
+    ids=torch.tensor(windows.source_ids,device=device,dtype=torch.long)
+    if len(ids) and ((ids<0).any() or (ids>=len(f0['coarse_xy'])).any() or not torch.equal(source,f0['coarse_xy'][ids])):
+        raise ValueError('Frozen source integer IDs do not match the declared coarse positions')
+    previous=model.fine.last_enhanced_shape
+    try:fine=model.fine(f0['fine'],f1['fine'],source,target,*image_masks)
+    finally:model.fine.last_enhanced_shape=previous
+    rows=[]
+    for i in range(min(len(source),detail_limit)):
+        rows.append(dict(window_id=windows.window_ids[i],source_id=windows.source_ids[i],source_input_xy=windows.source_xy[i],
+                         target_center_input_xy=windows.target_center_xy[i],prediction_input_xy=fine['target_input'][i].detach(),
+                         valid=bool(fine['valid'][i]),score=float(fine['local_score'][i])))
+    return _json_safe(dict(schema_version=SCHEMA_VERSION,path='fixed_common_windows',sample_id=windows.sample_id,
+        window_manifest_sha256=windows.identity,scale_xy=[2,2],support_rule=windows.support_rule,window_side=9,
+        window_count=len(source),valid_count=int(fine['valid'].sum()),
+        detail=dict(rows=rows,actual_count=len(rows),total_count=len(source),limit=detail_limit,truncated=len(source)>len(rows))))
+
+
+def attach_geometry(record,*,pair_id,predictions,reference,mask0=None,mask1=None,data_identity=None,width=256,height=256):
+    from lightmatch.evaluation import registration_metrics as core
+    from lightmatch.evaluation.adapter import prediction_arrays
+    if record['sample_id']!=pair_id:raise ValueError('Observation/geometry sample identity mismatch')
+    source,target,score=prediction_arrays(predictions)
     try:
-        geometry = evaluate(predictions, pair_id, reference, mask0=mask0, mask1=mask1)
-    except (ValueError, RuntimeError) as error:
-        geometry = dict(pair_id=pair_id, solved=False, rmse_px=None,
-                        success_at_5=False, evaluation_points=0,
-                        geometry_failure_reason=type(error).__name__ + ': ' + str(error))
-    record = dict(record)
-    record["geometry"] = geometry
-    record["sample_id"] = pair_id
-    record["data_identity"] = data_identity
-    record["geometry_relation"] = "independent_metric_core; observation did not enter fitting"
-    return record
-
-
-def build_observation(output, request, *, source_positive, reference=None, supervision_masks=None,
-                      sample_id=None, data_identity=None, protocol_sha256=None, config_sha256=None,
-                      source_code_commit=None, detail_limit=None):
-    """Create a JSON-safe observation from one captured forward output."""
-    req = _request(request)
-    if not observation_enabled(req):
-        return None
-    if "observation_capture" not in output:
-        raise ValueError("Forward must be called with the same enabled observation request")
-    capture = output["observation_capture"]
-    limit = req.detail_limit if detail_limit is None else detail_limit
-    result = dict(schema_version=SCHEMA_VERSION, observation_version=OBSERVATION_VERSION,
-                  sample_id=sample_id, data_identity=data_identity,
-                  source_code_commit=source_code_commit, protocol_sha256=protocol_sha256,
-                  config_sha256=config_sha256, mode=req.mode,
-                  coordinate_system="continuous xy pixels; source fixed coarse center, target local refined",
-                  units="input/original pixels after Frame restoration",
-                  paths={"native": "inference_only", "auxiliary": "training_loss_only", "fixed": "external_window_list_only"},
-                  native_match_count=int(output["valid"].sum()), output_status=output["status"],
-                  coarse_ranking=coarse_ranking_report(capture, source_positive, top_k=req.rank_top_k),
-                  candidate=None, local=None, fixed_window=None,
-                  details_truncated=False)
-    if supervision_masks is not None and reference is not None:
-        result["candidate"] = candidate_report(output, source_positive, reference, supervision_masks,
-                                                detail_limit=limit)
-        result["local"] = local_report(output, reference, supervision_masks, detail_limit=limit)
-    else:
-        result["label_status"] = "not_attached"
-    result["detail_actual_count"] = sum(len(v.get("details", [])) for v in (result["candidate"] or {},))
-    result["details_truncated"] = bool((result["candidate"] or {}).get("detail_truncated", False)
-                                       or (result["local"] or {}).get("detail_truncated", False))
+        row=core.evaluate_pair(pair_id,source,target,score,reference,mask0=mask0,mask1=mask1,width=width,height=height)
+        row.update(geometry_solved=bool(row['solved']),registration_success=bool(row['success_at_5']),
+                   metric_status='defined' if row['solved'] else 'geometry_failure',
+                   observation_network_input_mask='image_valid_only',public_filter_mask='evaluation_support')
+    except ValueError as error:
+        row=dict(pair_id=pair_id,geometry_solved=None,registration_success=None,solved=None,rmse_px=None,
+                 success_at_5=None,metric_status='invalid_evaluation_reference_or_input',error=str(error))
+    result=dict(record,geometry=_json_safe(row),geometry_relation='unchanged_independent_core; no observation enters fitting')
+    if data_identity is not None:result['data_identity']=data_identity
     return result
 
 
-def summarize_observations(records):
-    """Aggregate numerator/denominator fields, not ratios of per-sample ratios."""
-    records = list(records)
-    if not records:
-        return dict(schema_version=SCHEMA_VERSION, records=0, status="empty")
-    def add(path, numerator, denominator):
-        n = sum(int(r.get(path, {}).get(numerator, 0) or 0) for r in records if r.get(path))
-        d = sum(int(r.get(path, {}).get(denominator, 0) or 0) for r in records if r.get(path))
-        return dict(numerator=n, denominator=d, ratio=_ratio(n, d))
-    return dict(schema_version=SCHEMA_VERSION, records=len(records),
-                candidate_coverage=add("candidate", "effective_coverage_numerator", "effective_coverage_denominator"),
-                candidate_condition_window=add("candidate", "condition_window_inside_count", "candidate_count"),
-                native_windows=sum(int((r.get("local") or {}).get("windows", 0)) for r in records),
-                native_supervised_errors=_stats(torch.cat([torch.tensor([])] + [
-                    torch.tensor((r.get("local") or {}).get("supervised_error_px", {}).get("values", []), dtype=torch.float64)
-                    for r in records])),
-                status_counts={status: sum(r.get("output_status") == status for r in records)
-                              for status in sorted({r.get("output_status") for r in records})})
+def summarize_observations(records,*,error_pool=None):
+    records=list(records);ids=[r['sample_id'] for r in records]
+    if len(ids)!=len(set(ids)):raise ValueError('Duplicate observed sample ID')
+    def aggregate(path,numerator,denominator):
+        available=[r[path] for r in records if r.get(path) is not None]
+        n=sum(r[numerator] for r in available);d=sum(r[denominator] for r in available)
+        return dict(numerator=n,denominator=d,ratio=ratio(n,d),available_pairs=len(available),missing_pairs=len(records)-len(available))
+    summary=dict(schema_version=SCHEMA_VERSION,records=len(records),
+        candidate_coverage=aggregate('candidate','effective_coverage_numerator','effective_coverage_denominator'),
+        candidate_condition_window=aggregate('candidate','condition_window_inside_count','candidate_count'),
+        native_windows=sum((r.get('local') or {}).get('windows',0) for r in records),
+        status_counts=dict(Counter(r['output_status'] for r in records)),
+        geometry_status_counts=dict(Counter((r.get('geometry') or {}).get('metric_status','not_evaluated') for r in records)))
+    if error_pool is not None:
+        expected=[r['sample_id'] for r in records if r.get('local') is not None]
+        summary['native_supervised_errors']=error_pool.summary(expected)
+    else:
+        summary['native_supervised_errors']=dict(count=None,sum=None,median=None,p90=None,status='exact_error_pool_not_supplied')
+    summary['coarse_ranking']={}
+    for phase in ('before','after'):
+        rows=[r['coarse_ranking'][phase] for r in records if r.get('coarse_ranking')]
+        n=sum(r['denominator'] for r in rows)
+        summary['coarse_ranking'][phase]=dict(denominator=n,rank1_numerator=sum(r['rank1_numerator'] for r in rows),
+            rank1_ratio=ratio(sum(r['rank1_numerator'] for r in rows),n),
+            topk_numerator=sum(r['topk_numerator'] for r in rows),topk_ratio=ratio(sum(r['topk_numerator'] for r in rows),n))
+    return summary
 
 
-def write_jsonl(path, records):
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8") as handle:
-        for record in records:
-            handle.write(json.dumps(record, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n")
+def write_jsonl(path,records):
+    path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
+    with path.open('w',encoding='utf-8') as handle:
+        for record in records:handle.write(json.dumps(record,ensure_ascii=False,allow_nan=False,separators=(',',':'))+'\n')
 
 
-def write_summary(path, summary):
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(summary, ensure_ascii=False, allow_nan=False, indent=2) + "\n", encoding="utf-8")
+def write_summary(path,summary):
+    path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_text(json.dumps(summary,ensure_ascii=False,allow_nan=False,indent=2)+'\n')
