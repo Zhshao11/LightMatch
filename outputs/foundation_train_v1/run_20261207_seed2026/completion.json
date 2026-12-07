@@ -1,0 +1,12 @@
+{
+  "status": "delivered_training_and_development_only",
+  "epochs": 30,
+  "actual_updates": 11250,
+  "real_training_pair_presentations": 45000,
+  "best_epoch": 25,
+  "best_sr5": 5.113636363636363,
+  "test_policy": "316 sealed; no image I/O or predictions; no automatic testing",
+  "training_executed_commit": "564d614356c98f42247e0b4fadcf7092134f4c00",
+  "additional_training_authorized": false,
+  "wait_for_review": true
+}

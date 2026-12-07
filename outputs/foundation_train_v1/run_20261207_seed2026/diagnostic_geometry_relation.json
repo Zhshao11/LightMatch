@@ -1,0 +1,34 @@
+{
+  "identity": {
+    "code_commit": "564d614356c98f42247e0b4fadcf7092134f4c00",
+    "source_tree_sha256": "67fff9317beea7bd680a70de40f89d419cd2831d4267daf0f470565ab633da5c",
+    "protocol_sha256": "dca2457eb0fc0324eb6fc729dd6eb3286a59cf51523cc6c874c9dcd05131a259",
+    "config_sha256": "dc9d89608ee95d89902a94c43b32af54582baf0fddf6e1bbbc7a4e292de7c52e",
+    "data_identity": "cece5ef14a72fe3dbd1ad14ffcec96c6347ce75cc57f2955157586632b9e06eb",
+    "weights_state_sha256": "f81bb5bcc2bd970124b3d1eb707aa264093aba97eb9071ca18ba7bf710577ca6",
+    "git_dirty": true,
+    "run_plan_sha256": "eb6d64bcfda06603590742155b59fe4b79d527024e016fb0cb794e4f2d42797f"
+  },
+  "weights_state_sha256": "f81bb5bcc2bd970124b3d1eb707aa264093aba97eb9071ca18ba7bf710577ca6",
+  "groups": {
+    "failure": {
+      "pairs": 167,
+      "eligible_sources": 149623,
+      "covered_sources": 4267,
+      "source_coverage": 0.028518342768157304,
+      "native_windows": 10688,
+      "target_inside_windows": 4267,
+      "conditional_window_inside": 0.39923278443113774
+    },
+    "success": {
+      "pairs": 9,
+      "eligible_sources": 8470,
+      "covered_sources": 481,
+      "source_coverage": 0.05678866587957497,
+      "native_windows": 576,
+      "target_inside_windows": 481,
+      "conditional_window_inside": 0.8350694444444444
+    }
+  },
+  "purpose": "descriptive association only, never checkpoint selection or tuning"
+}

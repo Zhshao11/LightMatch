@@ -1,0 +1,259 @@
+{
+  "passed": true,
+  "read_only": true,
+  "image_decodes": 0,
+  "model_forwards": 0,
+  "optimizer_steps": 0,
+  "execution_commit": "564d614356c98f42247e0b4fadcf7092134f4c00",
+  "run_plan_sha256": "eb6d64bcfda06603590742155b59fe4b79d527024e016fb0cb794e4f2d42797f",
+  "total_updates": 11250,
+  "training_presentations": 45000,
+  "unique_training_pairs": 1500,
+  "validation_passes": 30,
+  "development_pairs_per_pass": 176,
+  "diagnostic_pairs": 176,
+  "diagnostic_accuracy_exactly_matches_locked_epoch": true,
+  "resource_population": 8,
+  "sealed_test_images": 0,
+  "observed_empty_supervision_pairs": 0,
+  "observed_no_candidate_pairs": 0,
+  "peak_allocated_MiB": 505.29541015625,
+  "peak_reserved_MiB": 544.0,
+  "resume_events": 0,
+  "recorded_failures": [],
+  "best_epoch": 25,
+  "epoch_streams": [
+    {
+      "epoch": 1,
+      "training_presentations": 1500,
+      "unique_training_pairs": 1500,
+      "development_pairs": 176,
+      "dropped": 0
+    },
+    {
+      "epoch": 2,
+      "training_presentations": 1500,
+      "unique_training_pairs": 1500,
+      "development_pairs": 176,
+      "dropped": 0
+    },
+    {
+      "epoch": 3,
+      "training_presentations": 1500,
+      "unique_training_pairs": 1500,
+      "development_pairs": 176,
+      "dropped": 0
+    },
+    {
+      "epoch": 4,
+      "training_presentations": 1500,
+      "unique_training_pairs": 1500,
+      "development_pairs": 176,
+      "dropped": 0
+    },
+    {
+      "epoch": 5,
+      "training_presentations": 1500,
+      "unique_training_pairs": 1500,
+      "development_pairs": 176,
+      "dropped": 0
+    },
+    {
+      "epoch": 6,
+      "training_presentations": 1500,
+      "unique_training_pairs": 1500,
+      "development_pairs": 176,
+      "dropped": 0
+    },
+    {
+      "epoch": 7,
+      "training_presentations": 1500,
+      "unique_training_pairs": 1500,
+      "development_pairs": 176,
+      "dropped": 0
+    },
+    {
+      "epoch": 8,
+      "training_presentations": 1500,
+      "unique_training_pairs": 1500,
+      "development_pairs": 176,
+      "dropped": 0
+    },
+    {
+      "epoch": 9,
+      "training_presentations": 1500,
+      "unique_training_pairs": 1500,
+      "development_pairs": 176,
+      "dropped": 0
+    },
+    {
+      "epoch": 10,
+      "training_presentations": 1500,
+      "unique_training_pairs": 1500,
+      "development_pairs": 176,
+      "dropped": 0
+    },
+    {
+      "epoch": 11,
+      "training_presentations": 1500,
+      "unique_training_pairs": 1500,
+      "development_pairs": 176,
+      "dropped": 0
+    },
+    {
+      "epoch": 12,
+      "training_presentations": 1500,
+      "unique_training_pairs": 1500,
+      "development_pairs": 176,
+      "dropped": 0
+    },
+    {
+      "epoch": 13,
+      "training_presentations": 1500,
+      "unique_training_pairs": 1500,
+      "development_pairs": 176,
+      "dropped": 0
+    },
+    {
+      "epoch": 14,
+      "training_presentations": 1500,
+      "unique_training_pairs": 1500,
+      "development_pairs": 176,
+      "dropped": 0
+    },
+    {
+      "epoch": 15,
+      "training_presentations": 1500,
+      "unique_training_pairs": 1500,
+      "development_pairs": 176,
+      "dropped": 0
+    },
+    {
+      "epoch": 16,
+      "training_presentations": 1500,
+      "unique_training_pairs": 1500,
+      "development_pairs": 176,
+      "dropped": 0
+    },
+    {
+      "epoch": 17,
+      "training_presentations": 1500,
+      "unique_training_pairs": 1500,
+      "development_pairs": 176,
+      "dropped": 0
+    },
+    {
+      "epoch": 18,
+      "training_presentations": 1500,
+      "unique_training_pairs": 1500,
+      "development_pairs": 176,
+      "dropped": 0
+    },
+    {
+      "epoch": 19,
+      "training_presentations": 1500,
+      "unique_training_pairs": 1500,
+      "development_pairs": 176,
+      "dropped": 0
+    },
+    {
+      "epoch": 20,
+      "training_presentations": 1500,
+      "unique_training_pairs": 1500,
+      "development_pairs": 176,
+      "dropped": 0
+    },
+    {
+      "epoch": 21,
+      "training_presentations": 1500,
+      "unique_training_pairs": 1500,
+      "development_pairs": 176,
+      "dropped": 0
+    },
+    {
+      "epoch": 22,
+      "training_presentations": 1500,
+      "unique_training_pairs": 1500,
+      "development_pairs": 176,
+      "dropped": 0
+    },
+    {
+      "epoch": 23,
+      "training_presentations": 1500,
+      "unique_training_pairs": 1500,
+      "development_pairs": 176,
+      "dropped": 0
+    },
+    {
+      "epoch": 24,
+      "training_presentations": 1500,
+      "unique_training_pairs": 1500,
+      "development_pairs": 176,
+      "dropped": 0
+    },
+    {
+      "epoch": 25,
+      "training_presentations": 1500,
+      "unique_training_pairs": 1500,
+      "development_pairs": 176,
+      "dropped": 0
+    },
+    {
+      "epoch": 26,
+      "training_presentations": 1500,
+      "unique_training_pairs": 1500,
+      "development_pairs": 176,
+      "dropped": 0
+    },
+    {
+      "epoch": 27,
+      "training_presentations": 1500,
+      "unique_training_pairs": 1500,
+      "development_pairs": 176,
+      "dropped": 0
+    },
+    {
+      "epoch": 28,
+      "training_presentations": 1500,
+      "unique_training_pairs": 1500,
+      "development_pairs": 176,
+      "dropped": 0
+    },
+    {
+      "epoch": 29,
+      "training_presentations": 1500,
+      "unique_training_pairs": 1500,
+      "development_pairs": 176,
+      "dropped": 0
+    },
+    {
+      "epoch": 30,
+      "training_presentations": 1500,
+      "unique_training_pairs": 1500,
+      "development_pairs": 176,
+      "dropped": 0
+    }
+  ],
+  "full_checkpoint_entries_checked": 33,
+  "checkpoint_model_optimizer_tensors_finite": true,
+  "checkpoint_model_FP32": true,
+  "loss_paths": {
+    "native": {
+      "windows": 2879306,
+      "effective_supervision_count": 1067307,
+      "effective_ratio": 0.37068203240642017,
+      "loss_sum": 7538115.666424036,
+      "count_weighted_loss_for_diagnosis": 7.062743584014755,
+      "aggregation": "diagnostic corpus sum/count, not the per-pair-then-batch training objective"
+    },
+    "auxiliary": {
+      "windows": 720000,
+      "effective_supervision_count": 720000,
+      "effective_ratio": 1.0,
+      "loss_sum": 3939284.1842269897,
+      "count_weighted_loss_for_diagnosis": 5.471228033648597,
+      "aggregation": "diagnostic corpus sum/count, not the per-pair-then-batch training objective"
+    }
+  },
+  "training_spatial_diagnostics": "disabled with heavy training observations; development native coverage diagnosed independently"
+}

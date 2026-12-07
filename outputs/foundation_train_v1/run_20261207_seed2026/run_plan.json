@@ -1,0 +1,560 @@
+{
+  "schema": "lightmatch.fixed_train30_dev_only.v1",
+  "status": "frozen_ready",
+  "created_at_utc": "2026-12-07T13:13:47.052423+00:00",
+  "identity": {
+    "code_commit": "564d614356c98f42247e0b4fadcf7092134f4c00",
+    "source_tree_sha256": "67fff9317beea7bd680a70de40f89d419cd2831d4267daf0f470565ab633da5c",
+    "protocol_sha256": "dca2457eb0fc0324eb6fc729dd6eb3286a59cf51523cc6c874c9dcd05131a259",
+    "config_sha256": "dc9d89608ee95d89902a94c43b32af54582baf0fddf6e1bbbc7a4e292de7c52e",
+    "data_identity": "cece5ef14a72fe3dbd1ad14ffcec96c6347ce75cc57f2955157586632b9e06eb",
+    "weights_state_sha256": "e2a1f99828f892409a789179ce0190a54eb4e4be9dbc6eb18b991b31c44c07a0",
+    "git_dirty": true
+  },
+  "reference_commit": "f419880a3cd158d42465f284983fd2fed1f872d4",
+  "source_files_sha256": {
+    "src/lightmatch/__init__.py": "b172e1ee0dca0b84021717191814e91b6b1c47b866981b0c8eae8ba91a6d9118",
+    "src/lightmatch/batching.py": "a80c5531036718bba45e908e38ce33c164aea00394d523af716aa73453f43508",
+    "src/lightmatch/data/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/lightmatch/data/inputs.py": "6e0eb99fecf207645f9a2568f6c0ed30c6bab565d896c45985ce128c184c9772",
+    "src/lightmatch/data/osdataset.py": "b1cd663a09d79e6a63534545d2a352dc6cbb7bde88970f1849e9146c8a716623",
+    "src/lightmatch/data/protocol.py": "6966317d4f14642654d20e81f997bd3eadded90feed1d75907d142a82c1d3fd7",
+    "src/lightmatch/evaluation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/lightmatch/evaluation/adapter.py": "4528bfebd6e708c96faf12eb1b80366fca76b0f15a1d61f3feec28fe4d6caea6",
+    "src/lightmatch/evaluation/module_summary.py": "cdcb646c041a56b9336bfd5975f2575033e64aeb222ebe6a310c35bc3a0b0b0e",
+    "src/lightmatch/evaluation/registration_metrics.py": "f8d39e34579a7b39f8cd9946813a4e81e9a18ecaa1e126255556ee2edf5c7b7d",
+    "src/lightmatch/fixed_recipe.py": "fdc624385d9459c88b86937c7ca019a48df33f6887ffd78fdaa88071a114b91c",
+    "src/lightmatch/geometry.py": "35c0d210e77593a7f0a79c1be6850d2fd699dad1550237591ab747c825cc78d4",
+    "src/lightmatch/identity.py": "71d6aa4df09a1df02cf73095f3cb6daca460a07f0a088655a79e3818fbf224a7",
+    "src/lightmatch/losses/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/lightmatch/losses/diagnostics.py": "b108b9a9c860b0c1ad4d159d4f537f956c56be87ed7305c96ad0d30ab0bd639e",
+    "src/lightmatch/losses/sampling.py": "bdd7247ae3e9ddf5f19254f0ab066266d3fd28afc7047ff233ad3a4e32cf90dc",
+    "src/lightmatch/losses/supervision.py": "766f6904cb9c6219b9b5275c9f13cf7d2f9bd80aed65c78e835c579b269f6644",
+    "src/lightmatch/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/lightmatch/models/backbone/LICENSE.EfficientLoFTR": "8efca11dbcac37a13b1869cbe69ff986805ed87c4cb8881f8b732d698e3e1cc5",
+    "src/lightmatch/models/backbone/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/lightmatch/models/backbone/adapter.py": "70a700cba530285e20381cc7134774a7d30a3483f2e1cd9b223482e98c4dc907",
+    "src/lightmatch/models/backbone/repvgg.py": "41f7281587bfe666c675676dfd76c7fc001e9d64c7583d476dbff05cc8d26115",
+    "src/lightmatch/models/coarse/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/lightmatch/models/coarse/global_match.py": "2804ba296c44895dcafd4d218654ecc6d2c4485d0f79b0fe49202282a8ec29f2",
+    "src/lightmatch/models/context/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/lightmatch/models/context/simple.py": "c1fbbf63dba1f1a1100dda43ff8afadf634ca8d4aef08cb4b28a763ae7659cfa",
+    "src/lightmatch/models/fine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/lightmatch/models/fine/local.py": "da4d677628b25aaf8a8af93a7ead195f1c86c7e10fb05b497526ab17e79864e8",
+    "src/lightmatch/models/matcher.py": "b0bab5835c2c3e04d91f7722326d5156592d43fb4b123b7eceabcc356c124880",
+    "src/lightmatch/models/semantic/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/lightmatch/models/semantic/contract.py": "0106ad898805525382aea02446a316aa767956e8c63ac8a3e6fd9a62fad91f6b",
+    "src/lightmatch/observation.py": "9f2feecccc8a481b8c1089281a360ae090a6ced81f2dba5c7c557a9402ed17c4",
+    "src/lightmatch/training.py": "7de41a327979eb579d11600d74fecb547860069cfa0e41fb9060a47a6453c0e1",
+    "scripts/audit_pretraining.py": "9235039e2af4b4d63a969956539bb744bd8955b52d92ffc273105cab540dd359",
+    "scripts/batch4_acceptance.py": "cefa8fdea240313c7774e12dca0f6400adc8a35792adcbdb637782e6f9c2778d",
+    "scripts/batch4_gpu_acceptance.py": "8a60f5767115d37206e6fa95aed0934ad18c53b40cc2fc63e4c8ab9018ee267f",
+    "scripts/common.py": "c03e53cb5c3680b931ae523b7f2d07c89ed02ea2646a674ee46db486514e7704",
+    "scripts/diagnose.py": "a1005471be2cb7ddf743f104dfb01d4964c3c5b6174d879a310444f0193c3652",
+    "scripts/fixed30_acceptance.py": "60271b4d00fd05f3c9e87e6ceb8c67ac60f686b0f914341265db80af7ae6439c",
+    "scripts/foundation_train30.py": "612b14528169dce77b804d80d488de0aa3f1cc8b0ca0b6dda138d1c5b2be08c5",
+    "scripts/frozen_forward.py": "9cf2be50435eb1b4e3e6cc8cae572660ced3067a52a44fa087e125714b873bc5",
+    "scripts/gpu_review_smoke.py": "ac453e992904d5da0a6d96149a00665209c2bcdc50bebab0d8a8925778cba8a2",
+    "scripts/observation_acceptance.py": "22b32a150faec7cf21c9286facfdd4ca1f3d506fc18396a6240319f6c0b966e7",
+    "scripts/observation_gpu_smoke.py": "68dd79d37976922668de01532e8174df2989163eb645652d8810d71e7e1ea6e3",
+    "scripts/observation_real_four.py": "1f2c966eb5703dc4ff5ae3d0b23fd3451600dd5e8f3d38802ac384f09bc72522",
+    "scripts/observation_synthetic.py": "eeb5ba267a4ab279d97cc30fbc6d8b6a4404b22843bc8db8e5653c6f8ad4e0fa",
+    "scripts/preflight.py": "21b77f5ff995b5ff3a901b07b72343f3c70c3889184a975f0d1126bb564c96ea",
+    "scripts/run_tests.py": "1a0c86c473555fe6a49fb8ba6fa42af86f94b6b0397c2d9ca0b084c1674b9b43",
+    "scripts/train.py": "9e4267341e0836ae07278d4631de0f7fd2215465c527fa08a2fb2a6cc28d36c0",
+    "tests/test_batch4.py": "5c75dfd0ffcb0f2722535eeae6094785ce61a4dacb669fc19b358faf9c2d7e06",
+    "tests/test_fixed_recipe.py": "af757124ae732d6a02d1e932e2b15391f65ac9d7c9804c8616ca65711c95491d",
+    "tests/test_foundation.py": "46d41d5c4298ce71682cb1fe8ca9a4bc7c4ebe50990d0387b866f0d6144da22b",
+    "tests/test_observation.py": "eb3b509730cb134f161e68712830ef0f5d2435f2a9786486b238a9168d9b7df8",
+    "tests/test_pretraining_review.py": "07b4a115ca54ace9466e19d59a2b838cf8740e8e4dc307bee32b88bd842d0c4a",
+    "tests/test_resource_masks.py": "add6331c81f28c163c47b40b14a1a1e443c84cb29e0bfc7b03568b7f6d8e0596",
+    "configs/foundation_train30_seed2026.json": "27249a46061f8ef58128fd62e520c3ef5445a7c7b9e1fb9bf8012820402089d6",
+    "configs/foundation_v0.json": "d3e68bf468428c9b4d9b303c030ebbb229c4bb8acb2a8790393206366fea83b0",
+    "protocols/SOURCES.json": "24b9748203d9b89878b52b964ecc35d269a1acfb5055ef0b8a3f815398d76a87",
+    "protocols/eight_metrics_zh.md": "d0520bfe4cefb4e0308fcc09fe8e7f0ee2c24978cbee90771665c57a3d93aa89",
+    "protocols/eloftr_source_audit.json": "86e72da701c0d6c70a99692af20d8df6d7d39580c96b502175b577830b84b2ef",
+    "protocols/extracted_fields.json": "1bf5bc0e6fcef17c97ac7050dbb5217e4042255e15f67f3ed1b2b66d3e3ec1cf",
+    "protocols/module_v3.json": "dca2457eb0fc0324eb6fc729dd6eb3286a59cf51523cc6c874c9dcd05131a259",
+    "protocols/subsets/evaluation_instances.json": "e3c5236773bd00295e3bddbe70d5ec71dbd853859f688bfeea5a6296557a791b",
+    "protocols/subsets/freeze.json": "ffdf961886b06ba422396b83d08ed4379a489e8b4439173a12124758f8214a7f",
+    "protocols/subsets/groups.json": "eede721cb2846ee9ac06f51573ecd5ba4e3314f6d2e33a5797b103cefd566407",
+    "protocols/subsets/membership.json": "14c5ce1fd51af383f3fdd6f98959306d8e28556b580408108e3dce19d186a73a",
+    "protocols/subsets/subset_plan.json": "bf4e348286402c65069c89b878c81aec7e9d6342304b2013589cbf12c2ac8b16"
+  },
+  "source_worktree_status": "?? outputs/foundation_train_v1/run_20261207_seed2026/\n?? outputs/gpu_acceptance_20261206/\n?? outputs/observation_foundation_v1/baseline_identity.json\n",
+  "expanded_config": {
+    "schema": "lightmatch.v0",
+    "seed": 2026,
+    "initialization": "fresh_random_seed2026_no_checkpoint_load",
+    "backbone": {
+      "channels": [
+        24,
+        48,
+        96
+      ],
+      "separate_stems": true,
+      "share_trunk_convolutions": true,
+      "share_normalization_statistics": false,
+      "share_normalization_affine": false,
+      "deploy": false
+    },
+    "context": {
+      "dim": 32,
+      "layers": 1
+    },
+    "coarse": {
+      "dim": 32,
+      "temperature": 0.1,
+      "threshold": 1e-05,
+      "budget": 64,
+      "dustbin_initial": 0.0
+    },
+    "fine": {
+      "window": 9,
+      "dim": 32,
+      "temperature": 0.1
+    },
+    "semantic": {
+      "enabled": false
+    },
+    "supervision": {
+      "positive_radius_px": 6.0,
+      "ignore_radius_px": 10.0,
+      "fine_beta_px": 2.0,
+      "coarse_weight": 1.0,
+      "fine_weight": 1.0,
+      "training_auxiliary_budget": 16,
+      "reliability": "nominal_geometry_only",
+      "fine_sigma_px": 2.0,
+      "auxiliary_strata": [
+        4,
+        4
+      ],
+      "auxiliary_sampling": "spatial_stratified_unique_source_v1"
+    },
+    "optimizer": {
+      "name": "AdamW",
+      "lr_peak": 0.0001,
+      "lr_min": 1e-06,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0001,
+      "actual_batch": 4,
+      "gradient_accumulation": false,
+      "precision": "FP32",
+      "parameter_groups": "uniform_all_trainable_parameters",
+      "schedule": "one_epoch_linear_warmup_then_cosine_30epochs"
+    },
+    "execution": {
+      "allow_formal_training": true,
+      "epochs": 30,
+      "shuffle": true,
+      "drop_last": true,
+      "run_test": false,
+      "validation_every_epoch": true,
+      "selection_metric": "SR@5px",
+      "selection_ties": "keep_earlier_epoch",
+      "resource_profile": "module_train_partition_quick8_v3",
+      "checkpoint_every_update": true
+    },
+    "protocol_sha256": "dca2457eb0fc0324eb6fc729dd6eb3286a59cf51523cc6c874c9dcd05131a259",
+    "input_mask_policy": "raster_support_only_no_reference_v1",
+    "resource_track": "module_train_partition_quick8_v3",
+    "data_stream": {
+      "source": "frozen_module_v3_parent_stream",
+      "base_seed": 20261204,
+      "full_parent_records": 8044,
+      "presentation_token": "epoch*8044+full_parent_permutation_position",
+      "rationale": "Keep frozen input/augmentation protocol; seed2026 governs model, global training RNG and auxiliary sampling"
+    },
+    "training_logging": {
+      "observation": false,
+      "heavy_loss_diagnostics": false,
+      "log_finite_sums_and_counts": true
+    }
+  },
+  "config_file_sha256": "27249a46061f8ef58128fd62e520c3ef5445a7c7b9e1fb9bf8012820402089d6",
+  "data_metadata_sha256": {
+    "/mnt/sda/zhushihao/registration_benchmark_os8044_v1/data/os8044_v1/plan.json": "6a982d8af5b6c186b2224a6c521faf87d50c19864a8606947f32e8f2173d4caf",
+    "/mnt/sda/zhushihao/LightMatch/protocols/subsets/subset_plan.json": "bf4e348286402c65069c89b878c81aec7e9d6342304b2013589cbf12c2ac8b16",
+    "/mnt/sda/zhushihao/LightMatch/protocols/subsets/membership.json": "14c5ce1fd51af383f3fdd6f98959306d8e28556b580408108e3dce19d186a73a",
+    "/mnt/sda/zhushihao/LightMatch/protocols/subsets/groups.json": "eede721cb2846ee9ac06f51573ecd5ba4e3314f6d2e33a5797b103cefd566407",
+    "/mnt/sda/zhushihao/LightMatch/protocols/subsets/evaluation_instances.json": "e3c5236773bd00295e3bddbe70d5ec71dbd853859f688bfeea5a6296557a791b",
+    "/mnt/sda/zhushihao/LightMatch/protocols/subsets/freeze.json": "ffdf961886b06ba422396b83d08ed4379a489e8b4439173a12124758f8214a7f"
+  },
+  "initialization": {
+    "source": "fresh_PyTorch_random_seed2026",
+    "loaded_checkpoint": null,
+    "real_updates_before_start": 0,
+    "weights_state_sha256": "e2a1f99828f892409a789179ce0190a54eb4e4be9dbc6eb18b991b31c44c07a0",
+    "step0_checkpoint": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/step0.pt"
+  },
+  "datasets": {
+    "roles": {
+      "module_train": {
+        "count": 1500,
+        "canonical_sha256": "18681f0279f6f7d5135b44cb5632e59f2edb85df1f826bda0f648364d773c11e",
+        "parents": 372,
+        "within_role_duplicate_content": {
+          "optical_sha256": 0,
+          "sar_sha256": 0
+        }
+      },
+      "module_val": {
+        "count": 176,
+        "canonical_sha256": "687206b98e930bf76c364c2b7fba084a393dc418f03404caa7f936cc5de227ba",
+        "parents": 44,
+        "within_role_duplicate_content": {
+          "optical_sha256": 0,
+          "sar_sha256": 0
+        }
+      },
+      "module_test": {
+        "count": 316,
+        "canonical_sha256": "8287a8af72929bbee86782a75c9e846e165a3054ebfbca709c13de2a150990a1",
+        "parents": 78,
+        "within_role_duplicate_content": {
+          "optical_sha256": 0,
+          "sar_sha256": 0
+        }
+      }
+    },
+    "identity": "cece5ef14a72fe3dbd1ad14ffcec96c6347ce75cc57f2955157586632b9e06eb",
+    "scene_independence": "unproven; distributed512 parent separation only",
+    "images_decoded": 0
+  },
+  "train_pairs": 1500,
+  "development_pairs": 176,
+  "sealed_test_pairs": 316,
+  "test_image_guard_verified": true,
+  "batch": {
+    "actual": 4,
+    "accumulation": false,
+    "shuffle": true,
+    "shuffle_implementation": "frozen8044_parent_randperm_then_filter",
+    "drop_last": true,
+    "dropped_per_epoch": 0,
+    "validation_drop_last": false
+  },
+  "updates": {
+    "S": 375,
+    "T": 11250,
+    "W": 375
+  },
+  "epochs": 30,
+  "early_stopping": false,
+  "extra_epochs": false,
+  "optimizer": {
+    "name": "AdamW",
+    "lr_peak": 0.0001,
+    "lr_min": 1e-06,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.0001,
+    "actual_batch": 4,
+    "gradient_accumulation": false,
+    "precision": "FP32",
+    "parameter_groups": "uniform_all_trainable_parameters",
+    "schedule": "one_epoch_linear_warmup_then_cosine_30epochs",
+    "parameter_names": [
+      "backbone.optical.0.rbr_dense.conv.weight",
+      "backbone.optical.0.rbr_dense.bn.weight",
+      "backbone.optical.0.rbr_dense.bn.bias",
+      "backbone.optical.0.rbr_1x1.conv.weight",
+      "backbone.optical.0.rbr_1x1.bn.weight",
+      "backbone.optical.0.rbr_1x1.bn.bias",
+      "backbone.optical.1.rbr_dense.conv.weight",
+      "backbone.optical.1.rbr_dense.bn.weight",
+      "backbone.optical.1.rbr_dense.bn.bias",
+      "backbone.optical.1.rbr_1x1.conv.weight",
+      "backbone.optical.1.rbr_1x1.bn.weight",
+      "backbone.optical.1.rbr_1x1.bn.bias",
+      "backbone.optical.2.rbr_dense.conv.weight",
+      "backbone.optical.2.rbr_dense.bn.weight",
+      "backbone.optical.2.rbr_dense.bn.bias",
+      "backbone.optical.2.rbr_1x1.conv.weight",
+      "backbone.optical.2.rbr_1x1.bn.weight",
+      "backbone.optical.2.rbr_1x1.bn.bias",
+      "backbone.sar.0.rbr_dense.conv.weight",
+      "backbone.sar.0.rbr_dense.bn.weight",
+      "backbone.sar.0.rbr_dense.bn.bias",
+      "backbone.sar.0.rbr_1x1.conv.weight",
+      "backbone.sar.0.rbr_1x1.bn.weight",
+      "backbone.sar.0.rbr_1x1.bn.bias",
+      "backbone.sar.1.rbr_dense.bn.weight",
+      "backbone.sar.1.rbr_dense.bn.bias",
+      "backbone.sar.1.rbr_1x1.bn.weight",
+      "backbone.sar.1.rbr_1x1.bn.bias",
+      "backbone.sar.2.rbr_dense.bn.weight",
+      "backbone.sar.2.rbr_dense.bn.bias",
+      "backbone.sar.2.rbr_1x1.bn.weight",
+      "backbone.sar.2.rbr_1x1.bn.bias",
+      "context.project.weight",
+      "context.project.bias",
+      "context.position.weight",
+      "context.position.bias",
+      "context.q.weight",
+      "context.q.bias",
+      "context.k.weight",
+      "context.k.bias",
+      "context.v.weight",
+      "context.v.bias",
+      "context.norm.weight",
+      "context.norm.bias",
+      "context.ff.0.weight",
+      "context.ff.0.bias",
+      "context.ff.2.weight",
+      "context.ff.2.bias",
+      "context.outnorm.weight",
+      "context.outnorm.bias",
+      "coarse.dustbin",
+      "coarse.project.weight",
+      "coarse.project.bias",
+      "fine.enhance.0.weight",
+      "fine.enhance.0.bias",
+      "fine.enhance.2.weight",
+      "fine.enhance.2.bias"
+    ],
+    "weight_decay_scope": "all_trainable_parameters_including_bias_and_norm",
+    "scheduler_stack": null
+  },
+  "learning_rate": {
+    "trajectory_sha256": "45c6ba784ce4601b73cb92250d83755f2446abfa08fe1d6e4f38da08b98270c5",
+    "apply": "immediately_before_each_optimizer_step",
+    "warmup_start": 1e-06,
+    "warmup_end": 0.0001,
+    "final": 1e-06
+  },
+  "augmentation": {
+    "base_seed": 20261204,
+    "augmentation": "fresh_online_per_presentation",
+    "epoch_index_origin": 0,
+    "record_order": "训练plan按整数文件ID升序；不排序或去重验证/测试列表。",
+    "epoch_permutation": "torch.randperm(8044, generator=torch.Generator().manual_seed(base_seed + epoch))",
+    "presentation_token": "epoch * 8044 + position_in_epoch，position从0起，先按整轮置乱序列编号，再分microbatch。",
+    "local_seed": "int.from_bytes(SHA256(f\"{base_seed}/{pair_id}/{presentation_token}/OS8044-online-v1\".encode()).digest()[:8], \"little\")",
+    "rng": "numpy.random.default_rng(local_seed)",
+    "sampling_sequence": [
+      "angle = rng.uniform(-10,10)",
+      "scale = rng.uniform(0.9,1.1)，两轴共用该值",
+      "translation_xy = rng.uniform(-16,16,size=2)",
+      "shear_xy_deg = rng.uniform(-5,5,size=2)，再逐轴取tan(deg*pi/180)"
+    ],
+    "positive_rotation": "图像坐标+x转向+y，视觉顺时针",
+    "center_xy": [
+      127.5,
+      127.5
+    ],
+    "linear_part": "R(angle) @ [[1,tan(shear_x)],[tan(shear_y),1]] @ diag(scale,scale)",
+    "translation_column": "center + translation_xy - linear_part @ center",
+    "homogeneous_composition_rightmost_first": "T_translation @ T_center @ R_rotation @ H_shear_xy @ S_uniform @ T_minus_center",
+    "geometric_supervision": "利用相同前向映射生成该实现所需的对应/无匹配及有效域监督，不伪造深度或相机参数；自监督机制按原生方法登记。",
+    "subset_execution": {
+      "module_train_pairs": 1500,
+      "original_train_records": 8044,
+      "parent_epoch_permutation": "torch.randperm(8044, generator=torch.Generator().manual_seed(20261204+epoch))",
+      "filter": "先给完整8044置乱序列编号，再保留module_train成员；不重新置乱1500条或重排原plan。",
+      "augmentation_token": "epoch*8044+原完整置乱序列position；不得用过滤后的rank替代。",
+      "batching": "过滤之后组成microbatch；position仍指完整父序列；不读被过滤影像。",
+      "resume": "保存epoch、完整父置乱游标、过滤后呈现计数、累积状态、模型/优化器/调度器和各RNG。"
+    }
+  },
+  "supervision": {
+    "positive_radius_px": 6.0,
+    "ignore_radius_px": 10.0,
+    "fine_beta_px": 2.0,
+    "coarse_weight": 1.0,
+    "fine_weight": 1.0,
+    "training_auxiliary_budget": 16,
+    "reliability": "nominal_geometry_only",
+    "fine_sigma_px": 2.0,
+    "auxiliary_strata": [
+      4,
+      4
+    ],
+    "auxiliary_sampling": "spatial_stratified_unique_source_v1"
+  },
+  "gradient_handling": {
+    "clipping": false,
+    "EMA": false,
+    "AMP": false,
+    "TF32": false
+  },
+  "seeds": {
+    "initialization_global_training_and_auxiliary": 2026,
+    "frozen_data_stream": 20261204,
+    "evaluation_bootstrap": 20261204
+  },
+  "selection": {
+    "metric": "SR@5px",
+    "definition": "independent16x16_probe_RMSE_strictly_less_than_5px",
+    "denominator": 176,
+    "tie": "earliest_epoch",
+    "success_count_comparison": "strictly_more_successful_pairs"
+  },
+  "geometry": {
+    "model": "full_affine_6DoF_2D",
+    "input_stage": "各实现原生阈值/匹配流程后的预测对应；恢复原256坐标后进行公共过滤。",
+    "filter": [
+      "两端坐标与公共分数有限",
+      "两端均在[0,255]×[0,255]",
+      "两端有效掩码经OpenCV线性采样严格>0.999",
+      "公共分数>=0.0"
+    ],
+    "scores": "RANSAC为不加权拟合，公共分数只做有效性门限；缺少分数时可登记使用常数1，原生负分数需登记无GT的接口转换，不能默默过滤。",
+    "match_budget": "不新增统一topK，不按GT挑点；保留并登记原生内部预算。",
+    "duplicates": "公共过滤不额外去重预测对应，数量与原生重复处理必须记录。",
+    "solver": "cv2.estimateAffine2D",
+    "method": "cv2.RANSAC",
+    "ransac_reprojection_threshold_px": 3,
+    "max_iterations": 5000,
+    "confidence": 0.999,
+    "refine_iterations": 10,
+    "minimum_correspondences_to_attempt": 3,
+    "minimum_final_inliers": 6,
+    "rng_seed": 20261125,
+    "rng_reset": "每对拟合前cv2.setRNGSeed(20261125 % (2**31-1))，各对相同；多线程不得共享未隔离的全局RNG。",
+    "degeneracy": "拟合前源坐标中心化矩阵rank<2失败；拟合后矩阵元素非有限或2×2线性部分rank<2失败；rank判定沿冻结NumPy实现，记录版本。",
+    "numerical_input": "公共对应保存float64；调用OpenCV估计时源/目标转float32。",
+    "GT_in_estimation": false,
+    "native_internal_geometry": "原生内部必要几何步骤可以保留并计时，公共末端估计不据此省略；完整原生系统另标路线。"
+  },
+  "metrics_core_sha256": "f8d39e34579a7b39f8cd9946813a4e81e9a18ecaa1e126255556ee2edf5c7b7d",
+  "resource_protocol": {
+    "host_reference": "zzvr",
+    "GPU_reference": "NVIDIA GeForce RTX5090约32GB",
+    "physical_GPU_rule": "同一比较表在同一物理GPU测量；当前已完成的资源基准使用GPU6，迁移时记录GPU UUID而非只记编号。",
+    "exclusive_GPU": true,
+    "CPU_exclusive": false,
+    "process": "每个实现独立新进程；无训练优化器、其他模型或旧计算图残留。",
+    "CPU_threads": {
+      "torch": 4,
+      "OpenCV_main": 1,
+      "OMP_NUM_THREADS": 4,
+      "OPENBLAS_NUM_THREADS": 4,
+      "MKL_NUM_THREADS": 4
+    },
+    "batch_size": 1,
+    "inputs": "module_val内固定8对（均来自官方train），用subsets/evaluation_instances.json保存矩阵；CPU uint8预载。",
+    "pair_ids": [
+      "osdataset/256/train/6857",
+      "osdataset/256/train/5581",
+      "osdataset/256/train/3201",
+      "osdataset/256/train/5941",
+      "osdataset/256/train/4833",
+      "osdataset/256/train/2909",
+      "osdataset/256/train/1109",
+      "osdataset/256/train/857"
+    ],
+    "rounds": 1,
+    "warmup_per_pair_per_round": 1,
+    "repeats_per_pair_per_round": 3,
+    "measured_E2E_runs": 24,
+    "measured_network_runs": 24,
+    "order": "按固定8个pair_id顺序；每对预热1次，之后交替E2E和驻留输入network各3次；方法顺序预登记，不挑最好结果。",
+    "E2E": {
+      "start": "CPU内存中uint8源图/目标图和可用有效支持",
+      "end": "最终原256配准映射及失败状态可供CPU使用",
+      "include": [
+        "缩放/通道/归一化等必要预处理",
+        "H2D",
+        "特征/网络/匹配/精化",
+        "D2H及坐标恢复",
+        "有效过滤",
+        "公共几何估计"
+      ],
+      "exclude": [
+        "磁盘读取",
+        "模型/权重加载",
+        "合成变换生成",
+        "GT误差计算",
+        "可视化"
+      ],
+      "timer": "起点前和终点前CUDA同步；time.perf_counter墙钟"
+    },
+    "network_forward": {
+      "start": "预处理完并驻留GPU的两个输入tensor",
+      "end": "完整原生前向输出生成",
+      "timer": "同一流CUDA事件，等待结束事件完成再读取；有CPU/混合执行时注明事件口径的局限。",
+      "exclude": [
+        "外部CPU预处理",
+        "H2D",
+        "外部几何估计",
+        "GT评价"
+      ]
+    },
+    "latency_summary": [
+      "median_ms",
+      "P90_ms",
+      "mean_ms",
+      "pair_id/round/repeat逐次记录"
+    ],
+    "GPU_memory": {
+      "allocated": "torch.cuda.max_memory_allocated()/2**20",
+      "reserved": "torch.cuda.max_memory_reserved()/2**20",
+      "warmup_reset": "每对每轮预热完成、释放上次输出、同步并reset_peak_memory_stats；保留常驻模型，取所有规定测量中的最大峰值。",
+      "include": [
+        "全部常驻权重",
+        "必需输入",
+        "实际激活和工作区"
+      ],
+      "do_not_subtract_weights": true,
+      "not_total_driver_usage": true
+    },
+    "CPU_memory": "Linux resource.getrusage(RUSAGE_SELF).ru_maxrss/1024，MiB，进程生命周期峰值含初始化；不要冒充只计在线阶段的增量RSS。",
+    "deployment": "冻结输入尺寸、精度、内部autocast、融合/编译和缓存状态；每一配置的精度、延迟、内存必须共同实测。",
+    "no_profiler_hooks_in_main_timing": true,
+    "missing_device_or_other_processes": "等待可比较设备；独占条件中途改变时标记该轮无效/不完整并记录，不能作为正式公平测速。",
+    "per_pair_timeout_seconds": null,
+    "timeout_note": "现有配置没有额外逐对墙钟超时上限，仅几何求解迭代上限；新增超时预算须单独登记为新实验设置。",
+    "enabled": false,
+    "profile_id": "module_train_partition_quick8_v3",
+    "purpose": "低成本工程资源代理，不等同完整方法24对3轮正式测速。",
+    "pair_ids_override_reason": "用户要求模块所有角色仅用官方train，因此不使用父配置的24个官方val测速输入；这是一条单独命名的工程资源proxy。"
+  },
+  "resource_scope": "module_train_partition_quick8_v3",
+  "resource_FPS": "24 divided by sum of serial E2E invocation loops; network-only calls excluded from E2E denominator",
+  "diagnostics": {
+    "development_passes_after_best_lock": 1,
+    "mode": "scalar",
+    "test": false,
+    "heavy_training_diagnostics": false
+  },
+  "test_policy": "sealed_no_image_read_no_forward_no_automatic_test",
+  "physical_gpu": "GPU-cb2b0088-8405-6617-efa1-a749f688608a",
+  "gpu_metadata": "4, GPU-cb2b0088-8405-6617-efa1-a749f688608a, NVIDIA GeForce RTX 5090, 580.178.04, 32607 MiB",
+  "precision": {
+    "dtype": "FP32",
+    "AMP": false,
+    "TF32": false,
+    "cudnn_benchmark": false,
+    "deterministic_algorithms": true,
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+  },
+  "environment": {
+    "python": "3.10.20 (main, Mar 11 2026, 17:46:40) [GCC 14.3.0]",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.2.6",
+    "opencv": "5.0.0",
+    "torch_threads": 4,
+    "opencv_threads": 1
+  },
+  "storage": {
+    "checkpoint_directory": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026",
+    "small_artifacts": "/mnt/sda/zhushihao/LightMatch/outputs/foundation_train_v1/run_20261207_seed2026",
+    "estimated_peak_required_bytes": 4294967296,
+    "available_bytes": 2283943825408
+  },
+  "user_overrides_to_protocol_budget": {
+    "epochs": "30 rather than module-v3 suggested2",
+    "training_global_seed": "2026",
+    "optimizer": "fixed user recipe",
+    "test": "cancelled and sealed"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "training_failures": 0,
+  "resumes": 0,
+  "postrun_audit_attempts": 2,
+  "first_attempt": {
+    "status": "audit_script_error",
+    "field": "LR reference calculation",
+    "first_update": 837,
+    "actual_lr": 9.955971349754418e-05,
+    "algebraically_reassociated_audit_lr": 9.955971349754417e-05,
+    "absolute_difference": 1.3552527156068805e-20,
+    "reason": "Offline audit originally evaluated pi*(u-W)/denominator; the requested formula first computes p=(u-W)/denominator, then cos(pi*p). Training already used the requested order."
+  },
+  "correction": "Use the specified separate p assignment in the offline reference; retain exact equality, no tolerance relaxation",
+  "final_status": "passed",
+  "training_source_config_or_results_modified": false,
+  "additional_model_forwards": 0,
+  "additional_optimizer_steps": 0
+}

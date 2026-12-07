@@ -1,0 +1,491 @@
+{
+  "root": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026",
+  "files": [
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/best.pt",
+      "bytes": 1151149,
+      "sha256": "49d6edc83e353d42020e818449e4eeb83f8803222dadbed4d8c7cd085d83de19"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_01.pt",
+      "bytes": 1151149,
+      "sha256": "bea9592eef2f32cef9c7da5e6234741dc5f255cc503ad120b3ad886135e9a976"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_01_train.pt",
+      "bytes": 1152787,
+      "sha256": "4299dc535fd21462c8d0d7ade26cd0b92d33e3e965e9b699442ab3e750e92a51"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_02.pt",
+      "bytes": 1151149,
+      "sha256": "245c61ee34717d05c14f425e8d656a146820af70ad5344e17b2d3e8a00ae06e9"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_02_train.pt",
+      "bytes": 1152787,
+      "sha256": "24dd9b3c8b0a6628e0f1bd65ecf56b94e87192a6193b6ae0d7fb674c26a131d5"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_03.pt",
+      "bytes": 1151149,
+      "sha256": "92520dc2e9e600620a065d94f6420ca990e551cce1393b38a31810fbee8a798e"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_03_train.pt",
+      "bytes": 1152787,
+      "sha256": "603b4ee1392050518cf1d695645970f1e51265570b89cdb2e974900969f13234"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_04.pt",
+      "bytes": 1151149,
+      "sha256": "6636a99de7ca80eb775eb72e25fc4f58492b107c9a98c5ce47de00a2750a4666"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_04_train.pt",
+      "bytes": 1152787,
+      "sha256": "ccc6ea379805cbd4e75a30fb8fc17e487148ed66ef7aeb8e33a579038601b75a"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_05.pt",
+      "bytes": 1151149,
+      "sha256": "0e0973f82366194d3158c99e149b48139862981e53ffe571dbe4c5954d7c9a69"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_05_train.pt",
+      "bytes": 1152787,
+      "sha256": "c06e011892b41637024cc045506ca28ece385176461a839b1f0e244973805ecc"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_06.pt",
+      "bytes": 1151149,
+      "sha256": "21235950d4c37d32fc5d79ae37946fb599846f59144f7485bdb03c1c09003e43"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_06_train.pt",
+      "bytes": 1152787,
+      "sha256": "83d190c4c3f4887c633766695c6bad9378adeb8d7ac653db600692e5183f0577"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_07.pt",
+      "bytes": 1151149,
+      "sha256": "5b2e7c3b17addd220bc97e2a775597dd87699acf7f4c3c4139be7ec74a2ff12f"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_07_train.pt",
+      "bytes": 1152787,
+      "sha256": "3fdaa51534555f0a17fd4c571b9e473f0e41764cd1db40ced1e6f8303c96911c"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_08.pt",
+      "bytes": 1151149,
+      "sha256": "3822a3b7d990eb4ba93f6dd0db0102ad241da0fccfb5d55596a7502224bba017"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_08_train.pt",
+      "bytes": 1152787,
+      "sha256": "baf4057cc5d5d6670cae6f69af6de7c974d02dba57e223e33db5487ff17500f5"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_09.pt",
+      "bytes": 1151149,
+      "sha256": "6eb68a14c343a5438db5baebb04e98fa6db60a263318f677e724b8a2fb855870"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_09_train.pt",
+      "bytes": 1152787,
+      "sha256": "6f0cda606fe7be010db744c5a2ef9ca18aba499b0cdd1ae74f310a6ff946714a"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_10.pt",
+      "bytes": 1151149,
+      "sha256": "4fd975a5a598af990831878e1b33832a897a26784d866f30da93780fc2f762d7"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_10_train.pt",
+      "bytes": 1152787,
+      "sha256": "bcb10845ce7a73db1aeecdadf7c18fb1044682fd903ff6d91094ff341fe7d64e"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_11.pt",
+      "bytes": 1151149,
+      "sha256": "8cfea4f5457d0bc0a07e083547f2d13d97f2a4d1d14c56e2b0030d4b74c70df8"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_11_train.pt",
+      "bytes": 1152787,
+      "sha256": "0f5f56400e721fd28602f27a64ecc81ac08813ae2b4de24950bb8a7b28e3e5cd"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_12.pt",
+      "bytes": 1151149,
+      "sha256": "3bbcf8873005ff4b2f9f87aa894ddda48b65bde08fdf2112a8b8c3b3bd66a25c"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_12_train.pt",
+      "bytes": 1152787,
+      "sha256": "7426c7b502baca66746bce40b9f0ef3b927a8b899c25008307693b932325bc1c"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_13.pt",
+      "bytes": 1151149,
+      "sha256": "5214c9da492744fde7d0d82c6a1918939ae5b86c0c06329e1977038645e61066"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_13_train.pt",
+      "bytes": 1152787,
+      "sha256": "04520606d482b50ea7031de3054ee51b60016f31a76f60c9293c5e027291fe73"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_14.pt",
+      "bytes": 1151149,
+      "sha256": "d7d6d0920cdcc44ec91745453c46c4862a07d0b89b25c063f4bba823e2b27b93"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_14_train.pt",
+      "bytes": 1152787,
+      "sha256": "ec271652827d5aa37cfa7dcfc9574cede311ab32674bf77a5fd948dcd5deff9c"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_15.pt",
+      "bytes": 1151149,
+      "sha256": "dc7195a9279a5f35267aa8cf9e0205477f9f5bc3525cdab5d11e5809c60a56b0"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_15_train.pt",
+      "bytes": 1152787,
+      "sha256": "e85e945b5723bc1fa02327115e763c9591b5c28ba06cfc0443232e22af9566f8"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_16.pt",
+      "bytes": 1151149,
+      "sha256": "66b32f65f4f10a189207a359518e01c076aa408a4d5ae80a3bf23e314c1e77ed"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_16_train.pt",
+      "bytes": 1152787,
+      "sha256": "af29b490a9e103079caffa755e481e27e610ca8b432351c5ea088c4c79919fb0"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_17.pt",
+      "bytes": 1151149,
+      "sha256": "fc8969cfd863b32d064e3777c9200d47f7b012d002251673af45b508e1df8897"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_17_train.pt",
+      "bytes": 1152787,
+      "sha256": "1e19656e832359d6a3522c4d62b57ae033a287a7608e8b0ca41ffec5f0df6993"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_18.pt",
+      "bytes": 1151149,
+      "sha256": "4b540c5f89b43ba740903fba5b78f3d83ab0172ce249eb812696f0c2b8eb3ef7"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_18_train.pt",
+      "bytes": 1152787,
+      "sha256": "d63a4f60df2f5c060e945ecce57862ea830c786ea0f8b53d14e0f0f30054094e"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_19.pt",
+      "bytes": 1151149,
+      "sha256": "b1cc17e594551ae6e08c31781d96a58c025ff41703187ad3362b0123fc1b973a"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_19_train.pt",
+      "bytes": 1152787,
+      "sha256": "595c7429e71825b5d094fb41e7a85b3e9a0e5c6c1c7524f7b62d7d55b42884f2"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_20.pt",
+      "bytes": 1151149,
+      "sha256": "a47dabccc6ac344adf0eb426836fd36b6b298cabf391e0b0573f80ba759573fc"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_20_train.pt",
+      "bytes": 1152787,
+      "sha256": "c580df3149ca8bfdf3894140a7e2d2c8e86e1341585f35216b7b70fb5741fed4"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_21.pt",
+      "bytes": 1151149,
+      "sha256": "9fa542307b678baa7d7f9d772829ac130074313ba8c66ae77ce2602b595f2d4b"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_21_train.pt",
+      "bytes": 1152787,
+      "sha256": "60cd29b7a25bde25f32468f4763920051e0366bfc8bb81b7b56fc3b69cb6ea83"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_22.pt",
+      "bytes": 1151149,
+      "sha256": "c3c8cc7bb664f2ba21b24c83f5d1bdd5edf604c7b07b2d116474ba9568501ee6"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_22_train.pt",
+      "bytes": 1152787,
+      "sha256": "9a94ed9f295809669ea80e98c4e133c27f62de3761b6f05d9f5451f8ec80184f"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_23.pt",
+      "bytes": 1151149,
+      "sha256": "a3a28ed75b02567179abb678efee52ae1813dbdf932283a5656d6cedd8378281"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_23_train.pt",
+      "bytes": 1152787,
+      "sha256": "7dafcb65da1cf37d17bbe350ba0aa66836c99d5ad34a193a65e19b3adccea918"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_24.pt",
+      "bytes": 1151149,
+      "sha256": "f7c88f776a0c670cbf836c70f4ee8c4c5b3fa0017d94fe58859b4442269570a6"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_24_train.pt",
+      "bytes": 1152787,
+      "sha256": "404e234e9633ad932841bd66665afb595581a5a131311453bceda629896204f0"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_25.pt",
+      "bytes": 1151149,
+      "sha256": "49d6edc83e353d42020e818449e4eeb83f8803222dadbed4d8c7cd085d83de19"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_25_train.pt",
+      "bytes": 1152787,
+      "sha256": "058e6050ef32b293e60977e94000310ed993c1ceb71b0bf6c5d6d6955872f59b"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_26.pt",
+      "bytes": 1151149,
+      "sha256": "54bf74ec33b0d93fd84cfdb946500c25607a203a44f90c042d1023487aeb55c4"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_26_train.pt",
+      "bytes": 1152787,
+      "sha256": "971c78fc8a7887dc818714b2b745063379f7c34ba0524aed6ef819c69cd4e392"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_27.pt",
+      "bytes": 1151149,
+      "sha256": "c1896cfa1f662581b9e4474c339eea8eafa4a13b9b9e8a05e2dc623b858612ec"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_27_train.pt",
+      "bytes": 1152787,
+      "sha256": "4793b772f0204d4ff27e538e7bd586379a15ade13857d49a277c7fb4794f9e12"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_28.pt",
+      "bytes": 1151149,
+      "sha256": "2f4005a09fb33070c0559a1414789dbbb1f1999842abb1b468b117f5dc6c140a"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_28_train.pt",
+      "bytes": 1152787,
+      "sha256": "b163f468fac26a1b31e5263148d7bcda19b9e111fcf29ad8935052bf5224429e"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_29.pt",
+      "bytes": 1151149,
+      "sha256": "ab08c2aa1ae615beb632b25e35aafae1cffc748a83d31c3f5c9c82522b388328"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_29_train.pt",
+      "bytes": 1152787,
+      "sha256": "ad26d78d94b6b98ea42958442ca98a5d1a057d08b4b6dc30ee0701bf8673467b"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_30.pt",
+      "bytes": 1151149,
+      "sha256": "44a58c21fabe4ef4c8be7babffc0e071f180e031fecea92f14eb227def7f9e3e"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_30_train.pt",
+      "bytes": 1152787,
+      "sha256": "2f78f7a01c77c764e1c412477bd21586bebef5a49184f88bc803bbdfa24af198"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/last.pt",
+      "bytes": 1151149,
+      "sha256": "44a58c21fabe4ef4c8be7babffc0e071f180e031fecea92f14eb227def7f9e3e"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/recovery.pt",
+      "bytes": 1151149,
+      "sha256": "0a861eb7548a465b0d45b6c7a6baabe8013d3dfa4189c738de214f8d14b58647"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/step0.pt",
+      "bytes": 404457,
+      "sha256": "10e7de08f7fb2a30da8614e9d122feae83d7c16dbf61086c9a3fd197246daaab"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/train.pid",
+      "bytes": 8,
+      "sha256": "8309f2df8ced9a08a8c2dedc6258be754a64658a6835ab6da552d4b6c5ca5ccb"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/train.stdout.log",
+      "bytes": 36143,
+      "sha256": "66a2a6137edd2ab91336259ef681c9d4c461f67a419a941fe9c50232b4423eb8"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/training_updates.jsonl",
+      "bytes": 19037444,
+      "sha256": "b338e8f86dd0931873e41617d7709d986d699d9be1bcb40511fccd60a66e2640"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/validation_epoch_01.json",
+      "bytes": 258362,
+      "sha256": "aa2e997571904a244bcb61bac1414cbd2a0a21ab70ed1126f6e19fa406da61a1"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/validation_epoch_02.json",
+      "bytes": 282298,
+      "sha256": "a23085a25797772978908ae6a75c242ed31b57916548f11cb190f6fa856d7df5"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/validation_epoch_03.json",
+      "bytes": 311225,
+      "sha256": "ec6f6e235d22ef277883b0d5ae1b99ac0f0987914451f7aa526aa8e038704c2b"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/validation_epoch_04.json",
+      "bytes": 313264,
+      "sha256": "2a5f16e4eda51dafa928a2d054f6021537a410ba1e2565a2bd984c9e61566db8"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/validation_epoch_05.json",
+      "bytes": 318704,
+      "sha256": "62b7b7b6ad6a5c0377d211ef13bc6f241b07b379da3016f4994b0ad6f49718d3"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/validation_epoch_06.json",
+      "bytes": 325103,
+      "sha256": "f81bc8042db66e7a8828a87dafde852863ff353a6bc0d2e2d0f5b3e2a5d1a6d2"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/validation_epoch_07.json",
+      "bytes": 325655,
+      "sha256": "5f2571e2f10e183e033292698b8fc452ba2003b5974bf4a94d4fb00cab4b8cf9"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/validation_epoch_08.json",
+      "bytes": 324366,
+      "sha256": "58d560924ec4d24440d433ff371183dbdc405feb60084bc6de5636c2ca6ab003"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/validation_epoch_09.json",
+      "bytes": 323805,
+      "sha256": "4f3a6bf585700e9090504402dd7e872bdb62b2db64cf874431e290d035e0fbbb"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/validation_epoch_10.json",
+      "bytes": 318421,
+      "sha256": "090447a836fb42ea79d559d1dddfbde4a6330c3a4128209edba4dc4241e7677c"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/validation_epoch_11.json",
+      "bytes": 320942,
+      "sha256": "3154113ab6d76795c349a6ba969883c683bd8f4a65ca3db5e97aab6820c8906b"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/validation_epoch_12.json",
+      "bytes": 328419,
+      "sha256": "454c2987402b7d83f9168c815dc7f29ff91f259f1ad588cd88a6ecf16bec56e6"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/validation_epoch_13.json",
+      "bytes": 332222,
+      "sha256": "ab90d0948cd96a61ea8889539babff2609e17d01e34a21fee3b160ad9b4b2b91"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/validation_epoch_14.json",
+      "bytes": 328525,
+      "sha256": "8f4f47b03b0329d8829eb5a1cf3524a8c2bdf4bcf764a39a81f4644f49e457b4"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/validation_epoch_15.json",
+      "bytes": 329498,
+      "sha256": "be9327d5fdfc1718f03e671ef16d3d92318fe5ed87073c337a3be4a363c49e13"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/validation_epoch_16.json",
+      "bytes": 327844,
+      "sha256": "39654bcad69f427f07fcb5bb1881a40454fab42464f2925e89054ac3b5fb86d1"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/validation_epoch_17.json",
+      "bytes": 332141,
+      "sha256": "4a07fc1a51f14cb2cea0c028ca2458e5b3e0e5649b025d7e66fd2ab559a2d8c9"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/validation_epoch_18.json",
+      "bytes": 330086,
+      "sha256": "c061888194fa3a26c6fbd85e6a778810177910329894d302edae3916c999d79c"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/validation_epoch_19.json",
+      "bytes": 329191,
+      "sha256": "d34eaf31ce521789f565f544b4853f3f2d03850f724633db77f252fb6a626c5e"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/validation_epoch_20.json",
+      "bytes": 329303,
+      "sha256": "186b3425aa1bd4d69b67e20a9e1aa6c693379eeddba8baf735cb63b4ec6f3053"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/validation_epoch_21.json",
+      "bytes": 328160,
+      "sha256": "4098d8e72f02e6c323d9c838dc29a00ec5060ae1c4a6f7aaebff08aefe3acbbc"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/validation_epoch_22.json",
+      "bytes": 328975,
+      "sha256": "5e293e004d1d7e537e459b0a741c55a90ed0f02a5db71cc0d3ddb01e562ac90c"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/validation_epoch_23.json",
+      "bytes": 325703,
+      "sha256": "8519c20d4259945de54dda9eed21169059786960f58cce49e24c00ee0146c818"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/validation_epoch_24.json",
+      "bytes": 329772,
+      "sha256": "64d014ab1968222d80dbafc817febeb76b27c7d8eee821de91691a92a1b754d2"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/validation_epoch_25.json",
+      "bytes": 330103,
+      "sha256": "a0b6032e9b53914fd0d5eebc31a417a878a5e5ce3fd68fcb52320389e34dc84c"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/validation_epoch_26.json",
+      "bytes": 328410,
+      "sha256": "dab05df4ead366d79b93f9b4de53f072979dd222560f83350c42ceb2746fa5a0"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/validation_epoch_27.json",
+      "bytes": 326676,
+      "sha256": "e40b34a97920a7cac8efa12b1363c7e8c3f82b77fca13218cf724a82d31b3678"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/validation_epoch_28.json",
+      "bytes": 326411,
+      "sha256": "ab4a814acfaa182bc92501307704fb61c804efa3c6707e0d5d2a36c77f8a197b"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/validation_epoch_29.json",
+      "bytes": 326545,
+      "sha256": "493695cac9d3a60d00a1ea60126052e646ef82432357591b5de31ecc347134dc"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/validation_epoch_30.json",
+      "bytes": 328927,
+      "sha256": "62dff70c40642189d95d30cfad49d3ec90cf840777d3f7b184f0638ba179b8e4"
+    }
+  ],
+  "weights_committed_to_git": false
+}

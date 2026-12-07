@@ -1,0 +1,14 @@
+{
+  "status": "training_complete",
+  "progress": {
+    "epoch": 30,
+    "next_batch": 0,
+    "updates": 11250,
+    "presentations": 45000,
+    "phase": "train",
+    "best_successes": 9,
+    "best_epoch": 25,
+    "best_sr": 5.113636363636363
+  },
+  "timestamp_utc": "2026-12-07T13:55:44.992518+00:00"
+}

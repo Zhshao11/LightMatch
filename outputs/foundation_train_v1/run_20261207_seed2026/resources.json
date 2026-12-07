@@ -1,0 +1,513 @@
+{
+  "profile": "module_train_partition_quick8_v3",
+  "sample_ids": [
+    "osdataset/256/train/6857",
+    "osdataset/256/train/5581",
+    "osdataset/256/train/3201",
+    "osdataset/256/train/5941",
+    "osdataset/256/train/4833",
+    "osdataset/256/train/2909",
+    "osdataset/256/train/1109",
+    "osdataset/256/train/857"
+  ],
+  "resource_manifest_sha256": "6a285439c7b86e615fd31b801f2f0f5a3f616ed493cb983220498b8e8f4c2a4f",
+  "lock_sha256": "3584006fcdbe06dc939e2a594f8b5bff533e28728c51b546abaf7d49d9d65680",
+  "checkpoint_sha256": "49d6edc83e353d42020e818449e4eeb83f8803222dadbed4d8c7cd085d83de19",
+  "parameters": {
+    "Params": 87361,
+    "Params_M": 0.087361,
+    "trainable_parameters": 87361
+  },
+  "flops": {
+    "GFLOPs": 1.109922816,
+    "GFLOPs_median": 1.109922816,
+    "GFLOPs_min": 1.109922816,
+    "GFLOPs_max": 1.109922816,
+    "pairs": 8,
+    "MAC_convention": "1MAC=2FLOPs",
+    "scope": "forward conv/GEMM/attention plus declared opaque ops; excludes elementwise,normalization,interpolation,indexing,transfers and OpenCV geometry",
+    "records": [
+      {
+        "pair_id": "osdataset/256/train/6857",
+        "registered_FLOPs": 1109922816,
+        "opaque_FLOPs": 0,
+        "total_FLOPs": 1109922816,
+        "opaque_breakdown": {},
+        "registered_breakdown": {
+          "aten.convolution": 727646208,
+          "aten.addmm": 46399488,
+          "aten.mm": 335545344,
+          "aten.bmm": 331776
+        }
+      },
+      {
+        "pair_id": "osdataset/256/train/5581",
+        "registered_FLOPs": 1109922816,
+        "opaque_FLOPs": 0,
+        "total_FLOPs": 1109922816,
+        "opaque_breakdown": {},
+        "registered_breakdown": {
+          "aten.convolution": 727646208,
+          "aten.addmm": 46399488,
+          "aten.mm": 335545344,
+          "aten.bmm": 331776
+        }
+      },
+      {
+        "pair_id": "osdataset/256/train/3201",
+        "registered_FLOPs": 1109922816,
+        "opaque_FLOPs": 0,
+        "total_FLOPs": 1109922816,
+        "opaque_breakdown": {},
+        "registered_breakdown": {
+          "aten.convolution": 727646208,
+          "aten.addmm": 46399488,
+          "aten.mm": 335545344,
+          "aten.bmm": 331776
+        }
+      },
+      {
+        "pair_id": "osdataset/256/train/5941",
+        "registered_FLOPs": 1109922816,
+        "opaque_FLOPs": 0,
+        "total_FLOPs": 1109922816,
+        "opaque_breakdown": {},
+        "registered_breakdown": {
+          "aten.convolution": 727646208,
+          "aten.addmm": 46399488,
+          "aten.mm": 335545344,
+          "aten.bmm": 331776
+        }
+      },
+      {
+        "pair_id": "osdataset/256/train/4833",
+        "registered_FLOPs": 1109922816,
+        "opaque_FLOPs": 0,
+        "total_FLOPs": 1109922816,
+        "opaque_breakdown": {},
+        "registered_breakdown": {
+          "aten.convolution": 727646208,
+          "aten.addmm": 46399488,
+          "aten.mm": 335545344,
+          "aten.bmm": 331776
+        }
+      },
+      {
+        "pair_id": "osdataset/256/train/2909",
+        "registered_FLOPs": 1109922816,
+        "opaque_FLOPs": 0,
+        "total_FLOPs": 1109922816,
+        "opaque_breakdown": {},
+        "registered_breakdown": {
+          "aten.convolution": 727646208,
+          "aten.addmm": 46399488,
+          "aten.mm": 335545344,
+          "aten.bmm": 331776
+        }
+      },
+      {
+        "pair_id": "osdataset/256/train/1109",
+        "registered_FLOPs": 1109922816,
+        "opaque_FLOPs": 0,
+        "total_FLOPs": 1109922816,
+        "opaque_breakdown": {},
+        "registered_breakdown": {
+          "aten.convolution": 727646208,
+          "aten.addmm": 46399488,
+          "aten.mm": 335545344,
+          "aten.bmm": 331776
+        }
+      },
+      {
+        "pair_id": "osdataset/256/train/857",
+        "registered_FLOPs": 1109922816,
+        "opaque_FLOPs": 0,
+        "total_FLOPs": 1109922816,
+        "opaque_breakdown": {},
+        "registered_breakdown": {
+          "aten.convolution": 727646208,
+          "aten.addmm": 46399488,
+          "aten.mm": 335545344,
+          "aten.bmm": 331776
+        }
+      }
+    ],
+    "torch_version": "2.11.0+cu128"
+  },
+  "speed": {
+    "Speed_FPS": 69.75270882423918,
+    "timed_serial_E2E_seconds": 0.34407265903428197,
+    "measurements": 24,
+    "median_ms": 13.212707999628037,
+    "P90_ms": 18.36227891035378,
+    "mean_ms": 14.333647251381384,
+    "records": [
+      {
+        "pair_id": "osdataset/256/train/6857",
+        "round": 0,
+        "repeat": 0,
+        "E2E_ms": 11.592962022405118,
+        "accepted_matches": 40,
+        "status": "estimated"
+      },
+      {
+        "pair_id": "osdataset/256/train/6857",
+        "round": 0,
+        "repeat": 1,
+        "E2E_ms": 11.415019980631769,
+        "accepted_matches": 40,
+        "status": "estimated"
+      },
+      {
+        "pair_id": "osdataset/256/train/6857",
+        "round": 0,
+        "repeat": 2,
+        "E2E_ms": 11.245857982430607,
+        "accepted_matches": 40,
+        "status": "estimated"
+      },
+      {
+        "pair_id": "osdataset/256/train/5581",
+        "round": 0,
+        "repeat": 0,
+        "E2E_ms": 17.853130993898958,
+        "accepted_matches": 28,
+        "status": "estimated"
+      },
+      {
+        "pair_id": "osdataset/256/train/5581",
+        "round": 0,
+        "repeat": 1,
+        "E2E_ms": 13.041653030086309,
+        "accepted_matches": 28,
+        "status": "estimated"
+      },
+      {
+        "pair_id": "osdataset/256/train/5581",
+        "round": 0,
+        "repeat": 2,
+        "E2E_ms": 11.427854013163596,
+        "accepted_matches": 28,
+        "status": "estimated"
+      },
+      {
+        "pair_id": "osdataset/256/train/3201",
+        "round": 0,
+        "repeat": 0,
+        "E2E_ms": 18.246599996928126,
+        "accepted_matches": 53,
+        "status": "estimated"
+      },
+      {
+        "pair_id": "osdataset/256/train/3201",
+        "round": 0,
+        "repeat": 1,
+        "E2E_ms": 13.252040022052824,
+        "accepted_matches": 53,
+        "status": "estimated"
+      },
+      {
+        "pair_id": "osdataset/256/train/3201",
+        "round": 0,
+        "repeat": 2,
+        "E2E_ms": 11.52744801947847,
+        "accepted_matches": 53,
+        "status": "estimated"
+      },
+      {
+        "pair_id": "osdataset/256/train/5941",
+        "round": 0,
+        "repeat": 0,
+        "E2E_ms": 21.55159105313942,
+        "accepted_matches": 37,
+        "status": "estimated"
+      },
+      {
+        "pair_id": "osdataset/256/train/5941",
+        "round": 0,
+        "repeat": 1,
+        "E2E_ms": 16.908762976527214,
+        "accepted_matches": 37,
+        "status": "estimated"
+      },
+      {
+        "pair_id": "osdataset/256/train/5941",
+        "round": 0,
+        "repeat": 2,
+        "E2E_ms": 13.131134037394077,
+        "accepted_matches": 37,
+        "status": "estimated"
+      },
+      {
+        "pair_id": "osdataset/256/train/4833",
+        "round": 0,
+        "repeat": 0,
+        "E2E_ms": 18.29215500038117,
+        "accepted_matches": 41,
+        "status": "estimated"
+      },
+      {
+        "pair_id": "osdataset/256/train/4833",
+        "round": 0,
+        "repeat": 1,
+        "E2E_ms": 13.289728958625346,
+        "accepted_matches": 41,
+        "status": "estimated"
+      },
+      {
+        "pair_id": "osdataset/256/train/4833",
+        "round": 0,
+        "repeat": 2,
+        "E2E_ms": 11.508079012855887,
+        "accepted_matches": 41,
+        "status": "estimated"
+      },
+      {
+        "pair_id": "osdataset/256/train/2909",
+        "round": 0,
+        "repeat": 0,
+        "E2E_ms": 18.392332014627755,
+        "accepted_matches": 41,
+        "status": "estimated"
+      },
+      {
+        "pair_id": "osdataset/256/train/2909",
+        "round": 0,
+        "repeat": 1,
+        "E2E_ms": 13.19387397961691,
+        "accepted_matches": 41,
+        "status": "estimated"
+      },
+      {
+        "pair_id": "osdataset/256/train/2909",
+        "round": 0,
+        "repeat": 2,
+        "E2E_ms": 11.600130994338542,
+        "accepted_matches": 41,
+        "status": "estimated"
+      },
+      {
+        "pair_id": "osdataset/256/train/1109",
+        "round": 0,
+        "repeat": 0,
+        "E2E_ms": 18.26090895337984,
+        "accepted_matches": 31,
+        "status": "estimated"
+      },
+      {
+        "pair_id": "osdataset/256/train/1109",
+        "round": 0,
+        "repeat": 1,
+        "E2E_ms": 13.231542019639164,
+        "accepted_matches": 31,
+        "status": "estimated"
+      },
+      {
+        "pair_id": "osdataset/256/train/1109",
+        "round": 0,
+        "repeat": 2,
+        "E2E_ms": 11.657186958473176,
+        "accepted_matches": 31,
+        "status": "estimated"
+      },
+      {
+        "pair_id": "osdataset/256/train/857",
+        "round": 0,
+        "repeat": 0,
+        "E2E_ms": 18.672234029509127,
+        "accepted_matches": 33,
+        "status": "estimated"
+      },
+      {
+        "pair_id": "osdataset/256/train/857",
+        "round": 0,
+        "repeat": 1,
+        "E2E_ms": 13.238832005299628,
+        "accepted_matches": 33,
+        "status": "estimated"
+      },
+      {
+        "pair_id": "osdataset/256/train/857",
+        "round": 0,
+        "repeat": 2,
+        "E2E_ms": 11.476475978270173,
+        "accepted_matches": 33,
+        "status": "estimated"
+      }
+    ]
+  },
+  "network_forward": {
+    "records": [
+      {
+        "pair_id": "osdataset/256/train/6857",
+        "round": 0,
+        "repeat": 0,
+        "network_ms": 10.304927825927734
+      },
+      {
+        "pair_id": "osdataset/256/train/6857",
+        "round": 0,
+        "repeat": 1,
+        "network_ms": 10.275391578674316
+      },
+      {
+        "pair_id": "osdataset/256/train/6857",
+        "round": 0,
+        "repeat": 2,
+        "network_ms": 10.304512023925781
+      },
+      {
+        "pair_id": "osdataset/256/train/5581",
+        "round": 0,
+        "repeat": 0,
+        "network_ms": 13.523263931274414
+      },
+      {
+        "pair_id": "osdataset/256/train/5581",
+        "round": 0,
+        "repeat": 1,
+        "network_ms": 10.973152160644531
+      },
+      {
+        "pair_id": "osdataset/256/train/5581",
+        "round": 0,
+        "repeat": 2,
+        "network_ms": 10.247743606567383
+      },
+      {
+        "pair_id": "osdataset/256/train/3201",
+        "round": 0,
+        "repeat": 0,
+        "network_ms": 13.802080154418945
+      },
+      {
+        "pair_id": "osdataset/256/train/3201",
+        "round": 0,
+        "repeat": 1,
+        "network_ms": 11.118911743164062
+      },
+      {
+        "pair_id": "osdataset/256/train/3201",
+        "round": 0,
+        "repeat": 2,
+        "network_ms": 10.264927864074707
+      },
+      {
+        "pair_id": "osdataset/256/train/5941",
+        "round": 0,
+        "repeat": 0,
+        "network_ms": 16.117183685302734
+      },
+      {
+        "pair_id": "osdataset/256/train/5941",
+        "round": 0,
+        "repeat": 1,
+        "network_ms": 13.649760246276855
+      },
+      {
+        "pair_id": "osdataset/256/train/5941",
+        "round": 0,
+        "repeat": 2,
+        "network_ms": 11.016544342041016
+      },
+      {
+        "pair_id": "osdataset/256/train/4833",
+        "round": 0,
+        "repeat": 0,
+        "network_ms": 13.808032035827637
+      },
+      {
+        "pair_id": "osdataset/256/train/4833",
+        "round": 0,
+        "repeat": 1,
+        "network_ms": 11.094464302062988
+      },
+      {
+        "pair_id": "osdataset/256/train/4833",
+        "round": 0,
+        "repeat": 2,
+        "network_ms": 10.2609281539917
+      },
+      {
+        "pair_id": "osdataset/256/train/2909",
+        "round": 0,
+        "repeat": 0,
+        "network_ms": 13.769375801086426
+      },
+      {
+        "pair_id": "osdataset/256/train/2909",
+        "round": 0,
+        "repeat": 1,
+        "network_ms": 12.861856460571289
+      },
+      {
+        "pair_id": "osdataset/256/train/2909",
+        "round": 0,
+        "repeat": 2,
+        "network_ms": 10.309568405151367
+      },
+      {
+        "pair_id": "osdataset/256/train/1109",
+        "round": 0,
+        "repeat": 0,
+        "network_ms": 13.844351768493652
+      },
+      {
+        "pair_id": "osdataset/256/train/1109",
+        "round": 0,
+        "repeat": 1,
+        "network_ms": 11.099519729614258
+      },
+      {
+        "pair_id": "osdataset/256/train/1109",
+        "round": 0,
+        "repeat": 2,
+        "network_ms": 10.560383796691895
+      },
+      {
+        "pair_id": "osdataset/256/train/857",
+        "round": 0,
+        "repeat": 0,
+        "network_ms": 13.77337646484375
+      },
+      {
+        "pair_id": "osdataset/256/train/857",
+        "round": 0,
+        "repeat": 1,
+        "network_ms": 11.07583999633789
+      },
+      {
+        "pair_id": "osdataset/256/train/857",
+        "round": 0,
+        "repeat": 2,
+        "network_ms": 10.28649616241455
+      }
+    ],
+    "median_ms": 11.08515214920044,
+    "P90_ms": 13.806246471405029,
+    "mean_ms": 11.847608009974161,
+    "timing": "CUDA events around full native forward; CPU launch/control gaps may contribute to stream elapsed time"
+  },
+  "peak_allocated_MiB": 94.91552734375,
+  "peak_reserved_MiB": 116.0,
+  "CPU_peak_RSS_MiB": 1842.41796875,
+  "physical_gpu": "GPU-cb2b0088-8405-6617-efa1-a749f688608a",
+  "gpu_metadata": "4, GPU-cb2b0088-8405-6617-efa1-a749f688608a, NVIDIA GeForce RTX 5090, 580.178.04, 32607 MiB",
+  "observation": false,
+  "optimizer_objects": 0,
+  "precision": "FP32",
+  "TF32": false,
+  "scope": "module8 development engineering resource proxy, not full24 benchmark",
+  "excluded_ops": "elementwise, normalization, softmax, bilinear gather/interpolation, indexing/sorting, transfers, CPU geometry; no opaque custom CUDA kernel",
+  "eight_metrics": {
+    "Method": "LightMatch-base-seed2026-development",
+    "SR (%)": 5.113636363636363,
+    "NCM": 3.028409090909091,
+    "Recall (%)": 46.73136855320046,
+    "Precision (%)": 7.848637234328636,
+    "RMSE (pixel)": 12.451336493711402,
+    "Params (M)": 0.087361,
+    "GFLOPs": 1.109922816,
+    "Speed (FPS)": 69.75270882423918
+  }
+}

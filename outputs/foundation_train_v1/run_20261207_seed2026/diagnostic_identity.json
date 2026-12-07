@@ -1,0 +1,17 @@
+{
+  "identity": {
+    "code_commit": "564d614356c98f42247e0b4fadcf7092134f4c00",
+    "source_tree_sha256": "67fff9317beea7bd680a70de40f89d419cd2831d4267daf0f470565ab633da5c",
+    "protocol_sha256": "dca2457eb0fc0324eb6fc729dd6eb3286a59cf51523cc6c874c9dcd05131a259",
+    "config_sha256": "dc9d89608ee95d89902a94c43b32af54582baf0fddf6e1bbbc7a4e292de7c52e",
+    "data_identity": "cece5ef14a72fe3dbd1ad14ffcec96c6347ce75cc57f2955157586632b9e06eb",
+    "weights_state_sha256": "f81bb5bcc2bd970124b3d1eb707aa264093aba97eb9071ca18ba7bf710577ca6",
+    "git_dirty": true
+  },
+  "lock_sha256": "3584006fcdbe06dc939e2a594f8b5bff533e28728c51b546abaf7d49d9d65680",
+  "pairs": 176,
+  "passes": 1,
+  "test_images": 0,
+  "auxiliary_candidates_used": false,
+  "selection_used": false
+}

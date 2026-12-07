@@ -1,0 +1,452 @@
+[
+  {
+    "epoch": 1,
+    "native": {
+      "windows": 95306,
+      "effective_count": 4147,
+      "effective_ratio": 0.04351247560489371,
+      "count_weighted_loss": 7.392822967600127
+    },
+    "auxiliary": {
+      "windows": 24000,
+      "effective_count": 24000,
+      "effective_ratio": 1.0,
+      "count_weighted_loss": 5.726841453234354
+    }
+  },
+  {
+    "epoch": 2,
+    "native": {
+      "windows": 96000,
+      "effective_count": 15496,
+      "effective_ratio": 0.16141666666666668,
+      "count_weighted_loss": 7.350372204167607
+    },
+    "auxiliary": {
+      "windows": 24000,
+      "effective_count": 24000,
+      "effective_ratio": 1.0,
+      "count_weighted_loss": 5.509871246337891
+    }
+  },
+  {
+    "epoch": 3,
+    "native": {
+      "windows": 96000,
+      "effective_count": 21289,
+      "effective_ratio": 0.22176041666666665,
+      "count_weighted_loss": 7.338728586242861
+    },
+    "auxiliary": {
+      "windows": 24000,
+      "effective_count": 24000,
+      "effective_ratio": 1.0,
+      "count_weighted_loss": 5.47172722085317
+    }
+  },
+  {
+    "epoch": 4,
+    "native": {
+      "windows": 96000,
+      "effective_count": 22326,
+      "effective_ratio": 0.2325625,
+      "count_weighted_loss": 7.344755685170321
+    },
+    "auxiliary": {
+      "windows": 24000,
+      "effective_count": 24000,
+      "effective_ratio": 1.0,
+      "count_weighted_loss": 5.4740154183705645
+    }
+  },
+  {
+    "epoch": 5,
+    "native": {
+      "windows": 96000,
+      "effective_count": 25119,
+      "effective_ratio": 0.26165625,
+      "count_weighted_loss": 7.339131253649985
+    },
+    "auxiliary": {
+      "windows": 24000,
+      "effective_count": 24000,
+      "effective_ratio": 1.0,
+      "count_weighted_loss": 5.475218168576559
+    }
+  },
+  {
+    "epoch": 6,
+    "native": {
+      "windows": 96000,
+      "effective_count": 29669,
+      "effective_ratio": 0.30905208333333334,
+      "count_weighted_loss": 7.216875933697589
+    },
+    "auxiliary": {
+      "windows": 24000,
+      "effective_count": 24000,
+      "effective_ratio": 1.0,
+      "count_weighted_loss": 5.486373854319255
+    }
+  },
+  {
+    "epoch": 7,
+    "native": {
+      "windows": 96000,
+      "effective_count": 32895,
+      "effective_ratio": 0.34265625,
+      "count_weighted_loss": 7.206021831470124
+    },
+    "auxiliary": {
+      "windows": 24000,
+      "effective_count": 24000,
+      "effective_ratio": 1.0,
+      "count_weighted_loss": 5.48871096388499
+    }
+  },
+  {
+    "epoch": 8,
+    "native": {
+      "windows": 96000,
+      "effective_count": 34519,
+      "effective_ratio": 0.3595729166666667,
+      "count_weighted_loss": 7.183419471979314
+    },
+    "auxiliary": {
+      "windows": 24000,
+      "effective_count": 24000,
+      "effective_ratio": 1.0,
+      "count_weighted_loss": 5.483097390174866
+    }
+  },
+  {
+    "epoch": 9,
+    "native": {
+      "windows": 96000,
+      "effective_count": 33279,
+      "effective_ratio": 0.34665625,
+      "count_weighted_loss": 7.191543331376642
+    },
+    "auxiliary": {
+      "windows": 24000,
+      "effective_count": 24000,
+      "effective_ratio": 1.0,
+      "count_weighted_loss": 5.4635500246683755
+    }
+  },
+  {
+    "epoch": 10,
+    "native": {
+      "windows": 96000,
+      "effective_count": 32106,
+      "effective_ratio": 0.3344375,
+      "count_weighted_loss": 7.197222657376848
+    },
+    "auxiliary": {
+      "windows": 24000,
+      "effective_count": 24000,
+      "effective_ratio": 1.0,
+      "count_weighted_loss": 5.453911969184875
+    }
+  },
+  {
+    "epoch": 11,
+    "native": {
+      "windows": 96000,
+      "effective_count": 33989,
+      "effective_ratio": 0.3540520833333333,
+      "count_weighted_loss": 7.15900811353875
+    },
+    "auxiliary": {
+      "windows": 24000,
+      "effective_count": 24000,
+      "effective_ratio": 1.0,
+      "count_weighted_loss": 5.463695520718892
+    }
+  },
+  {
+    "epoch": 12,
+    "native": {
+      "windows": 96000,
+      "effective_count": 36095,
+      "effective_ratio": 0.3759895833333333,
+      "count_weighted_loss": 7.129042204087883
+    },
+    "auxiliary": {
+      "windows": 24000,
+      "effective_count": 24000,
+      "effective_ratio": 1.0,
+      "count_weighted_loss": 5.457859650611877
+    }
+  },
+  {
+    "epoch": 13,
+    "native": {
+      "windows": 96000,
+      "effective_count": 37973,
+      "effective_ratio": 0.39555208333333336,
+      "count_weighted_loss": 7.1053882644886786
+    },
+    "auxiliary": {
+      "windows": 24000,
+      "effective_count": 24000,
+      "effective_ratio": 1.0,
+      "count_weighted_loss": 5.470704614957174
+    }
+  },
+  {
+    "epoch": 14,
+    "native": {
+      "windows": 96000,
+      "effective_count": 38663,
+      "effective_ratio": 0.4027395833333333,
+      "count_weighted_loss": 7.09165636460786
+    },
+    "auxiliary": {
+      "windows": 24000,
+      "effective_count": 24000,
+      "effective_ratio": 1.0,
+      "count_weighted_loss": 5.463212398846944
+    }
+  },
+  {
+    "epoch": 15,
+    "native": {
+      "windows": 96000,
+      "effective_count": 38791,
+      "effective_ratio": 0.40407291666666667,
+      "count_weighted_loss": 7.044442056401823
+    },
+    "auxiliary": {
+      "windows": 24000,
+      "effective_count": 24000,
+      "effective_ratio": 1.0,
+      "count_weighted_loss": 5.449348120689392
+    }
+  },
+  {
+    "epoch": 16,
+    "native": {
+      "windows": 96000,
+      "effective_count": 39790,
+      "effective_ratio": 0.4144791666666667,
+      "count_weighted_loss": 7.033821990580438
+    },
+    "auxiliary": {
+      "windows": 24000,
+      "effective_count": 24000,
+      "effective_ratio": 1.0,
+      "count_weighted_loss": 5.460424165725708
+    }
+  },
+  {
+    "epoch": 17,
+    "native": {
+      "windows": 96000,
+      "effective_count": 39177,
+      "effective_ratio": 0.40809375,
+      "count_weighted_loss": 7.025311423415451
+    },
+    "auxiliary": {
+      "windows": 24000,
+      "effective_count": 24000,
+      "effective_ratio": 1.0,
+      "count_weighted_loss": 5.446743609746298
+    }
+  },
+  {
+    "epoch": 18,
+    "native": {
+      "windows": 96000,
+      "effective_count": 39090,
+      "effective_ratio": 0.4071875,
+      "count_weighted_loss": 7.058918404548667
+    },
+    "auxiliary": {
+      "windows": 24000,
+      "effective_count": 24000,
+      "effective_ratio": 1.0,
+      "count_weighted_loss": 5.460101089477539
+    }
+  },
+  {
+    "epoch": 19,
+    "native": {
+      "windows": 96000,
+      "effective_count": 39324,
+      "effective_ratio": 0.409625,
+      "count_weighted_loss": 7.031968403930836
+    },
+    "auxiliary": {
+      "windows": 24000,
+      "effective_count": 24000,
+      "effective_ratio": 1.0,
+      "count_weighted_loss": 5.45926860332489
+    }
+  },
+  {
+    "epoch": 20,
+    "native": {
+      "windows": 96000,
+      "effective_count": 40101,
+      "effective_ratio": 0.41771875,
+      "count_weighted_loss": 7.009747594643263
+    },
+    "auxiliary": {
+      "windows": 24000,
+      "effective_count": 24000,
+      "effective_ratio": 1.0,
+      "count_weighted_loss": 5.435862836201986
+    }
+  },
+  {
+    "epoch": 21,
+    "native": {
+      "windows": 96000,
+      "effective_count": 43126,
+      "effective_ratio": 0.4492291666666667,
+      "count_weighted_loss": 6.981041080571446
+    },
+    "auxiliary": {
+      "windows": 24000,
+      "effective_count": 24000,
+      "effective_ratio": 1.0,
+      "count_weighted_loss": 5.45993090502421
+    }
+  },
+  {
+    "epoch": 22,
+    "native": {
+      "windows": 96000,
+      "effective_count": 42207,
+      "effective_ratio": 0.43965625,
+      "count_weighted_loss": 7.023988590917882
+    },
+    "auxiliary": {
+      "windows": 24000,
+      "effective_count": 24000,
+      "effective_ratio": 1.0,
+      "count_weighted_loss": 5.4564556843439735
+    }
+  },
+  {
+    "epoch": 23,
+    "native": {
+      "windows": 96000,
+      "effective_count": 42946,
+      "effective_ratio": 0.44735416666666666,
+      "count_weighted_loss": 6.957746151989998
+    },
+    "auxiliary": {
+      "windows": 24000,
+      "effective_count": 24000,
+      "effective_ratio": 1.0,
+      "count_weighted_loss": 5.449467781702677
+    }
+  },
+  {
+    "epoch": 24,
+    "native": {
+      "windows": 96000,
+      "effective_count": 43428,
+      "effective_ratio": 0.452375,
+      "count_weighted_loss": 6.934618438345365
+    },
+    "auxiliary": {
+      "windows": 24000,
+      "effective_count": 24000,
+      "effective_ratio": 1.0,
+      "count_weighted_loss": 5.452921181042989
+    }
+  },
+  {
+    "epoch": 25,
+    "native": {
+      "windows": 96000,
+      "effective_count": 43715,
+      "effective_ratio": 0.45536458333333335,
+      "count_weighted_loss": 6.946072204628676
+    },
+    "auxiliary": {
+      "windows": 24000,
+      "effective_count": 24000,
+      "effective_ratio": 1.0,
+      "count_weighted_loss": 5.4524264246622725
+    }
+  },
+  {
+    "epoch": 26,
+    "native": {
+      "windows": 96000,
+      "effective_count": 43029,
+      "effective_ratio": 0.44821875,
+      "count_weighted_loss": 6.947984509526923
+    },
+    "auxiliary": {
+      "windows": 24000,
+      "effective_count": 24000,
+      "effective_ratio": 1.0,
+      "count_weighted_loss": 5.461097520510355
+    }
+  },
+  {
+    "epoch": 27,
+    "native": {
+      "windows": 96000,
+      "effective_count": 43114,
+      "effective_ratio": 0.4491041666666667,
+      "count_weighted_loss": 6.943570897459415
+    },
+    "auxiliary": {
+      "windows": 24000,
+      "effective_count": 24000,
+      "effective_ratio": 1.0,
+      "count_weighted_loss": 5.4428056548436485
+    }
+  },
+  {
+    "epoch": 28,
+    "native": {
+      "windows": 96000,
+      "effective_count": 44053,
+      "effective_ratio": 0.45888541666666666,
+      "count_weighted_loss": 6.9274963916391235
+    },
+    "auxiliary": {
+      "windows": 24000,
+      "effective_count": 24000,
+      "effective_ratio": 1.0,
+      "count_weighted_loss": 5.451989420572916
+    }
+  },
+  {
+    "epoch": 29,
+    "native": {
+      "windows": 96000,
+      "effective_count": 43817,
+      "effective_ratio": 0.4564270833333333,
+      "count_weighted_loss": 6.917737622185632
+    },
+    "auxiliary": {
+      "windows": 24000,
+      "effective_count": 24000,
+      "effective_ratio": 1.0,
+      "count_weighted_loss": 5.45566645526886
+    }
+  },
+  {
+    "epoch": 30,
+    "native": {
+      "windows": 96000,
+      "effective_count": 44034,
+      "effective_ratio": 0.4586875,
+      "count_weighted_loss": 6.929548297162525
+    },
+    "auxiliary": {
+      "windows": 24000,
+      "effective_count": 24000,
+      "effective_ratio": 1.0,
+      "count_weighted_loss": 5.453541661580403
+    }
+  }
+]

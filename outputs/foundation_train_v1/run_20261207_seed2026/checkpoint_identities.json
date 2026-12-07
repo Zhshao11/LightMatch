@@ -1,0 +1,136 @@
+{
+  "step0.pt": {
+    "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/step0.pt",
+    "sha256": "10e7de08f7fb2a30da8614e9d122feae83d7c16dbf61086c9a3fd197246daaab"
+  },
+  "best.pt": {
+    "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/best.pt",
+    "sha256": "49d6edc83e353d42020e818449e4eeb83f8803222dadbed4d8c7cd085d83de19"
+  },
+  "last.pt": {
+    "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/last.pt",
+    "sha256": "44a58c21fabe4ef4c8be7babffc0e071f180e031fecea92f14eb227def7f9e3e"
+  },
+  "epoch_checkpoints": [
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_01.pt",
+      "sha256": "bea9592eef2f32cef9c7da5e6234741dc5f255cc503ad120b3ad886135e9a976"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_02.pt",
+      "sha256": "245c61ee34717d05c14f425e8d656a146820af70ad5344e17b2d3e8a00ae06e9"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_03.pt",
+      "sha256": "92520dc2e9e600620a065d94f6420ca990e551cce1393b38a31810fbee8a798e"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_04.pt",
+      "sha256": "6636a99de7ca80eb775eb72e25fc4f58492b107c9a98c5ce47de00a2750a4666"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_05.pt",
+      "sha256": "0e0973f82366194d3158c99e149b48139862981e53ffe571dbe4c5954d7c9a69"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_06.pt",
+      "sha256": "21235950d4c37d32fc5d79ae37946fb599846f59144f7485bdb03c1c09003e43"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_07.pt",
+      "sha256": "5b2e7c3b17addd220bc97e2a775597dd87699acf7f4c3c4139be7ec74a2ff12f"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_08.pt",
+      "sha256": "3822a3b7d990eb4ba93f6dd0db0102ad241da0fccfb5d55596a7502224bba017"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_09.pt",
+      "sha256": "6eb68a14c343a5438db5baebb04e98fa6db60a263318f677e724b8a2fb855870"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_10.pt",
+      "sha256": "4fd975a5a598af990831878e1b33832a897a26784d866f30da93780fc2f762d7"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_11.pt",
+      "sha256": "8cfea4f5457d0bc0a07e083547f2d13d97f2a4d1d14c56e2b0030d4b74c70df8"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_12.pt",
+      "sha256": "3bbcf8873005ff4b2f9f87aa894ddda48b65bde08fdf2112a8b8c3b3bd66a25c"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_13.pt",
+      "sha256": "5214c9da492744fde7d0d82c6a1918939ae5b86c0c06329e1977038645e61066"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_14.pt",
+      "sha256": "d7d6d0920cdcc44ec91745453c46c4862a07d0b89b25c063f4bba823e2b27b93"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_15.pt",
+      "sha256": "dc7195a9279a5f35267aa8cf9e0205477f9f5bc3525cdab5d11e5809c60a56b0"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_16.pt",
+      "sha256": "66b32f65f4f10a189207a359518e01c076aa408a4d5ae80a3bf23e314c1e77ed"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_17.pt",
+      "sha256": "fc8969cfd863b32d064e3777c9200d47f7b012d002251673af45b508e1df8897"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_18.pt",
+      "sha256": "4b540c5f89b43ba740903fba5b78f3d83ab0172ce249eb812696f0c2b8eb3ef7"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_19.pt",
+      "sha256": "b1cc17e594551ae6e08c31781d96a58c025ff41703187ad3362b0123fc1b973a"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_20.pt",
+      "sha256": "a47dabccc6ac344adf0eb426836fd36b6b298cabf391e0b0573f80ba759573fc"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_21.pt",
+      "sha256": "9fa542307b678baa7d7f9d772829ac130074313ba8c66ae77ce2602b595f2d4b"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_22.pt",
+      "sha256": "c3c8cc7bb664f2ba21b24c83f5d1bdd5edf604c7b07b2d116474ba9568501ee6"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_23.pt",
+      "sha256": "a3a28ed75b02567179abb678efee52ae1813dbdf932283a5656d6cedd8378281"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_24.pt",
+      "sha256": "f7c88f776a0c670cbf836c70f4ee8c4c5b3fa0017d94fe58859b4442269570a6"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_25.pt",
+      "sha256": "49d6edc83e353d42020e818449e4eeb83f8803222dadbed4d8c7cd085d83de19"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_26.pt",
+      "sha256": "54bf74ec33b0d93fd84cfdb946500c25607a203a44f90c042d1023487aeb55c4"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_27.pt",
+      "sha256": "c1896cfa1f662581b9e4474c339eea8eafa4a13b9b9e8a05e2dc623b858612ec"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_28.pt",
+      "sha256": "2f4005a09fb33070c0559a1414789dbbb1f1999842abb1b468b117f5dc6c140a"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_29.pt",
+      "sha256": "ab08c2aa1ae615beb632b25e35aafae1cffc748a83d31c3f5c9c82522b388328"
+    },
+    {
+      "path": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/epoch_30.pt",
+      "sha256": "44a58c21fabe4ef4c8be7babffc0e071f180e031fecea92f14eb227def7f9e3e"
+    }
+  ]
+}

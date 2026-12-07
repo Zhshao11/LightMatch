@@ -1,0 +1,33 @@
+{
+  "windows": 11264,
+  "valid_outputs": 11264,
+  "invalid_outputs": 0,
+  "targets_inside": 4748,
+  "targets_outside_or_unsupported": 6516,
+  "nonfinite_prediction_count": 0,
+  "near_uniform_count": 8040,
+  "separated_two_peak_count": 2883,
+  "confidence_by_window_membership": {
+    "inside": {
+      "count": 4748,
+      "sum": 127.90181799605489,
+      "mean": 0.02693804085847828
+    },
+    "outside_or_unsupported": {
+      "count": 6516,
+      "sum": 175.87644395790994,
+      "mean": 0.02699147390391497
+    }
+  },
+  "identity": {
+    "code_commit": "564d614356c98f42247e0b4fadcf7092134f4c00",
+    "source_tree_sha256": "67fff9317beea7bd680a70de40f89d419cd2831d4267daf0f470565ab633da5c",
+    "protocol_sha256": "dca2457eb0fc0324eb6fc729dd6eb3286a59cf51523cc6c874c9dcd05131a259",
+    "config_sha256": "dc9d89608ee95d89902a94c43b32af54582baf0fddf6e1bbbc7a4e292de7c52e",
+    "data_identity": "cece5ef14a72fe3dbd1ad14ffcec96c6347ce75cc57f2955157586632b9e06eb",
+    "weights_state_sha256": "f81bb5bcc2bd970124b3d1eb707aa264093aba97eb9071ca18ba7bf710577ca6",
+    "git_dirty": true,
+    "run_plan_sha256": "eb6d64bcfda06603590742155b59fe4b79d527024e016fb0cb794e4f2d42797f"
+  },
+  "aggregation": "sum counts/sums across all176 scalar pair records; no median-of-medians"
+}

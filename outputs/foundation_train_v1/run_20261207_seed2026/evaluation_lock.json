@@ -1,0 +1,214 @@
+{
+  "schema": "lightmatch.development_best_lock.v1",
+  "run_plan_sha256": "eb6d64bcfda06603590742155b59fe4b79d527024e016fb0cb794e4f2d42797f",
+  "identity": {
+    "code_commit": "564d614356c98f42247e0b4fadcf7092134f4c00",
+    "source_tree_sha256": "67fff9317beea7bd680a70de40f89d419cd2831d4267daf0f470565ab633da5c",
+    "protocol_sha256": "dca2457eb0fc0324eb6fc729dd6eb3286a59cf51523cc6c874c9dcd05131a259",
+    "config_sha256": "dc9d89608ee95d89902a94c43b32af54582baf0fddf6e1bbbc7a4e292de7c52e",
+    "data_identity": "cece5ef14a72fe3dbd1ad14ffcec96c6347ce75cc57f2955157586632b9e06eb",
+    "weights_state_sha256": "e2a1f99828f892409a789179ce0190a54eb4e4be9dbc6eb18b991b31c44c07a0",
+    "git_dirty": true,
+    "run_plan_sha256": "eb6d64bcfda06603590742155b59fe4b79d527024e016fb0cb794e4f2d42797f"
+  },
+  "best_epoch": 25,
+  "selection_metric": "SR@5px",
+  "selection_successes": 9,
+  "selection_denominator": 176,
+  "selection_sr": 5.113636363636363,
+  "best_checkpoint": "/mnt/sda/zhushihao/LightMatch/.local/foundation_train30_seed2026/best.pt",
+  "best_checkpoint_sha256": "49d6edc83e353d42020e818449e4eeb83f8803222dadbed4d8c7cd085d83de19",
+  "best_weights_state_sha256": "f81bb5bcc2bd970124b3d1eb707aa264093aba97eb9071ca18ba7bf710577ca6",
+  "inference_config": {
+    "schema": "lightmatch.v0",
+    "seed": 2026,
+    "initialization": "fresh_random_seed2026_no_checkpoint_load",
+    "backbone": {
+      "channels": [
+        24,
+        48,
+        96
+      ],
+      "separate_stems": true,
+      "share_trunk_convolutions": true,
+      "share_normalization_statistics": false,
+      "share_normalization_affine": false,
+      "deploy": false
+    },
+    "context": {
+      "dim": 32,
+      "layers": 1
+    },
+    "coarse": {
+      "dim": 32,
+      "temperature": 0.1,
+      "threshold": 1e-05,
+      "budget": 64,
+      "dustbin_initial": 0.0
+    },
+    "fine": {
+      "window": 9,
+      "dim": 32,
+      "temperature": 0.1
+    },
+    "semantic": {
+      "enabled": false
+    },
+    "supervision": {
+      "positive_radius_px": 6.0,
+      "ignore_radius_px": 10.0,
+      "fine_beta_px": 2.0,
+      "coarse_weight": 1.0,
+      "fine_weight": 1.0,
+      "training_auxiliary_budget": 16,
+      "reliability": "nominal_geometry_only",
+      "fine_sigma_px": 2.0,
+      "auxiliary_strata": [
+        4,
+        4
+      ],
+      "auxiliary_sampling": "spatial_stratified_unique_source_v1"
+    },
+    "optimizer": {
+      "name": "AdamW",
+      "lr_peak": 0.0001,
+      "lr_min": 1e-06,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0001,
+      "actual_batch": 4,
+      "gradient_accumulation": false,
+      "precision": "FP32",
+      "parameter_groups": "uniform_all_trainable_parameters",
+      "schedule": "one_epoch_linear_warmup_then_cosine_30epochs"
+    },
+    "execution": {
+      "allow_formal_training": true,
+      "epochs": 30,
+      "shuffle": true,
+      "drop_last": true,
+      "run_test": false,
+      "validation_every_epoch": true,
+      "selection_metric": "SR@5px",
+      "selection_ties": "keep_earlier_epoch",
+      "resource_profile": "module_train_partition_quick8_v3",
+      "checkpoint_every_update": true
+    },
+    "protocol_sha256": "dca2457eb0fc0324eb6fc729dd6eb3286a59cf51523cc6c874c9dcd05131a259",
+    "input_mask_policy": "raster_support_only_no_reference_v1",
+    "resource_track": "module_train_partition_quick8_v3",
+    "data_stream": {
+      "source": "frozen_module_v3_parent_stream",
+      "base_seed": 20261204,
+      "full_parent_records": 8044,
+      "presentation_token": "epoch*8044+full_parent_permutation_position",
+      "rationale": "Keep frozen input/augmentation protocol; seed2026 governs model, global training RNG and auxiliary sampling"
+    },
+    "training_logging": {
+      "observation": false,
+      "heavy_loss_diagnostics": false,
+      "log_finite_sums_and_counts": true
+    }
+  },
+  "inference_config_sha256": "dc9d89608ee95d89902a94c43b32af54582baf0fddf6e1bbbc7a4e292de7c52e",
+  "metrics_core_sha256": "f8d39e34579a7b39f8cd9946813a4e81e9a18ecaa1e126255556ee2edf5c7b7d",
+  "resource_profile": {
+    "host_reference": "zzvr",
+    "GPU_reference": "NVIDIA GeForce RTX5090约32GB",
+    "physical_GPU_rule": "同一比较表在同一物理GPU测量；当前已完成的资源基准使用GPU6，迁移时记录GPU UUID而非只记编号。",
+    "exclusive_GPU": true,
+    "CPU_exclusive": false,
+    "process": "每个实现独立新进程；无训练优化器、其他模型或旧计算图残留。",
+    "CPU_threads": {
+      "torch": 4,
+      "OpenCV_main": 1,
+      "OMP_NUM_THREADS": 4,
+      "OPENBLAS_NUM_THREADS": 4,
+      "MKL_NUM_THREADS": 4
+    },
+    "batch_size": 1,
+    "inputs": "module_val内固定8对（均来自官方train），用subsets/evaluation_instances.json保存矩阵；CPU uint8预载。",
+    "pair_ids": [
+      "osdataset/256/train/6857",
+      "osdataset/256/train/5581",
+      "osdataset/256/train/3201",
+      "osdataset/256/train/5941",
+      "osdataset/256/train/4833",
+      "osdataset/256/train/2909",
+      "osdataset/256/train/1109",
+      "osdataset/256/train/857"
+    ],
+    "rounds": 1,
+    "warmup_per_pair_per_round": 1,
+    "repeats_per_pair_per_round": 3,
+    "measured_E2E_runs": 24,
+    "measured_network_runs": 24,
+    "order": "按固定8个pair_id顺序；每对预热1次，之后交替E2E和驻留输入network各3次；方法顺序预登记，不挑最好结果。",
+    "E2E": {
+      "start": "CPU内存中uint8源图/目标图和可用有效支持",
+      "end": "最终原256配准映射及失败状态可供CPU使用",
+      "include": [
+        "缩放/通道/归一化等必要预处理",
+        "H2D",
+        "特征/网络/匹配/精化",
+        "D2H及坐标恢复",
+        "有效过滤",
+        "公共几何估计"
+      ],
+      "exclude": [
+        "磁盘读取",
+        "模型/权重加载",
+        "合成变换生成",
+        "GT误差计算",
+        "可视化"
+      ],
+      "timer": "起点前和终点前CUDA同步；time.perf_counter墙钟"
+    },
+    "network_forward": {
+      "start": "预处理完并驻留GPU的两个输入tensor",
+      "end": "完整原生前向输出生成",
+      "timer": "同一流CUDA事件，等待结束事件完成再读取；有CPU/混合执行时注明事件口径的局限。",
+      "exclude": [
+        "外部CPU预处理",
+        "H2D",
+        "外部几何估计",
+        "GT评价"
+      ]
+    },
+    "latency_summary": [
+      "median_ms",
+      "P90_ms",
+      "mean_ms",
+      "pair_id/round/repeat逐次记录"
+    ],
+    "GPU_memory": {
+      "allocated": "torch.cuda.max_memory_allocated()/2**20",
+      "reserved": "torch.cuda.max_memory_reserved()/2**20",
+      "warmup_reset": "每对每轮预热完成、释放上次输出、同步并reset_peak_memory_stats；保留常驻模型，取所有规定测量中的最大峰值。",
+      "include": [
+        "全部常驻权重",
+        "必需输入",
+        "实际激活和工作区"
+      ],
+      "do_not_subtract_weights": true,
+      "not_total_driver_usage": true
+    },
+    "CPU_memory": "Linux resource.getrusage(RUSAGE_SELF).ru_maxrss/1024，MiB，进程生命周期峰值含初始化；不要冒充只计在线阶段的增量RSS。",
+    "deployment": "冻结输入尺寸、精度、内部autocast、融合/编译和缓存状态；每一配置的精度、延迟、内存必须共同实测。",
+    "no_profiler_hooks_in_main_timing": true,
+    "missing_device_or_other_processes": "等待可比较设备；独占条件中途改变时标记该轮无效/不完整并记录，不能作为正式公平测速。",
+    "per_pair_timeout_seconds": null,
+    "timeout_note": "现有配置没有额外逐对墙钟超时上限，仅几何求解迭代上限；新增超时预算须单独登记为新实验设置。",
+    "enabled": false,
+    "profile_id": "module_train_partition_quick8_v3",
+    "purpose": "低成本工程资源代理，不等同完整方法24对3轮正式测速。",
+    "pair_ids_override_reason": "用户要求模块所有角色仅用官方train，因此不使用父配置的24个官方val测速输入；这是一条单独命名的工程资源proxy。"
+  },
+  "physical_gpu": "GPU-cb2b0088-8405-6617-efa1-a749f688608a",
+  "test_execution": false,
+  "test_policy": "316 sealed; no automatic test",
+  "locked_at_utc": "2026-12-07T13:55:45.660453+00:00"
+}
