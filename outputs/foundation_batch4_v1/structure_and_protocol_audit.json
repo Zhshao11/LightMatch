@@ -1,0 +1,1141 @@
+{
+  "identity": {
+    "code_commit": "c9da909faf850df504dae682c56f8f05f15c3709",
+    "source_tree_sha256": "c6f26b49b4d56362517dec7026dd48ecf46a7eac9b5d165d5140fb07b7f8be8c",
+    "protocol_sha256": "dca2457eb0fc0324eb6fc729dd6eb3286a59cf51523cc6c874c9dcd05131a259",
+    "config_sha256": "2109efce845b8949f7eeee05066b17e01eee53ec04c1b6778801461570162885",
+    "data_identity": "metadata_and_structure_audit_only",
+    "weights_state_sha256": "0731e4faabc5bc07098a93a0af9aa10927dcf49e674743de0bdc810b5afcb17c",
+    "git_dirty": true
+  },
+  "reference_commit": "3d2a44311bffc8cdd505c11e4c0e84cf3504d829",
+  "params": 87361,
+  "original_params": 87361,
+  "layer_parameter_buffer_signature_equal": true,
+  "signature_sha256": "df9e4f603a3fe066b0f73c76e51538436430406b9d7b497342b26ca4b132ae82",
+  "signature": {
+    "modules": [
+      {
+        "name": "",
+        "type": "lightmatch.models.matcher.LightMatch",
+        "repr": ""
+      },
+      {
+        "name": "backbone",
+        "type": "lightmatch.models.backbone.adapter.FeatureBackbone",
+        "repr": ""
+      },
+      {
+        "name": "backbone.optical",
+        "type": "torch.nn.modules.container.ModuleList",
+        "repr": ""
+      },
+      {
+        "name": "backbone.optical.0",
+        "type": "lightmatch.models.backbone.repvgg.RepVGGBlock",
+        "repr": ""
+      },
+      {
+        "name": "backbone.optical.0.nonlinearity",
+        "type": "torch.nn.modules.activation.ReLU",
+        "repr": ""
+      },
+      {
+        "name": "backbone.optical.0.se",
+        "type": "torch.nn.modules.linear.Identity",
+        "repr": ""
+      },
+      {
+        "name": "backbone.optical.0.rbr_dense",
+        "type": "torch.nn.modules.container.Sequential",
+        "repr": ""
+      },
+      {
+        "name": "backbone.optical.0.rbr_dense.conv",
+        "type": "torch.nn.modules.conv.Conv2d",
+        "repr": "1, 24, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False"
+      },
+      {
+        "name": "backbone.optical.0.rbr_dense.bn",
+        "type": "torch.nn.modules.batchnorm.BatchNorm2d",
+        "repr": "24, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True"
+      },
+      {
+        "name": "backbone.optical.0.rbr_1x1",
+        "type": "torch.nn.modules.container.Sequential",
+        "repr": ""
+      },
+      {
+        "name": "backbone.optical.0.rbr_1x1.conv",
+        "type": "torch.nn.modules.conv.Conv2d",
+        "repr": "1, 24, kernel_size=(1, 1), stride=(2, 2), bias=False"
+      },
+      {
+        "name": "backbone.optical.0.rbr_1x1.bn",
+        "type": "torch.nn.modules.batchnorm.BatchNorm2d",
+        "repr": "24, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True"
+      },
+      {
+        "name": "backbone.optical.1",
+        "type": "lightmatch.models.backbone.repvgg.RepVGGBlock",
+        "repr": ""
+      },
+      {
+        "name": "backbone.optical.1.nonlinearity",
+        "type": "torch.nn.modules.activation.ReLU",
+        "repr": ""
+      },
+      {
+        "name": "backbone.optical.1.se",
+        "type": "torch.nn.modules.linear.Identity",
+        "repr": ""
+      },
+      {
+        "name": "backbone.optical.1.rbr_dense",
+        "type": "torch.nn.modules.container.Sequential",
+        "repr": ""
+      },
+      {
+        "name": "backbone.optical.1.rbr_dense.conv",
+        "type": "torch.nn.modules.conv.Conv2d",
+        "repr": "24, 48, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False"
+      },
+      {
+        "name": "backbone.optical.1.rbr_dense.bn",
+        "type": "torch.nn.modules.batchnorm.BatchNorm2d",
+        "repr": "48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True"
+      },
+      {
+        "name": "backbone.optical.1.rbr_1x1",
+        "type": "torch.nn.modules.container.Sequential",
+        "repr": ""
+      },
+      {
+        "name": "backbone.optical.1.rbr_1x1.conv",
+        "type": "torch.nn.modules.conv.Conv2d",
+        "repr": "24, 48, kernel_size=(1, 1), stride=(2, 2), bias=False"
+      },
+      {
+        "name": "backbone.optical.1.rbr_1x1.bn",
+        "type": "torch.nn.modules.batchnorm.BatchNorm2d",
+        "repr": "48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True"
+      },
+      {
+        "name": "backbone.optical.2",
+        "type": "lightmatch.models.backbone.repvgg.RepVGGBlock",
+        "repr": ""
+      },
+      {
+        "name": "backbone.optical.2.nonlinearity",
+        "type": "torch.nn.modules.activation.ReLU",
+        "repr": ""
+      },
+      {
+        "name": "backbone.optical.2.se",
+        "type": "torch.nn.modules.linear.Identity",
+        "repr": ""
+      },
+      {
+        "name": "backbone.optical.2.rbr_dense",
+        "type": "torch.nn.modules.container.Sequential",
+        "repr": ""
+      },
+      {
+        "name": "backbone.optical.2.rbr_dense.conv",
+        "type": "torch.nn.modules.conv.Conv2d",
+        "repr": "48, 96, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False"
+      },
+      {
+        "name": "backbone.optical.2.rbr_dense.bn",
+        "type": "torch.nn.modules.batchnorm.BatchNorm2d",
+        "repr": "96, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True"
+      },
+      {
+        "name": "backbone.optical.2.rbr_1x1",
+        "type": "torch.nn.modules.container.Sequential",
+        "repr": ""
+      },
+      {
+        "name": "backbone.optical.2.rbr_1x1.conv",
+        "type": "torch.nn.modules.conv.Conv2d",
+        "repr": "48, 96, kernel_size=(1, 1), stride=(2, 2), bias=False"
+      },
+      {
+        "name": "backbone.optical.2.rbr_1x1.bn",
+        "type": "torch.nn.modules.batchnorm.BatchNorm2d",
+        "repr": "96, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True"
+      },
+      {
+        "name": "backbone.sar",
+        "type": "torch.nn.modules.container.ModuleList",
+        "repr": ""
+      },
+      {
+        "name": "backbone.sar.0",
+        "type": "lightmatch.models.backbone.repvgg.RepVGGBlock",
+        "repr": ""
+      },
+      {
+        "name": "backbone.sar.0.nonlinearity",
+        "type": "torch.nn.modules.activation.ReLU",
+        "repr": ""
+      },
+      {
+        "name": "backbone.sar.0.se",
+        "type": "torch.nn.modules.linear.Identity",
+        "repr": ""
+      },
+      {
+        "name": "backbone.sar.0.rbr_dense",
+        "type": "torch.nn.modules.container.Sequential",
+        "repr": ""
+      },
+      {
+        "name": "backbone.sar.0.rbr_dense.conv",
+        "type": "torch.nn.modules.conv.Conv2d",
+        "repr": "1, 24, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False"
+      },
+      {
+        "name": "backbone.sar.0.rbr_dense.bn",
+        "type": "torch.nn.modules.batchnorm.BatchNorm2d",
+        "repr": "24, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True"
+      },
+      {
+        "name": "backbone.sar.0.rbr_1x1",
+        "type": "torch.nn.modules.container.Sequential",
+        "repr": ""
+      },
+      {
+        "name": "backbone.sar.0.rbr_1x1.conv",
+        "type": "torch.nn.modules.conv.Conv2d",
+        "repr": "1, 24, kernel_size=(1, 1), stride=(2, 2), bias=False"
+      },
+      {
+        "name": "backbone.sar.0.rbr_1x1.bn",
+        "type": "torch.nn.modules.batchnorm.BatchNorm2d",
+        "repr": "24, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True"
+      },
+      {
+        "name": "backbone.sar.1",
+        "type": "lightmatch.models.backbone.repvgg.RepVGGBlock",
+        "repr": ""
+      },
+      {
+        "name": "backbone.sar.1.nonlinearity",
+        "type": "torch.nn.modules.activation.ReLU",
+        "repr": ""
+      },
+      {
+        "name": "backbone.sar.1.se",
+        "type": "torch.nn.modules.linear.Identity",
+        "repr": ""
+      },
+      {
+        "name": "backbone.sar.1.rbr_dense",
+        "type": "torch.nn.modules.container.Sequential",
+        "repr": ""
+      },
+      {
+        "name": "backbone.sar.1.rbr_dense.conv",
+        "type": "torch.nn.modules.conv.Conv2d",
+        "repr": "24, 48, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False"
+      },
+      {
+        "name": "backbone.sar.1.rbr_dense.bn",
+        "type": "torch.nn.modules.batchnorm.BatchNorm2d",
+        "repr": "48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True"
+      },
+      {
+        "name": "backbone.sar.1.rbr_1x1",
+        "type": "torch.nn.modules.container.Sequential",
+        "repr": ""
+      },
+      {
+        "name": "backbone.sar.1.rbr_1x1.conv",
+        "type": "torch.nn.modules.conv.Conv2d",
+        "repr": "24, 48, kernel_size=(1, 1), stride=(2, 2), bias=False"
+      },
+      {
+        "name": "backbone.sar.1.rbr_1x1.bn",
+        "type": "torch.nn.modules.batchnorm.BatchNorm2d",
+        "repr": "48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True"
+      },
+      {
+        "name": "backbone.sar.2",
+        "type": "lightmatch.models.backbone.repvgg.RepVGGBlock",
+        "repr": ""
+      },
+      {
+        "name": "backbone.sar.2.nonlinearity",
+        "type": "torch.nn.modules.activation.ReLU",
+        "repr": ""
+      },
+      {
+        "name": "backbone.sar.2.se",
+        "type": "torch.nn.modules.linear.Identity",
+        "repr": ""
+      },
+      {
+        "name": "backbone.sar.2.rbr_dense",
+        "type": "torch.nn.modules.container.Sequential",
+        "repr": ""
+      },
+      {
+        "name": "backbone.sar.2.rbr_dense.conv",
+        "type": "torch.nn.modules.conv.Conv2d",
+        "repr": "48, 96, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False"
+      },
+      {
+        "name": "backbone.sar.2.rbr_dense.bn",
+        "type": "torch.nn.modules.batchnorm.BatchNorm2d",
+        "repr": "96, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True"
+      },
+      {
+        "name": "backbone.sar.2.rbr_1x1",
+        "type": "torch.nn.modules.container.Sequential",
+        "repr": ""
+      },
+      {
+        "name": "backbone.sar.2.rbr_1x1.conv",
+        "type": "torch.nn.modules.conv.Conv2d",
+        "repr": "48, 96, kernel_size=(1, 1), stride=(2, 2), bias=False"
+      },
+      {
+        "name": "backbone.sar.2.rbr_1x1.bn",
+        "type": "torch.nn.modules.batchnorm.BatchNorm2d",
+        "repr": "96, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True"
+      },
+      {
+        "name": "context",
+        "type": "lightmatch.models.context.simple.CrossContext",
+        "repr": ""
+      },
+      {
+        "name": "context.project",
+        "type": "torch.nn.modules.linear.Linear",
+        "repr": "in_features=96, out_features=32, bias=True"
+      },
+      {
+        "name": "context.position",
+        "type": "torch.nn.modules.linear.Linear",
+        "repr": "in_features=2, out_features=32, bias=True"
+      },
+      {
+        "name": "context.q",
+        "type": "torch.nn.modules.linear.Linear",
+        "repr": "in_features=32, out_features=32, bias=True"
+      },
+      {
+        "name": "context.k",
+        "type": "torch.nn.modules.linear.Linear",
+        "repr": "in_features=32, out_features=32, bias=True"
+      },
+      {
+        "name": "context.v",
+        "type": "torch.nn.modules.linear.Linear",
+        "repr": "in_features=32, out_features=32, bias=True"
+      },
+      {
+        "name": "context.norm",
+        "type": "torch.nn.modules.normalization.LayerNorm",
+        "repr": "(32,), eps=1e-05, elementwise_affine=True"
+      },
+      {
+        "name": "context.ff",
+        "type": "torch.nn.modules.container.Sequential",
+        "repr": ""
+      },
+      {
+        "name": "context.ff.0",
+        "type": "torch.nn.modules.linear.Linear",
+        "repr": "in_features=32, out_features=64, bias=True"
+      },
+      {
+        "name": "context.ff.1",
+        "type": "torch.nn.modules.activation.GELU",
+        "repr": "approximate='none'"
+      },
+      {
+        "name": "context.ff.2",
+        "type": "torch.nn.modules.linear.Linear",
+        "repr": "in_features=64, out_features=32, bias=True"
+      },
+      {
+        "name": "context.outnorm",
+        "type": "torch.nn.modules.normalization.LayerNorm",
+        "repr": "(32,), eps=1e-05, elementwise_affine=True"
+      },
+      {
+        "name": "coarse",
+        "type": "lightmatch.models.coarse.global_match.GlobalMatcher",
+        "repr": ""
+      },
+      {
+        "name": "coarse.project",
+        "type": "torch.nn.modules.linear.Linear",
+        "repr": "in_features=32, out_features=32, bias=True"
+      },
+      {
+        "name": "fine",
+        "type": "lightmatch.models.fine.local.LocalRefiner",
+        "repr": ""
+      },
+      {
+        "name": "fine.enhance",
+        "type": "torch.nn.modules.container.Sequential",
+        "repr": ""
+      },
+      {
+        "name": "fine.enhance.0",
+        "type": "torch.nn.modules.conv.Conv2d",
+        "repr": "24, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1)"
+      },
+      {
+        "name": "fine.enhance.1",
+        "type": "torch.nn.modules.activation.GELU",
+        "repr": "approximate='none'"
+      },
+      {
+        "name": "fine.enhance.2",
+        "type": "torch.nn.modules.conv.Conv2d",
+        "repr": "32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1)"
+      },
+      {
+        "name": "fine.enhance.3",
+        "type": "torch.nn.modules.activation.GELU",
+        "repr": "approximate='none'"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "backbone.optical.0.rbr_dense.conv.weight",
+        "shape": [
+          24,
+          1,
+          3,
+          3
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "backbone.optical.0.rbr_dense.bn.weight",
+        "shape": [
+          24
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "backbone.optical.0.rbr_dense.bn.bias",
+        "shape": [
+          24
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "backbone.optical.0.rbr_1x1.conv.weight",
+        "shape": [
+          24,
+          1,
+          1,
+          1
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "backbone.optical.0.rbr_1x1.bn.weight",
+        "shape": [
+          24
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "backbone.optical.0.rbr_1x1.bn.bias",
+        "shape": [
+          24
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "backbone.optical.1.rbr_dense.conv.weight",
+        "shape": [
+          48,
+          24,
+          3,
+          3
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "backbone.optical.1.rbr_dense.bn.weight",
+        "shape": [
+          48
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "backbone.optical.1.rbr_dense.bn.bias",
+        "shape": [
+          48
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "backbone.optical.1.rbr_1x1.conv.weight",
+        "shape": [
+          48,
+          24,
+          1,
+          1
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "backbone.optical.1.rbr_1x1.bn.weight",
+        "shape": [
+          48
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "backbone.optical.1.rbr_1x1.bn.bias",
+        "shape": [
+          48
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "backbone.optical.2.rbr_dense.conv.weight",
+        "shape": [
+          96,
+          48,
+          3,
+          3
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "backbone.optical.2.rbr_dense.bn.weight",
+        "shape": [
+          96
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "backbone.optical.2.rbr_dense.bn.bias",
+        "shape": [
+          96
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "backbone.optical.2.rbr_1x1.conv.weight",
+        "shape": [
+          96,
+          48,
+          1,
+          1
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "backbone.optical.2.rbr_1x1.bn.weight",
+        "shape": [
+          96
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "backbone.optical.2.rbr_1x1.bn.bias",
+        "shape": [
+          96
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "backbone.sar.0.rbr_dense.conv.weight",
+        "shape": [
+          24,
+          1,
+          3,
+          3
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "backbone.sar.0.rbr_dense.bn.weight",
+        "shape": [
+          24
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "backbone.sar.0.rbr_dense.bn.bias",
+        "shape": [
+          24
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "backbone.sar.0.rbr_1x1.conv.weight",
+        "shape": [
+          24,
+          1,
+          1,
+          1
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "backbone.sar.0.rbr_1x1.bn.weight",
+        "shape": [
+          24
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "backbone.sar.0.rbr_1x1.bn.bias",
+        "shape": [
+          24
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "backbone.sar.1.rbr_dense.bn.weight",
+        "shape": [
+          48
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "backbone.sar.1.rbr_dense.bn.bias",
+        "shape": [
+          48
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "backbone.sar.1.rbr_1x1.bn.weight",
+        "shape": [
+          48
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "backbone.sar.1.rbr_1x1.bn.bias",
+        "shape": [
+          48
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "backbone.sar.2.rbr_dense.bn.weight",
+        "shape": [
+          96
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "backbone.sar.2.rbr_dense.bn.bias",
+        "shape": [
+          96
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "backbone.sar.2.rbr_1x1.bn.weight",
+        "shape": [
+          96
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "backbone.sar.2.rbr_1x1.bn.bias",
+        "shape": [
+          96
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "context.project.weight",
+        "shape": [
+          32,
+          96
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "context.project.bias",
+        "shape": [
+          32
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "context.position.weight",
+        "shape": [
+          32,
+          2
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "context.position.bias",
+        "shape": [
+          32
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "context.q.weight",
+        "shape": [
+          32,
+          32
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "context.q.bias",
+        "shape": [
+          32
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "context.k.weight",
+        "shape": [
+          32,
+          32
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "context.k.bias",
+        "shape": [
+          32
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "context.v.weight",
+        "shape": [
+          32,
+          32
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "context.v.bias",
+        "shape": [
+          32
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "context.norm.weight",
+        "shape": [
+          32
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "context.norm.bias",
+        "shape": [
+          32
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "context.ff.0.weight",
+        "shape": [
+          64,
+          32
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "context.ff.0.bias",
+        "shape": [
+          64
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "context.ff.2.weight",
+        "shape": [
+          32,
+          64
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "context.ff.2.bias",
+        "shape": [
+          32
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "context.outnorm.weight",
+        "shape": [
+          32
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "context.outnorm.bias",
+        "shape": [
+          32
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "coarse.dustbin",
+        "shape": [],
+        "requires_grad": true
+      },
+      {
+        "name": "coarse.project.weight",
+        "shape": [
+          32,
+          32
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "coarse.project.bias",
+        "shape": [
+          32
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "fine.enhance.0.weight",
+        "shape": [
+          32,
+          24,
+          3,
+          3
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "fine.enhance.0.bias",
+        "shape": [
+          32
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "fine.enhance.2.weight",
+        "shape": [
+          32,
+          32,
+          3,
+          3
+        ],
+        "requires_grad": true
+      },
+      {
+        "name": "fine.enhance.2.bias",
+        "shape": [
+          32
+        ],
+        "requires_grad": true
+      }
+    ],
+    "buffers": [
+      {
+        "name": "backbone.optical.0.rbr_dense.bn.running_mean",
+        "shape": [
+          24
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "name": "backbone.optical.0.rbr_dense.bn.running_var",
+        "shape": [
+          24
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "name": "backbone.optical.0.rbr_dense.bn.num_batches_tracked",
+        "shape": [],
+        "dtype": "torch.int64"
+      },
+      {
+        "name": "backbone.optical.0.rbr_1x1.bn.running_mean",
+        "shape": [
+          24
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "name": "backbone.optical.0.rbr_1x1.bn.running_var",
+        "shape": [
+          24
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "name": "backbone.optical.0.rbr_1x1.bn.num_batches_tracked",
+        "shape": [],
+        "dtype": "torch.int64"
+      },
+      {
+        "name": "backbone.optical.1.rbr_dense.bn.running_mean",
+        "shape": [
+          48
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "name": "backbone.optical.1.rbr_dense.bn.running_var",
+        "shape": [
+          48
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "name": "backbone.optical.1.rbr_dense.bn.num_batches_tracked",
+        "shape": [],
+        "dtype": "torch.int64"
+      },
+      {
+        "name": "backbone.optical.1.rbr_1x1.bn.running_mean",
+        "shape": [
+          48
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "name": "backbone.optical.1.rbr_1x1.bn.running_var",
+        "shape": [
+          48
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "name": "backbone.optical.1.rbr_1x1.bn.num_batches_tracked",
+        "shape": [],
+        "dtype": "torch.int64"
+      },
+      {
+        "name": "backbone.optical.2.rbr_dense.bn.running_mean",
+        "shape": [
+          96
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "name": "backbone.optical.2.rbr_dense.bn.running_var",
+        "shape": [
+          96
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "name": "backbone.optical.2.rbr_dense.bn.num_batches_tracked",
+        "shape": [],
+        "dtype": "torch.int64"
+      },
+      {
+        "name": "backbone.optical.2.rbr_1x1.bn.running_mean",
+        "shape": [
+          96
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "name": "backbone.optical.2.rbr_1x1.bn.running_var",
+        "shape": [
+          96
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "name": "backbone.optical.2.rbr_1x1.bn.num_batches_tracked",
+        "shape": [],
+        "dtype": "torch.int64"
+      },
+      {
+        "name": "backbone.sar.0.rbr_dense.bn.running_mean",
+        "shape": [
+          24
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "name": "backbone.sar.0.rbr_dense.bn.running_var",
+        "shape": [
+          24
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "name": "backbone.sar.0.rbr_dense.bn.num_batches_tracked",
+        "shape": [],
+        "dtype": "torch.int64"
+      },
+      {
+        "name": "backbone.sar.0.rbr_1x1.bn.running_mean",
+        "shape": [
+          24
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "name": "backbone.sar.0.rbr_1x1.bn.running_var",
+        "shape": [
+          24
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "name": "backbone.sar.0.rbr_1x1.bn.num_batches_tracked",
+        "shape": [],
+        "dtype": "torch.int64"
+      },
+      {
+        "name": "backbone.sar.1.rbr_dense.bn.running_mean",
+        "shape": [
+          48
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "name": "backbone.sar.1.rbr_dense.bn.running_var",
+        "shape": [
+          48
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "name": "backbone.sar.1.rbr_dense.bn.num_batches_tracked",
+        "shape": [],
+        "dtype": "torch.int64"
+      },
+      {
+        "name": "backbone.sar.1.rbr_1x1.bn.running_mean",
+        "shape": [
+          48
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "name": "backbone.sar.1.rbr_1x1.bn.running_var",
+        "shape": [
+          48
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "name": "backbone.sar.1.rbr_1x1.bn.num_batches_tracked",
+        "shape": [],
+        "dtype": "torch.int64"
+      },
+      {
+        "name": "backbone.sar.2.rbr_dense.bn.running_mean",
+        "shape": [
+          96
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "name": "backbone.sar.2.rbr_dense.bn.running_var",
+        "shape": [
+          96
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "name": "backbone.sar.2.rbr_dense.bn.num_batches_tracked",
+        "shape": [],
+        "dtype": "torch.int64"
+      },
+      {
+        "name": "backbone.sar.2.rbr_1x1.bn.running_mean",
+        "shape": [
+          96
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "name": "backbone.sar.2.rbr_1x1.bn.running_var",
+        "shape": [
+          96
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "name": "backbone.sar.2.rbr_1x1.bn.num_batches_tracked",
+        "shape": [],
+        "dtype": "torch.int64"
+      },
+      {
+        "name": "fine.offsets",
+        "shape": [
+          9,
+          9,
+          2
+        ],
+        "dtype": "torch.float32"
+      }
+    ]
+  },
+  "protected_algorithm_hashes": {
+    "src/lightmatch/models/context/simple.py": "c1fbbf63dba1f1a1100dda43ff8afadf634ca8d4aef08cb4b28a763ae7659cfa",
+    "src/lightmatch/models/coarse/global_match.py": "2804ba296c44895dcafd4d218654ecc6d2c4485d0f79b0fe49202282a8ec29f2",
+    "src/lightmatch/models/backbone/repvgg.py": "41f7281587bfe666c675676dfd76c7fc001e9d64c7583d476dbff05cc8d26115",
+    "src/lightmatch/losses/sampling.py": "bdd7247ae3e9ddf5f19254f0ab066266d3fd28afc7047ff233ad3a4e32cf90dc",
+    "src/lightmatch/losses/diagnostics.py": "b108b9a9c860b0c1ad4d159d4f537f956c56be87ed7305c96ad0d30ab0bd639e",
+    "src/lightmatch/evaluation/registration_metrics.py": "f8d39e34579a7b39f8cd9946813a4e81e9a18ecaa1e126255556ee2edf5c7b7d",
+    "configs/foundation_v0.json": "d3e68bf468428c9b4d9b303c030ebbb229c4bb8acb2a8790393206366fea83b0"
+  },
+  "protocols_unchanged": true,
+  "historical_outputs_unchanged": true,
+  "data_audit": {
+    "roles": {
+      "module_train": {
+        "count": 1500,
+        "canonical_sha256": "18681f0279f6f7d5135b44cb5632e59f2edb85df1f826bda0f648364d773c11e",
+        "parents": 372,
+        "within_role_duplicate_content": {
+          "optical_sha256": 0,
+          "sar_sha256": 0
+        }
+      },
+      "module_val": {
+        "count": 176,
+        "canonical_sha256": "687206b98e930bf76c364c2b7fba084a393dc418f03404caa7f936cc5de227ba",
+        "parents": 44,
+        "within_role_duplicate_content": {
+          "optical_sha256": 0,
+          "sar_sha256": 0
+        }
+      },
+      "module_test": {
+        "count": 316,
+        "canonical_sha256": "8287a8af72929bbee86782a75c9e846e165a3054ebfbca709c13de2a150990a1",
+        "parents": 78,
+        "within_role_duplicate_content": {
+          "optical_sha256": 0,
+          "sar_sha256": 0
+        }
+      }
+    },
+    "identity": "cece5ef14a72fe3dbd1ad14ffcec96c6347ce75cc57f2955157586632b9e06eb",
+    "scene_independence": "unproven; distributed512 parent separation only",
+    "images_decoded": 0
+  },
+  "real_image_decodes": 0,
+  "real_optimizer_steps": 0,
+  "training_not_started": true,
+  "environment": {
+    "python": "3.10.20",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.2.6",
+    "opencv": "5.0.0",
+    "shared_packages_modified": false
+  }
+}

@@ -1,0 +1,13 @@
+A	scripts/batch4_acceptance.py
+A	scripts/batch4_gpu_acceptance.py
+M	scripts/train.py
+A	src/lightmatch/batching.py
+M	src/lightmatch/evaluation/adapter.py
+M	src/lightmatch/geometry.py
+M	src/lightmatch/losses/supervision.py
+M	src/lightmatch/models/backbone/adapter.py
+M	src/lightmatch/models/fine/local.py
+M	src/lightmatch/models/matcher.py
+M	src/lightmatch/observation.py
+M	src/lightmatch/training.py
+A	tests/test_batch4.py

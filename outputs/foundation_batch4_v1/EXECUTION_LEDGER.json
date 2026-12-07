@@ -1,0 +1,21 @@
+{
+  "reference_commit": "3d2a44311bffc8cdd505c11e4c0e84cf3504d829",
+  "execution_commit": "c9da909faf850df504dae682c56f8f05f15c3709",
+  "CPU_optimizer_steps": 8,
+  "GPU_optimizer_steps": 2,
+  "real_image_decodes": 0,
+  "real_backward_calls": 0,
+  "real_optimizer_steps": 0,
+  "validation_image_decodes": 0,
+  "test_image_decodes": 0,
+  "formal_training": false,
+  "hyperparameter_search": false,
+  "formal_test": false,
+  "small_sample_overfit": false,
+  "resource_benchmark": false,
+  "shared_environment_modified": false,
+  "other_processes_stopped": false,
+  "unique_tests": 55,
+  "read_only_precheck_updates": 0,
+  "weights_saved_for_training": false
+}

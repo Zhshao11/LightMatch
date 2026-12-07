@@ -1,0 +1,114 @@
+{
+  "status": "passed",
+  "physical_gpu": "GPU-cb2b0088-8405-6617-efa1-a749f688608a",
+  "optimizer_steps": 2,
+  "real_image_decodes": 0,
+  "real_backwards": 0,
+  "formal_training": false,
+  "precision": "FP32",
+  "AMP": false,
+  "TF32": false,
+  "identity": {
+    "code_commit": "c9da909faf850df504dae682c56f8f05f15c3709",
+    "source_tree_sha256": "c6f26b49b4d56362517dec7026dd48ecf46a7eac9b5d165d5140fb07b7f8be8c",
+    "protocol_sha256": "dca2457eb0fc0324eb6fc729dd6eb3286a59cf51523cc6c874c9dcd05131a259",
+    "config_sha256": "2109efce845b8949f7eeee05066b17e01eee53ec04c1b6778801461570162885",
+    "data_identity": {
+      "kind": "synthetic_actual_B4",
+      "shape": [
+        4,
+        1,
+        256,
+        256
+      ],
+      "seed": 20261204
+    },
+    "weights_state_sha256": "a528fc0e298226cf119365e1f8b7eaf1b819c0932e3549a174b294908d75df34",
+    "git_dirty": true
+  },
+  "gpu_metadata": "4, GPU-cb2b0088-8405-6617-efa1-a749f688608a, NVIDIA GeForce RTX 5090, 580.178.04, 32607 MiB",
+  "checks": {
+    "off_on_outputs_exact": true,
+    "off_on_loss_exact": true,
+    "off_on_every_parameter_gradient_exact": true,
+    "off_on_BN_buffers_exact": true,
+    "RNG_unchanged": true,
+    "actual_B4_backbone": true,
+    "updated_model_and_buffers_exact": true,
+    "updated_optimizer_state_exact": true
+  },
+  "losses": [
+    10.326102256774902,
+    10.326102256774902
+  ],
+  "gradients": [
+    {
+      "backbone": 1.7560519558949401,
+      "context": 1.6821455716418334,
+      "coarse": 0.8937182207129161,
+      "fine": 0.672217656303379
+    },
+    {
+      "backbone": 1.7560519558949401,
+      "context": 1.6821455716418334,
+      "coarse": 0.8937182207129161,
+      "fine": 0.672217656303379
+    }
+  ],
+  "changed_parameter_tensors": {
+    "backbone": 32,
+    "context": 18,
+    "coarse": 3,
+    "fine": 4
+  },
+  "initial_weights_sha256": "0731e4faabc5bc07098a93a0af9aa10927dcf49e674743de0bdc810b5afcb17c",
+  "final_weights_sha256": "a528fc0e298226cf119365e1f8b7eaf1b819c0932e3549a174b294908d75df34",
+  "eval_independent_candidate_counts": [
+    0,
+    30,
+    26,
+    27
+  ],
+  "eval_max_absolute_errors": {
+    "source_xy": 0.0,
+    "target_xy": 0.0,
+    "confidence": 0.0
+  },
+  "eval_predeclared_tolerance": {
+    "atol": 1e-05,
+    "rtol": 0.0001,
+    "discrete": "exact"
+  },
+  "backbone_call_shapes": [
+    [
+      4,
+      1,
+      256,
+      256
+    ],
+    [
+      4,
+      1,
+      256,
+      256
+    ],
+    [
+      4,
+      1,
+      256,
+      256
+    ],
+    [
+      4,
+      1,
+      256,
+      256
+    ]
+  ],
+  "peak_allocated_MiB": 526.638671875,
+  "peak_reserved_MiB": 560.0,
+  "device_total_MiB": 32109.0,
+  "all_loss_gradients_parameters_buffers_optimizer_finite": true,
+  "exclusive_GPU_checks_passed": true,
+  "timestamp_utc": "2026-12-07T12:20:44.388769+00:00"
+}
