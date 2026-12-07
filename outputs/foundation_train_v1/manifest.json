@@ -1,0 +1,18 @@
+{
+  "status": "blocked_before_training",
+  "checked_commit": "7207cac4cd78cdd4f21f32e2c3f47def77259f80",
+  "server_checked_commit": "7207cac4cd78cdd4f21f32e2c3f47def77259f80",
+  "branch": "codex/foundation-train-v1",
+  "source_changes": false,
+  "real_image_decodes": 0,
+  "optimizer_steps": 0,
+  "protocol_sha256": "dca2457eb0fc0324eb6fc729dd6eb3286a59cf51523cc6c874c9dcd05131a259",
+  "metrics_core_sha256": "f8d39e34579a7b39f8cd9946813a4e81e9a18ecaa1e126255556ee2edf5c7b7d",
+  "artifacts": {
+    "REPORT.md": "217b902f50572f683f8bfd0bed973e7c65dbe18f7cda3f096f936b3d06ca3d43",
+    "REPRODUCE_zh.md": "a28018689059bb1c22b964a79fb6ff8bab3acb4395c6b878d68b05f4a9eb679b",
+    "REVIEW.md": "2089a61d3a77f708f0fee908af4d8140b83194bde6f73d1cd3374f637461b334",
+    "preflight.json": "37fc09beac38bd33e077cb56ce62193c205890a36203f30d3d6110de5ffb0222",
+    "run_plan.json": "da49c6e93f781a548be23d7b422b80d7fa2abde0811e233dc372ef1e902896d5"
+  }
+}

@@ -1,0 +1,421 @@
+{
+  "status": "blocked_before_training",
+  "timestamp_utc": "2026-12-07T11:53:16.410598+00:00",
+  "head": "7207cac4cd78cdd4f21f32e2c3f47def77259f80",
+  "branch": "codex/observation-foundation-v1",
+  "git_status": "?? outputs/gpu_acceptance_20261206/\n?? outputs/observation_foundation_v1/baseline_identity.json",
+  "source_manifest": "5c4a82f2553faed358a21cceaa9e1779c350f2634888d0c6dab6c71dfed335d7",
+  "data_audit": {
+    "roles": {
+      "module_train": {
+        "count": 1500,
+        "canonical_sha256": "18681f0279f6f7d5135b44cb5632e59f2edb85df1f826bda0f648364d773c11e",
+        "parents": 372,
+        "within_role_duplicate_content": {
+          "optical_sha256": 0,
+          "sar_sha256": 0
+        }
+      },
+      "module_val": {
+        "count": 176,
+        "canonical_sha256": "687206b98e930bf76c364c2b7fba084a393dc418f03404caa7f936cc5de227ba",
+        "parents": 44,
+        "within_role_duplicate_content": {
+          "optical_sha256": 0,
+          "sar_sha256": 0
+        }
+      },
+      "module_test": {
+        "count": 316,
+        "canonical_sha256": "8287a8af72929bbee86782a75c9e846e165a3054ebfbca709c13de2a150990a1",
+        "parents": 78,
+        "within_role_duplicate_content": {
+          "optical_sha256": 0,
+          "sar_sha256": 0
+        }
+      }
+    },
+    "identity": "cece5ef14a72fe3dbd1ad14ffcec96c6347ce75cc57f2955157586632b9e06eb",
+    "scene_independence": "unproven; distributed512 parent separation only",
+    "images_decoded": 0
+  },
+  "resource_manifest": {
+    "profile_id": "module_train_partition_quick8_v3",
+    "pair_ids": [
+      "osdataset/256/train/6857",
+      "osdataset/256/train/5581",
+      "osdataset/256/train/3201",
+      "osdataset/256/train/5941",
+      "osdataset/256/train/4833",
+      "osdataset/256/train/2909",
+      "osdataset/256/train/1109",
+      "osdataset/256/train/857"
+    ],
+    "ordered_instances": [
+      {
+        "record": {
+          "pair_id": "osdataset/256/train/6857",
+          "split": "train",
+          "optical_path": "Patch-level Subset/OSdataset/256/train/opt6857.png",
+          "sar_path": "Patch-level Subset/OSdataset/256/train/sar6857.png",
+          "optical_sha256": "bc54e6c7c25f79dfe947c29a0f42d6acb01d89e829143ee90e2cf805ca4fa465",
+          "sar_sha256": "c2228ccf57c5ef448525dff3b170da855ad43f38d32e672471a1586a4da0323e"
+        },
+        "instance": {
+          "pair_id": "osdataset/256/train/6857",
+          "parent_group": "osdataset/512/train/731",
+          "A_forward": [
+            [
+              1.0344164890984437,
+              -0.061073444641512806,
+              8.843187521960175
+            ],
+            [
+              0.18064820063550716,
+              1.0485456181887143,
+              -24.94881515251052
+            ]
+          ],
+          "parameters": {
+            "rotation_deg": 6.7389063590783405,
+            "uniform_scale": 1.0484680925183452,
+            "translation_px": [
+              5.444425690218868,
+              4.273396747577724
+            ],
+            "shear_deg": [
+              3.4054305141073815,
+              3.1672010020151853
+            ]
+          },
+          "augmentation_seed": "14566205450852581753",
+          "transform_origin": "OS8044-module-fixed-v2_train_partition",
+          "parent_record_index": 6856
+        }
+      },
+      {
+        "record": {
+          "pair_id": "osdataset/256/train/5581",
+          "split": "train",
+          "optical_path": "Patch-level Subset/OSdataset/256/train/opt5581.png",
+          "sar_path": "Patch-level Subset/OSdataset/256/train/sar5581.png",
+          "optical_sha256": "e9d0d8f0c47615b1c89af7c33cd0dbb6f8f6ea770a7208761adc803108b73caa",
+          "sar_sha256": "9d92bc5740c78cf77e4e4a39ac192dcfab7896543229379b1e14d1e99023c054"
+        },
+        "instance": {
+          "pair_id": "osdataset/256/train/5581",
+          "parent_group": "osdataset/512/train/444",
+          "A_forward": [
+            [
+              0.9179330157286523,
+              0.009295093231733133,
+              7.480338445183122
+            ],
+            [
+              0.00033798209388746846,
+              0.9171279978233009,
+              3.8295341126769955
+            ]
+          ],
+          "parameters": {
+            "rotation_deg": -4.777000413391628,
+            "uniform_scale": 0.9147163085500679,
+            "translation_px": [
+              -1.7980776623677421,
+              -6.6935534478814915
+            ],
+            "shear_deg": [
+              -4.1963275085469585,
+              4.79809666586738
+            ]
+          },
+          "augmentation_seed": "4336991539916079646",
+          "transform_origin": "OS8044-module-fixed-v2_train_partition",
+          "parent_record_index": 5580
+        }
+      },
+      {
+        "record": {
+          "pair_id": "osdataset/256/train/3201",
+          "split": "train",
+          "optical_path": "Patch-level Subset/OSdataset/256/train/opt3201.png",
+          "sar_path": "Patch-level Subset/OSdataset/256/train/sar3201.png",
+          "optical_sha256": "a4b441463775484a93f5bcdb8e73974a92a16217805dae3d0d6a4efea1819e17",
+          "sar_sha256": "1d29003abf6223eb5504c0a96ede75176f57e97c45af59bd0d4ab5fa1925987d"
+        },
+        "instance": {
+          "pair_id": "osdataset/256/train/3201",
+          "parent_group": "osdataset/512/train/1719",
+          "A_forward": [
+            [
+              1.017835436833633,
+              -0.14707326175797147,
+              11.713169397167817
+            ],
+            [
+              0.18602786133945007,
+              1.0242593007973475,
+              -26.33948615519266
+            ]
+          ],
+          "parameters": {
+            "rotation_deg": 9.364165962315628,
+            "uniform_scale": 1.0345402700571424,
+            "translation_px": [
+              -4.764653280685341,
+              0.47212701724903283
+            ],
+            "shear_deg": [
+              1.1929252012117275,
+              0.9933570234335565
+            ]
+          },
+          "augmentation_seed": "17634059514587015576",
+          "transform_origin": "OS8044-module-fixed-v2_train_partition",
+          "parent_record_index": 3200
+        }
+      },
+      {
+        "record": {
+          "pair_id": "osdataset/256/train/5941",
+          "split": "train",
+          "optical_path": "Patch-level Subset/OSdataset/256/train/opt5941.png",
+          "sar_path": "Patch-level Subset/OSdataset/256/train/sar5941.png",
+          "optical_sha256": "6810719ca45d56d5ccd316c54ed998910cd1e47ac2c4a175da96e10ab61894a1",
+          "sar_sha256": "39e6192abd209a1c1661fe0ab4a00c053cf83898a6cf572238d78487447785e6"
+        },
+        "instance": {
+          "pair_id": "osdataset/256/train/5941",
+          "parent_group": "osdataset/512/train/525",
+          "A_forward": [
+            [
+              1.0468127624082606,
+              -0.02106959745495053,
+              -7.228535034332197
+            ],
+            [
+              0.1409337565495902,
+              1.05698960703511,
+              -26.30270971148468
+            ]
+          ],
+          "parameters": {
+            "rotation_deg": 4.852953557546387,
+            "uniform_scale": 1.054982864532204,
+            "translation_px": [
+              -3.9462815027851548,
+              -1.0674808544354093
+            ],
+            "shear_deg": [
+              3.710994216058734,
+              2.8147460063618954
+            ]
+          },
+          "augmentation_seed": "495718174305235948",
+          "transform_origin": "OS8044-module-fixed-v2_train_partition",
+          "parent_record_index": 5940
+        }
+      },
+      {
+        "record": {
+          "pair_id": "osdataset/256/train/4833",
+          "split": "train",
+          "optical_path": "Patch-level Subset/OSdataset/256/train/opt4833.png",
+          "sar_path": "Patch-level Subset/OSdataset/256/train/sar4833.png",
+          "optical_sha256": "2fc1550747a9e8457fa84ccd49429a404eefad3a4aef56294d1965b212c2506d",
+          "sar_sha256": "b751dd6e89c573ba674f0065c34d8ff0b28e174addd0103081f11dcb0daadd58"
+        },
+        "instance": {
+          "pair_id": "osdataset/256/train/4833",
+          "parent_group": "osdataset/512/train/276",
+          "A_forward": [
+            [
+              0.9769042466879122,
+              0.07177698090244317,
+              2.3490951565445926
+            ],
+            [
+              -0.15332031049737005,
+              0.9838328214690468,
+              36.168706181659644
+            ]
+          ],
+          "parameters": {
+            "rotation_deg": -4.856643404658012,
+            "uniform_scale": 0.9863773654339592,
+            "translation_px": [
+              8.555951674314876,
+              14.559051330548453
+            ],
+            "shear_deg": [
+              -0.68393773709155,
+              -4.0628873811622075
+            ]
+          },
+          "augmentation_seed": "11523884511333037435",
+          "transform_origin": "OS8044-module-fixed-v2_train_partition",
+          "parent_record_index": 4832
+        }
+      },
+      {
+        "record": {
+          "pair_id": "osdataset/256/train/2909",
+          "split": "train",
+          "optical_path": "Patch-level Subset/OSdataset/256/train/opt2909.png",
+          "sar_path": "Patch-level Subset/OSdataset/256/train/sar2909.png",
+          "optical_sha256": "7e657d5d116cf378e71059c595895714982015ad4bfd34c1960fa68d7361a723",
+          "sar_sha256": "ae8bdb97e2219c7043480efc6fd0f23f0db8380ab9fbf28c6cdc430c11441d0a"
+        },
+        "instance": {
+          "pair_id": "osdataset/256/train/2909",
+          "parent_group": "osdataset/512/train/1653",
+          "A_forward": [
+            [
+              1.029305567045601,
+              -0.07102630741602707,
+              16.85517295894823
+            ],
+            [
+              0.04059469615755716,
+              1.029423389790723,
+              -18.30486009709753
+            ]
+          ],
+          "parameters": {
+            "rotation_deg": -0.22183223350697112,
+            "uniform_scale": 1.0291406821586526,
+            "translation_px": [
+              11.535778561718914,
+              -9.3775541386918
+            ],
+            "shear_deg": [
+              -4.16876842478977,
+              2.48034518939666
+            ]
+          },
+          "augmentation_seed": "3902683030419605970",
+          "transform_origin": "OS8044-module-fixed-v2_train_partition",
+          "parent_record_index": 2908
+        }
+      },
+      {
+        "record": {
+          "pair_id": "osdataset/256/train/1109",
+          "split": "train",
+          "optical_path": "Patch-level Subset/OSdataset/256/train/opt1109.png",
+          "sar_path": "Patch-level Subset/OSdataset/256/train/sar1109.png",
+          "optical_sha256": "b08a3a4e91438b152c6cec93df950a79a5616ab428ab7bbbbbb078bf716ed10f",
+          "sar_sha256": "1cf8163e223acdb42345e6777ee29a542a97185cc8bca4f7fcf7f8de2686093c"
+        },
+        "instance": {
+          "pair_id": "osdataset/256/train/1109",
+          "parent_group": "osdataset/512/train/1248",
+          "A_forward": [
+            [
+              1.013803309862643,
+              0.01964810955633039,
+              -0.9959994015989082
+            ],
+            [
+              -0.018316729672646005,
+              1.013801062967705,
+              4.7425522648509855
+            ]
+          ],
+          "parameters": {
+            "rotation_deg": -0.09669477233273716,
+            "uniform_scale": 1.0138327782084373,
+            "translation_px": [
+              3.26905657432021,
+              4.166804759971008
+            ],
+            "shear_deg": [
+              1.0135948871399936,
+              -0.9383749737660463
+            ]
+          },
+          "augmentation_seed": "18395668871437363607",
+          "transform_origin": "OS8044-module-fixed-v2_train_partition",
+          "parent_record_index": 1108
+        }
+      },
+      {
+        "record": {
+          "pair_id": "osdataset/256/train/857",
+          "split": "train",
+          "optical_path": "Patch-level Subset/OSdataset/256/train/opt857.png",
+          "sar_path": "Patch-level Subset/OSdataset/256/train/sar857.png",
+          "optical_sha256": "e28f92f7a764051083f9f6eab32be9208fdb2ee6d3d5b14a29f6d23250b9ea9e",
+          "sar_sha256": "6998db41c5100d234c40e62cfd978d82399873578c2e2f14d25d923d1e4d586b"
+        },
+        "instance": {
+          "pair_id": "osdataset/256/train/857",
+          "parent_group": "osdataset/512/train/1191",
+          "A_forward": [
+            [
+              0.9586673710613437,
+              -0.11064162967124767,
+              30.44547125553855
+            ],
+            [
+              0.17272990241861064,
+              0.9692820631956098,
+              -22.46056087190479
+            ]
+          ],
+          "parameters": {
+            "rotation_deg": 9.701568454032142,
+            "uniform_scale": 0.974065146206511,
+            "translation_px": [
+              11.068753282775774,
+              -4.354035256091684
+            ],
+            "shear_deg": [
+              3.189554331368929,
+              0.5122333463036521
+            ]
+          },
+          "augmentation_seed": "5923964769991731765",
+          "transform_origin": "OS8044-module-fixed-v2_train_partition",
+          "parent_record_index": 856
+        }
+      }
+    ],
+    "manifest_sha256": "6a285439c7b86e615fd31b801f2f0f5a3f616ed493cb983220498b8e8f4c2a4f",
+    "evaluation_instances_file_sha256": "e3c5236773bd00295e3bddbe70d5ec71dbd853859f688bfeea5a6296557a791b",
+    "rounds": 1,
+    "warmup": 1,
+    "repeats": 3,
+    "measured_E2E_runs": 24,
+    "measured_network_runs": 24,
+    "timing_order": "按固定8个pair_id顺序；每对预热1次，之后交替E2E和驻留输入network各3次；方法顺序预登记，不挑最好结果。",
+    "images_decoded": 0,
+    "execution_enabled": false,
+    "scope": "module engineering resource proxy; separate from full official-val 24-pair track"
+  },
+  "parent_plan_sha256": "6a982d8af5b6c186b2224a6c521faf87d50c19864a8606947f32e8f2173d4caf",
+  "batch4_check": {
+    "passed": false,
+    "error_type": "ValueError",
+    "error": "Expected one finite grayscale [1,1,H,W] in [0,1], sides >=16",
+    "input_shape": [
+      4,
+      1,
+      256,
+      256
+    ]
+  },
+  "real_image_decodes": 0,
+  "backward_calls": 0,
+  "optimizer_objects": 0,
+  "optimizer_steps": 0,
+  "environment": {
+    "python": "3.10.20",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.2.6",
+    "opencv": "5.0.0"
+  },
+  "gpu_inventory": "0, GPU-6bd47ac9-8cc0-93ed-65dc-793f08f37981, NVIDIA GeForce RTX 5090, 3515 MiB, 32607 MiB\n1, GPU-b7f6c419-e4fd-a708-fe7f-345b684b5d30, NVIDIA GeForce RTX 5090, 10217 MiB, 32607 MiB\n2, GPU-0987694d-cce0-fc32-daa7-1967e1d37f55, NVIDIA GeForce RTX 5090, 25757 MiB, 32607 MiB\n3, GPU-f9bb936e-507e-1808-bdc2-b522996093cc, NVIDIA GeForce RTX 5090, 12467 MiB, 32607 MiB\n4, GPU-cb2b0088-8405-6617-efa1-a749f688608a, NVIDIA GeForce RTX 5090, 15 MiB, 32607 MiB\n5, GPU-97d1be50-3546-2fe2-a8c8-bfafd2ef1fdb, NVIDIA GeForce RTX 5090, 15 MiB, 32607 MiB\n6, GPU-c32175d3-7e65-83aa-a3f6-fb85fe6a6c17, NVIDIA GeForce RTX 5090, 15 MiB, 32607 MiB\n7, GPU-e0ef04e8-e8b6-4435-c3e7-c8827ae9e45b, NVIDIA GeForce RTX 5090, 15 MiB, 32607 MiB\n",
+  "gpu_processes": "GPU-6bd47ac9-8cc0-93ed-65dc-793f08f37981, 1647743\nGPU-b7f6c419-e4fd-a708-fe7f-345b684b5d30, 1562702\nGPU-0987694d-cce0-fc32-daa7-1967e1d37f55, 1467611\nGPU-0987694d-cce0-fc32-daa7-1967e1d37f55, 1693120\nGPU-f9bb936e-507e-1808-bdc2-b522996093cc, 1563918\n",
+  "disk": "文件系统        大小  已用  可用 已用% 挂载点\n/dev/sda1        15T   12T  2.1T   85% /mnt/sda\n"
+}
