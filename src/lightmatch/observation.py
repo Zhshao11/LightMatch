@@ -217,7 +217,9 @@ def local_report(output, matrix, supervision_masks, *, detail_limit=0):
 
 
 @torch.no_grad()
-def fixed_window_diagnostic(model, feature_pair, source_xy, target_xy, image_masks, *, detail_limit=64):
+def fixed_window_diagnostic(model, feature_pair, source_xy, target_xy, image_masks, *,
+                            detail_limit=64, sample_id=None, scale_xy=(2.0, 2.0),
+                            support_rule="image_valid_mask_only"):
     """Run the existing sample → enhance → readout path on a frozen window list."""
     f0, f1 = feature_pair
     source_xy, target_xy = source_xy.detach(), target_xy.detach()
@@ -228,7 +230,10 @@ def fixed_window_diagnostic(model, feature_pair, source_xy, target_xy, image_mas
     result = {key: _detach_cpu(value) for key, value in fine.items()}
     result.update(path="fixed_common_windows", source_xy=_detach_cpu(source_xy), target_center_xy=_detach_cpu(target_xy),
                   window_count=len(source_xy), detail_actual_count=min(detail_limit, len(source_xy)),
-                  detail_limit=detail_limit, detail_truncated=len(source_xy) > detail_limit)
+                  detail_limit=detail_limit, detail_truncated=len(source_xy) > detail_limit,
+                  window_identity=dict(sample_id=sample_id, source_xy_order="continuous_xy",
+                                       target_center_xy_order="continuous_xy", scale_xy=list(scale_xy),
+                                       support_rule=support_rule))
     if detail_limit:
         result["detail"] = [dict(source_xy=result["source_input"][i].tolist(),
                                  target_xy=result["target_input"][i].tolist(),
