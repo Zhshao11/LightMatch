@@ -1,0 +1,47 @@
+{
+  "execution_commit": "4504243",
+  "records": [
+    {
+      "side": "sar",
+      "drive_id": "1Myd8b2KVFRuYVPyjB6EAv70OsNmjtgB9",
+      "filename": "SAR_Pesudo_u-efficientnet-b4_s0_CELoss.pth",
+      "expected_page_bytes": 82054400,
+      "source_view": "https://drive.google.com/file/d/1Myd8b2KVFRuYVPyjB6EAv70OsNmjtgB9/view",
+      "started_utc": "2026-12-08T12:00:37Z",
+      "access": "anonymous public download; no login or credentials",
+      "weights_license": "UNKNOWN",
+      "status": "DOWNLOADED",
+      "public_download_confirmation": true,
+      "final_url_host": "drive.usercontent.google.com",
+      "content_type": "application/octet-stream",
+      "bytes": 82054400,
+      "sha256": "c772452dfd4c1411a47b308fa654a2a49b058d79f62abd7206a2639886d7ebaa",
+      "magic_hex": "504b030400000808",
+      "storage_path": "/Users/shihao/Documents/ChatGPT/LightMatch/.local/paired_baseline_weights_v1/SAR_Pesudo_u-efficientnet-b4_s0_CELoss.pth",
+      "completed_utc": "2026-12-08T12:00:57Z"
+    },
+    {
+      "side": "optical",
+      "drive_id": "1j6Os_c4RmiJlJd6EsPTGhJizVlfLeiZv",
+      "filename": "u-efficientnet-b4_s0_CELoss_pretrained.pth",
+      "expected_page_bytes": 82046841,
+      "source_view": "https://drive.google.com/file/d/1j6Os_c4RmiJlJd6EsPTGhJizVlfLeiZv/view",
+      "started_utc": "2026-12-08T12:00:37Z",
+      "access": "anonymous public download; no login or credentials",
+      "weights_license": "UNKNOWN",
+      "status": "DOWNLOADED",
+      "public_download_confirmation": true,
+      "final_url_host": "drive.usercontent.google.com",
+      "content_type": "application/octet-stream",
+      "bytes": 82046841,
+      "sha256": "a10b97b4b0caeed02aa292e822e702d21f9b99aa0a3d1d759dba57e93cf5f3ea",
+      "magic_hex": "504b030400000808",
+      "storage_path": "/Users/shihao/Documents/ChatGPT/LightMatch/.local/paired_baseline_weights_v1/u-efficientnet-b4_s0_CELoss_pretrained.pth",
+      "completed_utc": "2026-12-08T12:00:57Z"
+    }
+  ],
+  "checkpoint_download_attempts": 2,
+  "real_image_reads": 0,
+  "teacher_forwards": 0,
+  "parameter_updates": 0
+}

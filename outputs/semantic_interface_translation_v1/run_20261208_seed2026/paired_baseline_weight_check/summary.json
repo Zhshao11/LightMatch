@@ -1,0 +1,91 @@
+{
+  "schema": "paired_baseline_weight_check_result.v1",
+  "date": "2026-12-08",
+  "stage_status": "STRICT_LOAD_PASSED_PENDING_REAL_SMOKE",
+  "experiment_status": "BLOCKED_TEACHER",
+  "download_commit": "4504243c0d027a316593236676c099dea85f6d66",
+  "inspection_and_strict_load_execution_commit": "e91326cbe20ac3c5b4897f4f0e2b62e71e3bac12",
+  "snapshot_source_commit": "773bc463682365e6fe4fc888e22295c4cf9705ce",
+  "delivery_commit_reference": "current branch HEAD after results commit; no self-reference",
+  "weights": [
+    {
+      "side": "sar",
+      "file": "SAR_Pesudo_u-efficientnet-b4_s0_CELoss.pth",
+      "sha256": "c772452dfd4c1411a47b308fa654a2a49b058d79f62abd7206a2639886d7ebaa",
+      "bytes": 82054400,
+      "strict_load_status": "STRICT_LOAD_PASSED",
+      "in_channels": 1,
+      "classes": 9,
+      "state_tensor_count": 826,
+      "parameter_tensors": 508,
+      "persistent_buffers": 318,
+      "parameters": 20303414,
+      "peak_rss_mib": 819.88671875,
+      "load_seconds": 11.655732464976609,
+      "data_parallel_prefix_removed": false,
+      "local_path": "/Users/shihao/Documents/ChatGPT/LightMatch/.local/paired_baseline_weights_v1/SAR_Pesudo_u-efficientnet-b4_s0_CELoss.pth",
+      "server_path": "/mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/weights/SAR_Pesudo_u-efficientnet-b4_s0_CELoss.pth"
+    },
+    {
+      "side": "optical",
+      "file": "u-efficientnet-b4_s0_CELoss_pretrained.pth",
+      "sha256": "a10b97b4b0caeed02aa292e822e702d21f9b99aa0a3d1d759dba57e93cf5f3ea",
+      "bytes": 82046841,
+      "strict_load_status": "STRICT_LOAD_PASSED",
+      "in_channels": 3,
+      "classes": 9,
+      "state_tensor_count": 826,
+      "parameter_tensors": 508,
+      "persistent_buffers": 318,
+      "parameters": 20304278,
+      "peak_rss_mib": 816.8984375,
+      "load_seconds": 11.655978887923993,
+      "data_parallel_prefix_removed": false,
+      "local_path": "/Users/shihao/Documents/ChatGPT/LightMatch/.local/paired_baseline_weights_v1/u-efficientnet-b4_s0_CELoss_pretrained.pth",
+      "server_path": "/mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/weights/u-efficientnet-b4_s0_CELoss_pretrained.pth"
+    }
+  ],
+  "environment": {
+    "python": "3.8.20",
+    "torch": "1.10.2+cpu",
+    "torchvision": "0.11.3+cpu",
+    "numpy": "1.23.4",
+    "smp": "0.2.0",
+    "six": "1.16.0",
+    "full_lock": "environment_v2.lock.txt",
+    "snapshot_sha256": "43ac8f6b96fa58790922300ba073ea2c11c399d97c4709e6d28ab6a00aa22459",
+    "installed_unet_matches_official_optical_source_sha256": "b56a71b2b09d6fd4d71ccf67d16d86f725307ba9423f83a5c67d204943a86bdd",
+    "original_training_environment_claimed": false
+  },
+  "checks": {
+    "restricted_checkpoint_unpickle_only": true,
+    "neutral_archive_allow_pickle": false,
+    "full_strict_load": true,
+    "all_tensor_hashes_match_original": true,
+    "all_checkpoint_tensors_finite": true,
+    "extra_pretrained_downloads": 0,
+    "state_eval": true,
+    "forward_performed": false
+  },
+  "actual_counts": {
+    "real_image_pixel_reads": 0,
+    "real_image_header_reads": 0,
+    "teacher_forwards": 0,
+    "correction_experiments": 0,
+    "parameter_updates": 0,
+    "unique_checkpoint_downloads": 2,
+    "checkpoint_copies_to_server": 2,
+    "dataset_downloads": 0,
+    "gpu_use": 0,
+    "new_isolated_cpu_environments": 1
+  },
+  "next_step": "separate authorization for fixed first2 real zero-update smoke only; no automatic execution",
+  "risks": [
+    "no real forward/numerical input-output validation",
+    "gray repetition semantics not validated",
+    "SAR radiometric/polarization/domain differences",
+    "class mapping supported by paired public code; no accuracy inference from checkpoint shapes",
+    "individual weight licenses UNKNOWN; download pages were anonymously accessible"
+  ],
+  "storage_total_logical_bytes": 1489072873
+}

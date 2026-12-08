@@ -1,0 +1,44 @@
+Looking in links: /mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/wheelhouse
+Processing /mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/wheelhouse/torch-1.10.2+cpu-cp38-cp38-linux_x86_64.whl
+  File was already downloaded /mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/wheelhouse/torch-1.10.2+cpu-cp38-cp38-linux_x86_64.whl
+Processing /mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/wheelhouse/torchvision-0.11.3+cpu-cp38-cp38-linux_x86_64.whl
+  File was already downloaded /mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/wheelhouse/torchvision-0.11.3+cpu-cp38-cp38-linux_x86_64.whl
+Collecting numpy==1.23.4
+  Downloading numpy-1.23.4-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (17.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.1/17.1 MB 23.5 MB/s eta 0:00:00
+Collecting segmentation-models-pytorch==0.2.0
+  Downloading segmentation_models_pytorch-0.2.0-py3-none-any.whl (87 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 87.6/87.6 kB 19.0 MB/s eta 0:00:00
+Collecting pretrainedmodels==0.7.4
+  Downloading pretrainedmodels-0.7.4.tar.gz (58 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 58.8/58.8 kB 12.8 MB/s eta 0:00:00
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Collecting efficientnet-pytorch==0.6.3
+  Downloading efficientnet_pytorch-0.6.3.tar.gz (16 kB)
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Collecting timm==0.4.12
+  Downloading timm-0.4.12-py3-none-any.whl (376 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 377.0/377.0 kB 54.3 MB/s eta 0:00:00
+Collecting typing-extensions
+  Downloading typing_extensions-4.13.2-py3-none-any.whl (45 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.8/45.8 kB 10.2 MB/s eta 0:00:00
+Collecting pillow!=8.3.0,>=5.3.0
+  Downloading pillow-10.4.0-cp38-cp38-manylinux_2_28_x86_64.whl (4.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.5/4.5 MB 30.2 MB/s eta 0:00:00
+Collecting munch
+  Downloading munch-4.0.0-py2.py3-none-any.whl (9.9 kB)
+Collecting tqdm
+  Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.2/80.2 kB 27.5 MB/s eta 0:00:00
+Saved /mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/wheelhouse/numpy-1.23.4-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+Saved /mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/wheelhouse/segmentation_models_pytorch-0.2.0-py3-none-any.whl
+Saved /mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/wheelhouse/pretrainedmodels-0.7.4.tar.gz
+Saved /mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/wheelhouse/efficientnet_pytorch-0.6.3.tar.gz
+Saved /mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/wheelhouse/timm-0.4.12-py3-none-any.whl
+Saved /mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/wheelhouse/pillow-10.4.0-cp38-cp38-manylinux_2_28_x86_64.whl
+Saved /mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/wheelhouse/munch-4.0.0-py2.py3-none-any.whl
+Saved /mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/wheelhouse/tqdm-4.70.1-py3-none-any.whl
+Saved /mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/wheelhouse/typing_extensions-4.13.2-py3-none-any.whl
+Successfully downloaded torch torchvision numpy segmentation-models-pytorch pretrainedmodels efficientnet-pytorch timm pillow munch tqdm typing-extensions

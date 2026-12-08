@@ -1,0 +1,169 @@
+{
+  "schema": "paired_weight_check_manifest.v1",
+  "files": [
+    {
+      "path": "REPORT.md",
+      "bytes": 6463,
+      "sha256": "ce04c6ccd12270574db4ce717f945af1066a1ca1405ec83a7b82d3554eff5ca3"
+    },
+    {
+      "path": "REPRODUCE_zh.md",
+      "bytes": 3168,
+      "sha256": "37e98b745a7381884683b02f8fb5d76b2020c1153aa9dcf0378a1d4cfbe602ee"
+    },
+    {
+      "path": "REVIEW.md",
+      "bytes": 1025,
+      "sha256": "b5d1be5f349473e97fa232b5fc7d17af5aabbb6af4200307401df29253404c85"
+    },
+    {
+      "path": "delivery_verification.json",
+      "bytes": 1935,
+      "sha256": "d4dda11b3fcad208b28c26ff2c16d23d5c9ffebce1162ff5eec247e2d7074396"
+    },
+    {
+      "path": "download_receipts.json",
+      "bytes": 2086,
+      "sha256": "6fd383751ce456d1d6be950e4cfe352f822fbbc143244c2e30ca4ee996f6ba8a"
+    },
+    {
+      "path": "environment.lock.txt",
+      "bytes": 254,
+      "sha256": "0ffa67ee7dc5361855cc36c6877375e4b5452dc21b4f70fe9a155ffcff99c44b"
+    },
+    {
+      "path": "environment_snapshot_before_load.json",
+      "bytes": 47776,
+      "sha256": "459717a132710f5c64307904399d75dccbd700d8a4c3aae58ac6b3c2a6d69381"
+    },
+    {
+      "path": "environment_snapshot_v2_before_load.json",
+      "bytes": 48194,
+      "sha256": "43ac8f6b96fa58790922300ba073ea2c11c399d97c4709e6d28ab6a00aa22459"
+    },
+    {
+      "path": "environment_v2.lock.txt",
+      "bytes": 266,
+      "sha256": "a3e974e619583f1b07698b2391e31c2e45d7ccc047ce032b8ea823a8f15d4ce3"
+    },
+    {
+      "path": "execution_notes.json",
+      "bytes": 2473,
+      "sha256": "5e423cf07d8f614f93144b436133b1b35a8aa8d0670329e13bdd76309c09dcd0"
+    },
+    {
+      "path": "fetch_checkpoints.py",
+      "bytes": 4470,
+      "sha256": "ed67207d0020f6763b5eae8c430f7bd00b9dbb9e4b6a7e34d9521e3479096877"
+    },
+    {
+      "path": "optical_inspection.json",
+      "bytes": 1215,
+      "sha256": "aeea833a2876390c5264d9a9f117f8e25b9ff9ffaafb5c7b30e2c7f128452741"
+    },
+    {
+      "path": "optical_inspection_v2.json",
+      "bytes": 253989,
+      "sha256": "bb4788523877db8c95a9720c9c557c4a33fcbe638788ed566db6b854ac1afdf0"
+    },
+    {
+      "path": "optical_strict_load.json",
+      "bytes": 2922,
+      "sha256": "c7cf327ab0e5080c84d2a23bddd5d154ea1ca909470faac2476cb0c9c0d436e2"
+    },
+    {
+      "path": "optical_strict_load_v2.json",
+      "bytes": 108195,
+      "sha256": "7a77ca5ef4d725716e16c4fc46a5a52a7b2d5541b60271925812e779a80f633a"
+    },
+    {
+      "path": "pip_check.txt",
+      "bytes": 30,
+      "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+    },
+    {
+      "path": "pip_check_v2.txt",
+      "bytes": 30,
+      "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+    },
+    {
+      "path": "pip_download.log",
+      "bytes": 206,
+      "sha256": "09dac018a11f60f567066227926659c70baefaee149a692624ccec0a29d7af7e"
+    },
+    {
+      "path": "pip_download_local_transport.log",
+      "bytes": 4145,
+      "sha256": "6591f1a578ed6737398c52344de812dd5c8919ee4f9e175049160809b62fd680"
+    },
+    {
+      "path": "pip_download_six.log",
+      "bytes": 223,
+      "sha256": "4b4586f17aa843cb650e52629adf6c912740ea97b3b3827191e304ac58b5d19a"
+    },
+    {
+      "path": "pip_install.log",
+      "bytes": 3164,
+      "sha256": "717f261f7dbc61a9f8dc47e3ce9b1ed18cc3cfa1a93057b20c779a157f0ebd36"
+    },
+    {
+      "path": "pip_install_six.log",
+      "bytes": 290,
+      "sha256": "489d9a9063ed24083ad042c5970f391d8664aeb4df2fbdbf29fe588fa6eda0c3"
+    },
+    {
+      "path": "run_plan.json",
+      "bytes": 3398,
+      "sha256": "52fd71a0a68d025d23b725a79a32022ca8c1ee90a5384b8331bd1f70ba0a6052"
+    },
+    {
+      "path": "sar_inspection.json",
+      "bytes": 1212,
+      "sha256": "3c967e127ee89ccacc4355e806e7c5cc8f7b39c8105fb6b563d9ac7e0136c195"
+    },
+    {
+      "path": "sar_inspection_v2.json",
+      "bytes": 253980,
+      "sha256": "d3ee0d6cacef4f280e53e18e0c889443e1152662e1bdc3e301f787a447eff06f"
+    },
+    {
+      "path": "sar_strict_load.json",
+      "bytes": 2918,
+      "sha256": "ce7855a33ce66de8228aaa088bde71f9d1c51fe7ee158cbf5253cf282d69899f"
+    },
+    {
+      "path": "sar_strict_load_v2.json",
+      "bytes": 108191,
+      "sha256": "ed4da59c415365851a955ea147931c7624bf89d5934b08680a8f5ae438bf9208"
+    },
+    {
+      "path": "snapshot_environment.py",
+      "bytes": 2065,
+      "sha256": "353d9f7dd2b2f36326d586cd4748ebbcae683ec599864f95e02bac7c0db16a6f"
+    },
+    {
+      "path": "snapshot_environment_v2.py",
+      "bytes": 2119,
+      "sha256": "416593616b561012a94ca3d378d8704c3665f19e0faa7ae1d00f68657ec67a6a"
+    },
+    {
+      "path": "storage_receipt.json",
+      "bytes": 789,
+      "sha256": "43c49e062be28463d974289d9b4917d384e0a4266ff717497fe79fa5d417bf58"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 3863,
+      "sha256": "9c28768766afbb9ad13dd9ea81c04dc55aee0b66e67474baf157c2a7f68c9699"
+    },
+    {
+      "path": "verify_checkpoints.py",
+      "bytes": 8550,
+      "sha256": "e5dd979231c99e48922c737f73e306213b6439e9447a86418c0a9ef76b1e8d84"
+    }
+  ],
+  "self_included": false,
+  "scope": "new weight-check output directory only; no weight tensors",
+  "execution_commit": "e91326cbe20ac3c5b4897f4f0e2b62e71e3bac12",
+  "delivery_commit": "Git branch HEAD after results commit"
+}

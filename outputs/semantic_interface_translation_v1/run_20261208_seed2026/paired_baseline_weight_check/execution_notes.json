@@ -1,0 +1,55 @@
+{
+  "initial_execution_commit": "4504243c0d027a316593236676c099dea85f6d66",
+  "corrected_execution_commit": "e91326cbe20ac3c5b4897f4f0e2b62e71e3bac12",
+  "events": [
+    {
+      "kind": "validator_bug_corrected",
+      "initial_failure": "Missing scSE parameters from incorrect .scse. name predicate",
+      "evidence": "SMP0.2.0 base/modules.py SCSEModule registers cSE and sSE. Actual two state_dicts have decoder attention.cSE/sSE keys.",
+      "fixed_predicate": "require both .cSE. and .sSE. keys; later strict full model state must match",
+      "model_or_weight_contract_changed": false,
+      "initial_failure_records_retained": [
+        "sar_inspection.json",
+        "optical_inspection.json"
+      ],
+      "successful_retry_records": [
+        "sar_inspection_v2.json",
+        "optical_inspection_v2.json"
+      ]
+    },
+    {
+      "kind": "dependency_transport_change",
+      "reason": "server torch CPU wheel transport very slow, stopped pip downloader only",
+      "action": "same pinned torch1.10.2+cpu and torchvision0.11.3+cpu downloaded locally then transferred; SHA checked; versions unchanged",
+      "prior_log": "pip_download.log",
+      "new_log": "pip_download_local_transport.log"
+    },
+    {
+      "kind": "auxiliary_inventory_attempt",
+      "reason": "Mac tar included AppleDouble ._ companion; ad-hoc *.pth glob initially selected a companion and restricted loader rejected it",
+      "action": "explicit two filenames only; no unsafe unpickle fallback; authorized checkpoint inspections succeeded"
+    },
+    {
+      "kind": "missing_undeclared_utility_dependency",
+      "failure": "pretrainedmodels0.7.4 imports six.moves but upstream metadata omitted six, so import failed before any model construction/load",
+      "action": "install six==1.16.0 only in new isolated environment; preserve initial failure and snapshot, freeze v2 snapshot before retry",
+      "model_torch_smp_versions_changed": false,
+      "not_a_checkpoint_or_strict_load_failure": true,
+      "initial_records": [
+        "sar_strict_load.json",
+        "optical_strict_load.json"
+      ]
+    }
+  ],
+  "scse_reference": {
+    "url": "https://raw.githubusercontent.com/qubvel-org/segmentation_models.pytorch/v0.2.0/segmentation_models_pytorch/base/modules.py",
+    "sha256": "a3086bc11061968b103c6f4140a6fcf8492fd9db9afdad5465de9a56e46a8c35",
+    "lines": [
+      50,
+      63
+    ]
+  },
+  "real_image_reads": 0,
+  "teacher_forwards": 0,
+  "parameter_updates": 0
+}

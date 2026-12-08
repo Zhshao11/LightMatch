@@ -1,0 +1,24 @@
+Looking in links: /mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/wheelhouse
+Processing /mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/wheelhouse/torch-1.10.2+cpu-cp38-cp38-linux_x86_64.whl
+Processing /mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/wheelhouse/torchvision-0.11.3+cpu-cp38-cp38-linux_x86_64.whl
+Processing /mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/wheelhouse/numpy-1.23.4-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+Processing /mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/wheelhouse/segmentation_models_pytorch-0.2.0-py3-none-any.whl
+Processing /mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/wheelhouse/pretrainedmodels-0.7.4.tar.gz
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Processing /mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/wheelhouse/efficientnet_pytorch-0.6.3.tar.gz
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Processing /mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/wheelhouse/timm-0.4.12-py3-none-any.whl
+Processing /mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/wheelhouse/typing_extensions-4.13.2-py3-none-any.whl
+Processing /mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/wheelhouse/pillow-10.4.0-cp38-cp38-manylinux_2_28_x86_64.whl
+Processing /mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/wheelhouse/munch-4.0.0-py2.py3-none-any.whl
+Processing /mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/wheelhouse/tqdm-4.70.1-py3-none-any.whl
+Installing collected packages: typing-extensions, tqdm, pillow, numpy, munch, torch, torchvision, efficientnet-pytorch, timm, pretrainedmodels, segmentation-models-pytorch
+  DEPRECATION: efficientnet-pytorch is being installed using the legacy 'setup.py install' method, because it does not have a 'pyproject.toml' and the 'wheel' package is not installed. pip 23.1 will enforce this behaviour change. A possible replacement is to enable the '--use-pep517' option. Discussion can be found at https://github.com/pypa/pip/issues/8559
+  Running setup.py install for efficientnet-pytorch: started
+  Running setup.py install for efficientnet-pytorch: finished with status 'done'
+  DEPRECATION: pretrainedmodels is being installed using the legacy 'setup.py install' method, because it does not have a 'pyproject.toml' and the 'wheel' package is not installed. pip 23.1 will enforce this behaviour change. A possible replacement is to enable the '--use-pep517' option. Discussion can be found at https://github.com/pypa/pip/issues/8559
+  Running setup.py install for pretrainedmodels: started
+  Running setup.py install for pretrainedmodels: finished with status 'done'
+Successfully installed efficientnet-pytorch-0.6.3 munch-4.0.0 numpy-1.23.4 pillow-10.4.0 pretrainedmodels-0.7.4 segmentation-models-pytorch-0.2.0 timm-0.4.12 torch-1.10.2+cpu torchvision-0.11.3+cpu tqdm-4.70.1 typing-extensions-4.13.2

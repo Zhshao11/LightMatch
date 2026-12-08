@@ -1,0 +1,39 @@
+{
+  "schema": "paired_weight_check_delivery_verification.v1",
+  "checks": "PASS",
+  "local_and_server_weight_sha256_match": true,
+  "strict_load_all_tensors_verified": true,
+  "json_ast_validation": true,
+  "frozen_manifest_and_header_evidence_unchanged": true,
+  "tracked_diff_scope": "this new output directory only",
+  "preserved_existing_untracked": [
+    "outputs/gpu_acceptance_20261206/",
+    "outputs/observation_foundation_v1/baseline_identity.json"
+  ],
+  "protected_artifact_sha256": {
+    "sample_manifest.json": "f2247fe7150050dc08dc97f0e339d3f226cb849c225405e558cf9ff6469330e9",
+    "status.json": "2ec5323e2eeb09f60dcef7f725f4d79d9fba52ff18657f42e803ed778c1bcc9d",
+    "config.yaml": "627efbc2a660f8170d27b6ee189f6d6c9397c8723cc678238b1590c8c5ad7a4f",
+    "coordinate_audit.md": "80745221b6fbfe52e943bddac3571f3154bd1f0bb4885c4e85a26081c2661e39",
+    "REPORT.md": "a6a5f2d7b3cfde43107c112497aa75b136a40ff8f0b8c3285fb0e0a843218a65",
+    "manifest.json": "5accb55b8090f7bcddea56068e6e939cdf857554d2a9a350f5a9a2ee885bab33",
+    "teacher_adaptation_review/optical_png_headers_unbuffered.json": "cd091ef0bf94a92ee581a0543ad5f66cb8f35c91038faa12a85f0e0afc01a711",
+    "openearthmap_sar_teacher_audit/manifest.json": "de8a90dcd44422c3c7b1fa1c9824d0e91118a41868cfe4804d7a1d215136597f",
+    "paired_baseline_teacher_gate/manifest.json": "e8f1536ca81a6225590a6696745efb652cc7f9aeaa9c0f247b63ebdd3b77e3a4"
+  },
+  "actual_counts": {
+    "real_image_pixel_reads": 0,
+    "real_image_header_reads": 0,
+    "teacher_forwards": 0,
+    "correction_experiments": 0,
+    "parameter_updates": 0,
+    "unique_checkpoint_downloads": 2,
+    "checkpoint_copies_to_server": 2,
+    "dataset_downloads": 0,
+    "gpu_use": 0,
+    "new_isolated_cpu_environments": 1
+  },
+  "full_model_or_training_test_suite_executed": false,
+  "server_checkout_head": "c68a3011a74978cba5d70475392f03d7fdb83ba7",
+  "original_training_environments_modified": false
+}

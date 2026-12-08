@@ -1,0 +1,1452 @@
+{
+  "python": "3.8.20 | packaged by conda-forge | (default, Sep 30 2024, 17:52:49) \n[GCC 13.3.0]",
+  "sys_prefix": "/mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/env",
+  "packages": [
+    {
+      "name": "timm",
+      "version": "0.4.12"
+    },
+    {
+      "name": "torch",
+      "version": "1.10.2+cpu"
+    },
+    {
+      "name": "pip",
+      "version": "23.0.1"
+    },
+    {
+      "name": "torchvision",
+      "version": "0.11.3+cpu"
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.13.2"
+    },
+    {
+      "name": "efficientnet-pytorch",
+      "version": "0.6.3"
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0"
+    },
+    {
+      "name": "pretrainedmodels",
+      "version": "0.7.4"
+    },
+    {
+      "name": "setuptools",
+      "version": "56.0.0"
+    },
+    {
+      "name": "numpy",
+      "version": "1.23.4"
+    },
+    {
+      "name": "munch",
+      "version": "4.0.0"
+    },
+    {
+      "name": "six",
+      "version": "1.16.0"
+    },
+    {
+      "name": "segmentation-models-pytorch",
+      "version": "0.2.0"
+    },
+    {
+      "name": "tqdm",
+      "version": "4.70.1"
+    }
+  ],
+  "package_artifacts": [
+    {
+      "file": "efficientnet_pytorch-0.6.3.tar.gz",
+      "bytes": 16855,
+      "sha256": "6667459336893e9bf6367de3788ba449fed97f65da3b6782bf2204b6273a319f"
+    },
+    {
+      "file": "munch-4.0.0-py2.py3-none-any.whl",
+      "bytes": 9950,
+      "sha256": "71033c45db9fb677a0b7eb517a4ce70ae09258490e419b0e7f00d1e386ecb1b4"
+    },
+    {
+      "file": "numpy-1.23.4-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "bytes": 17088599,
+      "sha256": "a0882323e0ca4245eb0a3d0a74f88ce581cc33aedcfa396e415e5bba7bf05f68"
+    },
+    {
+      "file": "pillow-10.4.0-cp38-cp38-manylinux_2_28_x86_64.whl",
+      "bytes": 4525201,
+      "sha256": "950be4d8ba92aca4b2bb0741285a46bfae3ca699ef913ec8416c1b78eadd64cd"
+    },
+    {
+      "file": "pretrainedmodels-0.7.4.tar.gz",
+      "bytes": 58821,
+      "sha256": "7e77ead4619a3e11ab3c41982c8ad5b86edffe37c87fd2a37ec3c2cc6470b98a"
+    },
+    {
+      "file": "segmentation_models_pytorch-0.2.0-py3-none-any.whl",
+      "bytes": 87638,
+      "sha256": "d5528719a03c343d20cdaf6ede40160d66ae9fdd14280e5ce47240de46f76992"
+    },
+    {
+      "file": "six-1.16.0-py2.py3-none-any.whl",
+      "bytes": 11053,
+      "sha256": "8abb2f1d86890a2dfb989f9a77cfcfd3e47c2a354b01111771326f8aa26e0254"
+    },
+    {
+      "file": "timm-0.4.12-py3-none-any.whl",
+      "bytes": 376973,
+      "sha256": "dba6b1702b7d24bf9f0f1c2fc394b4ee28f93cde5404f1dc732d63ccd00533b6"
+    },
+    {
+      "file": "torch-1.10.2+cpu-cp38-cp38-linux_x86_64.whl",
+      "bytes": 199289608,
+      "sha256": "2dc2ac989b74578850e95d7aaea8194702de7534ad20876c83ac01363ee97d60"
+    },
+    {
+      "file": "torchvision-0.11.3+cpu-cp38-cp38-linux_x86_64.whl",
+      "bytes": 16129368,
+      "sha256": "69717f639f656e869bae1235b0de55b530d26c65543f6a719ba761139f378bea"
+    },
+    {
+      "file": "tqdm-4.70.1-py3-none-any.whl",
+      "bytes": 80199,
+      "sha256": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73"
+    },
+    {
+      "file": "typing_extensions-4.13.2-py3-none-any.whl",
+      "bytes": 45806,
+      "sha256": "a439e7c04b49fec3e5d3e2beaa21755cadbbdc391694e28ccdd36ca4a1408f8c"
+    }
+  ],
+  "installed_model_python_sources": [
+    {
+      "path": "segmentation_models_pytorch/__init__.py",
+      "bytes": 1213,
+      "sha256": "0545f0dcd404c3ae9fc5c96717359183f7d6a855c886524dc47822c7f2a2160a"
+    },
+    {
+      "path": "segmentation_models_pytorch/__version__.py",
+      "bytes": 63,
+      "sha256": "eb8a339bc2ce8dff6eee93e938cbe4aef0f2c0226ebbfad9c17f34f200426510"
+    },
+    {
+      "path": "segmentation_models_pytorch/base/__init__.py",
+      "bytes": 163,
+      "sha256": "0fba7a8df4a5038561fc78667deb32462cb465ede1e74c16d6c2e17984367ac7"
+    },
+    {
+      "path": "segmentation_models_pytorch/base/heads.py",
+      "bytes": 1162,
+      "sha256": "d2fa597663b44e94e84cb30065a2ce28ddb16c5992925c79d22b73904e738cb8"
+    },
+    {
+      "path": "segmentation_models_pytorch/base/initialization.py",
+      "bytes": 821,
+      "sha256": "6c744a93f8fb412fad1e5a0eb84d00540cd2ffcef0672c431ad54780ca120d35"
+    },
+    {
+      "path": "segmentation_models_pytorch/base/model.py",
+      "bytes": 1209,
+      "sha256": "a0ef6925aa82aa0384f1bd34f19eb518610e34973989009a8fbdb632c625b38a"
+    },
+    {
+      "path": "segmentation_models_pytorch/base/modules.py",
+      "bytes": 3512,
+      "sha256": "a3086bc11061968b103c6f4140a6fcf8492fd9db9afdad5465de9a56e46a8c35"
+    },
+    {
+      "path": "segmentation_models_pytorch/deeplabv3/__init__.py",
+      "bytes": 43,
+      "sha256": "3102db9bcd54e165929a07f190a211b13244ebb792c038cddac0bbdfd3f41112"
+    },
+    {
+      "path": "segmentation_models_pytorch/deeplabv3/decoder.py",
+      "bytes": 7266,
+      "sha256": "02fa7bdac6b325c71d839c4c187b7241e76507943db0a378041c86e316c06f58"
+    },
+    {
+      "path": "segmentation_models_pytorch/deeplabv3/model.py",
+      "bytes": 8113,
+      "sha256": "56765bbc0990d791d25779f4a4e656c0d95298f47be10f027e8632d562dc697d"
+    },
+    {
+      "path": "segmentation_models_pytorch/encoders/__init__.py",
+      "bytes": 3225,
+      "sha256": "66073c40f2be019b357bd50237d7aca22a5fc05210437952c11e267f84501cfe"
+    },
+    {
+      "path": "segmentation_models_pytorch/encoders/_base.py",
+      "bytes": 1375,
+      "sha256": "216dcfa02ba3c8fb72eb32fa3f9bf1e228a0637bead45603a06f395bf01be751"
+    },
+    {
+      "path": "segmentation_models_pytorch/encoders/_preprocessing.py",
+      "bytes": 453,
+      "sha256": "6c7ba4ef8869f955b89116d4712feacb97fc582b5567c441251368b4aa184b63"
+    },
+    {
+      "path": "segmentation_models_pytorch/encoders/_utils.py",
+      "bytes": 1963,
+      "sha256": "f8c9964d255dc47344064b3cdbd9f653be759797b2692b3127356844bb4bc9e1"
+    },
+    {
+      "path": "segmentation_models_pytorch/encoders/densenet.py",
+      "bytes": 5183,
+      "sha256": "b116332462849c62062f5712b47da84312ccc51162c173f304f8df37b00fab2e"
+    },
+    {
+      "path": "segmentation_models_pytorch/encoders/dpn.py",
+      "bytes": 5844,
+      "sha256": "a394c2f63284ebdaaa199fc1b11d9e37dedae4ca8d4cd4a9637ccead7aecdc38"
+    },
+    {
+      "path": "segmentation_models_pytorch/encoders/efficientnet.py",
+      "bytes": 6304,
+      "sha256": "f31a5b578738f76b6446803debe2f2a6464f21a42f345c4de13e37cf9572b634"
+    },
+    {
+      "path": "segmentation_models_pytorch/encoders/inceptionresnetv2.py",
+      "bytes": 3473,
+      "sha256": "b26e28447e49a503c80cb6cb6c9541415fbc1697c0d4bd1cbf75cd11ca14559f"
+    },
+    {
+      "path": "segmentation_models_pytorch/encoders/inceptionv4.py",
+      "bytes": 3463,
+      "sha256": "8dd9d3020e4e2b15c47027dbfb11726c7059a03f8ee9c48b0368dc9c40fa3830"
+    },
+    {
+      "path": "segmentation_models_pytorch/encoders/mobilenet.py",
+      "bytes": 2862,
+      "sha256": "018a23b53e98e1550d802aad56452e399adb91ddaf145c6b7e43b836aa7d70ae"
+    },
+    {
+      "path": "segmentation_models_pytorch/encoders/resnet.py",
+      "bytes": 9039,
+      "sha256": "0c65e8a993f4270b388a5a7b9a4e2c76d04784aba1756a7831e6076b0a9ca243"
+    },
+    {
+      "path": "segmentation_models_pytorch/encoders/senet.py",
+      "bytes": 5687,
+      "sha256": "c50b292ec279764173e93b9fc629693132e4dd70d6dc47cb121674d8ce058d93"
+    },
+    {
+      "path": "segmentation_models_pytorch/encoders/timm_efficientnet.py",
+      "bytes": 13309,
+      "sha256": "b7d36afc36017683b06398fdc044d8f2631eade7eb40349bbe103c186d165543"
+    },
+    {
+      "path": "segmentation_models_pytorch/encoders/timm_gernet.py",
+      "bytes": 4392,
+      "sha256": "a9f2f3a54b2e77e7ba2e393b2c1df5af02fc8b6bc89f49cc5aef3efaf4a99397"
+    },
+    {
+      "path": "segmentation_models_pytorch/encoders/timm_mobilenetv3.py",
+      "bytes": 6137,
+      "sha256": "81d007e029fa5e557d0ebe2d09c0e2a079b2f57d51c54484918350e75420ff7d"
+    },
+    {
+      "path": "segmentation_models_pytorch/encoders/timm_regnet.py",
+      "bytes": 12962,
+      "sha256": "501807bb55a4e3a9391ab5fe30586b157f07efff697700608b9b5ed1ef424e75"
+    },
+    {
+      "path": "segmentation_models_pytorch/encoders/timm_res2net.py",
+      "bytes": 5606,
+      "sha256": "dd57e129f89e281f76c745896971583ad1265694734978857e57b5b278fde085"
+    },
+    {
+      "path": "segmentation_models_pytorch/encoders/timm_resnest.py",
+      "bytes": 7343,
+      "sha256": "69fd2064f0fe2403e4d8528ade7ab1ceed8383197ed60c0e5b7688c53ee5dc12"
+    },
+    {
+      "path": "segmentation_models_pytorch/encoders/timm_sknet.py",
+      "bytes": 3393,
+      "sha256": "a5552ec4b88e14da323e87afb922a030336870ec762e8dc7c36557e64f7421bf"
+    },
+    {
+      "path": "segmentation_models_pytorch/encoders/vgg.py",
+      "bytes": 5486,
+      "sha256": "6ab48ed97ff6e3832af497c5992730f32b5f77b1da2f708d2d02fc3fee0ea573"
+    },
+    {
+      "path": "segmentation_models_pytorch/encoders/xception.py",
+      "bytes": 1925,
+      "sha256": "820b090c6ce8868424a35133027a10962cc4c4062f627adb7ef80392d240f53c"
+    },
+    {
+      "path": "segmentation_models_pytorch/fpn/__init__.py",
+      "bytes": 22,
+      "sha256": "74f6afeacd04a2f99f6863e8fd57c64e5e4502dbad4df3a2c8a61787cfbb2370"
+    },
+    {
+      "path": "segmentation_models_pytorch/fpn/decoder.py",
+      "bytes": 3760,
+      "sha256": "8a2811928291c37dc146220f72aca72fb080cbb94f455851e98f5df116f6629f"
+    },
+    {
+      "path": "segmentation_models_pytorch/fpn/model.py",
+      "bytes": 4285,
+      "sha256": "672b19ca372a26ab25f42ef4f3c683a1750214cc9d509fd4e52b6d6ba273178e"
+    },
+    {
+      "path": "segmentation_models_pytorch/linknet/__init__.py",
+      "bytes": 26,
+      "sha256": "6726b6e1f30e9fd972e07595400a53681d8655c6c9ce01189e517d9e6cc0ffad"
+    },
+    {
+      "path": "segmentation_models_pytorch/linknet/decoder.py",
+      "bytes": 2110,
+      "sha256": "deb75cae5726f00977dceec492a64ffbeeb1bdc157a5e5c119f45d9c5628dd50"
+    },
+    {
+      "path": "segmentation_models_pytorch/linknet/model.py",
+      "bytes": 4042,
+      "sha256": "d0098271888ecbe88ee935c26e9864b248698f26eb3c26132f5841b3411c8961"
+    },
+    {
+      "path": "segmentation_models_pytorch/losses/__init__.py",
+      "bytes": 309,
+      "sha256": "5ab07e90b22853867bb1e8e0b29d10d65ba1c52d2701162c53917136cdec6dda"
+    },
+    {
+      "path": "segmentation_models_pytorch/losses/_functional.py",
+      "bytes": 9423,
+      "sha256": "e7742bc704e4b1eac7f6230cfe1c638080ca838c005c3adac40bb0c080fc85ee"
+    },
+    {
+      "path": "segmentation_models_pytorch/losses/constants.py",
+      "bytes": 1067,
+      "sha256": "fa09f7817b7fa7eeec37e845d6bdc6dc6b7bba94e85934977f10dd3d5888c3a1"
+    },
+    {
+      "path": "segmentation_models_pytorch/losses/dice.py",
+      "bytes": 4948,
+      "sha256": "47533b78ed56da4027d74a5217647293f6c76f0ca6c1bb84e7d1a17f2184b81d"
+    },
+    {
+      "path": "segmentation_models_pytorch/losses/focal.py",
+      "bytes": 3117,
+      "sha256": "a3629f9cc9c0e0c6d798137ef7691545a8beac416f49a386310f3c9ded6dbda6"
+    },
+    {
+      "path": "segmentation_models_pytorch/losses/jaccard.py",
+      "bytes": 3923,
+      "sha256": "85087329cf6c244c476b914a8e7128c4fd4ac0c4fa222682de22cce3c4124103"
+    },
+    {
+      "path": "segmentation_models_pytorch/losses/lovasz.py",
+      "bytes": 7691,
+      "sha256": "5650a082a87a4a39c820d8cbe2987779026872dfc810adc3a1b5d53518ccd662"
+    },
+    {
+      "path": "segmentation_models_pytorch/losses/soft_bce.py",
+      "bytes": 2343,
+      "sha256": "e859a44b1bc05f45df6d9488e515a9faea5fb19e5280decf09b3eac4fed7f753"
+    },
+    {
+      "path": "segmentation_models_pytorch/losses/soft_ce.py",
+      "bytes": 1484,
+      "sha256": "26c611b0074beb985890aa0af4cfac91dbc6bbdf67b282a75478cedf629adba6"
+    },
+    {
+      "path": "segmentation_models_pytorch/losses/tversky.py",
+      "bytes": 2143,
+      "sha256": "5ca737c1062e820656b8cb4046e5b5845e056d2a4087d4dd63096eec4f9fa0eb"
+    },
+    {
+      "path": "segmentation_models_pytorch/manet/__init__.py",
+      "bytes": 25,
+      "sha256": "2a9f7ede5810332b758a39258dda87c751d568a610f9cbcd7c842a1994bdc0b5"
+    },
+    {
+      "path": "segmentation_models_pytorch/manet/decoder.py",
+      "bytes": 6468,
+      "sha256": "8aa0f09810831d85487767f44c0fb6c97b407f06728eb14c9531827ab0f524f6"
+    },
+    {
+      "path": "segmentation_models_pytorch/manet/model.py",
+      "bytes": 4552,
+      "sha256": "e7c42389b32003409323298a703451565da37cdf6ef7bbc60c578508507dcaa5"
+    },
+    {
+      "path": "segmentation_models_pytorch/pan/__init__.py",
+      "bytes": 22,
+      "sha256": "eb5695497c58fe81d44c0b0205deb432adfb644dfb8cd67bbfe04e2720d9f618"
+    },
+    {
+      "path": "segmentation_models_pytorch/pan/decoder.py",
+      "bytes": 5575,
+      "sha256": "66ccac18199c5ba5c7a58a53592c4ff7d98068bf3f136a78d18d7bb785f8c3b6"
+    },
+    {
+      "path": "segmentation_models_pytorch/pan/model.py",
+      "bytes": 3793,
+      "sha256": "b55d2728ddb0cec2b12ac64d241d3021ab5380d49f4f59d2d12ca0cdea5e8776"
+    },
+    {
+      "path": "segmentation_models_pytorch/pspnet/__init__.py",
+      "bytes": 25,
+      "sha256": "e5ca07b91ad3e1c13a3304dbaeaef4b42dbf53d710779072eda425b54243468a"
+    },
+    {
+      "path": "segmentation_models_pytorch/pspnet/decoder.py",
+      "bytes": 1961,
+      "sha256": "4dfb4f80fb1df5be134e1bbb6e0b57a70e18a0eb8e76e121b73b1339e674c0d1"
+    },
+    {
+      "path": "segmentation_models_pytorch/pspnet/model.py",
+      "bytes": 4434,
+      "sha256": "b832e99e39c1757475577a1e2a7438ee0e962bd4c27c6e058878e3d7956f6534"
+    },
+    {
+      "path": "segmentation_models_pytorch/unet/__init__.py",
+      "bytes": 23,
+      "sha256": "24304d0b898d2dd4fb79491fbef4cffbb4c76150cca8d57c6714bc12cda16922"
+    },
+    {
+      "path": "segmentation_models_pytorch/unet/decoder.py",
+      "bytes": 3741,
+      "sha256": "5202e798e5463510a7695fd5f8cab8cd9fbc54244f8226e9e86e91c857eef9c2"
+    },
+    {
+      "path": "segmentation_models_pytorch/unet/model.py",
+      "bytes": 4638,
+      "sha256": "b56a71b2b09d6fd4d71ccf67d16d86f725307ba9423f83a5c67d204943a86bdd"
+    },
+    {
+      "path": "segmentation_models_pytorch/unetplusplus/__init__.py",
+      "bytes": 32,
+      "sha256": "9659fc5865c5ad7e972b4be65af48f978844edd44a60797d8163a4709de2f9c0"
+    },
+    {
+      "path": "segmentation_models_pytorch/unetplusplus/decoder.py",
+      "bytes": 5212,
+      "sha256": "a405b9e3250fe2a6e6a3e672fed55954706559415bd9a167e8976ef7deedf08b"
+    },
+    {
+      "path": "segmentation_models_pytorch/unetplusplus/model.py",
+      "bytes": 4666,
+      "sha256": "56b8f79cbc808efeb9f9f2455cd0cb4ed1424a512fca5ebdea7957426581eeda"
+    },
+    {
+      "path": "segmentation_models_pytorch/utils/__init__.py",
+      "bytes": 62,
+      "sha256": "56dce3eccdcce953244659f48e2c164c7a636212623f35ee0a8ece8ffb98278a"
+    },
+    {
+      "path": "segmentation_models_pytorch/utils/base.py",
+      "bytes": 1823,
+      "sha256": "1e8e8da9a762134d70548e91f51b40cd76ce8ddeda28b13f2a25e6ddf959ce61"
+    },
+    {
+      "path": "segmentation_models_pytorch/utils/functional.py",
+      "bytes": 3811,
+      "sha256": "4a3c61035c2802b9115ab50bf9e86bf0a2f42e3c8a40621130d9363473d3cc3b"
+    },
+    {
+      "path": "segmentation_models_pytorch/utils/losses.py",
+      "bytes": 1517,
+      "sha256": "104c60b4d3e2950cca85f108762d38c545ce4d30ff78905ca9476ab5a7bffd3e"
+    },
+    {
+      "path": "segmentation_models_pytorch/utils/meter.py",
+      "bytes": 1657,
+      "sha256": "a45e3e88631f4752ef73d8cf7fc5f8735965568f968a16c3a00720496cd84b3e"
+    },
+    {
+      "path": "segmentation_models_pytorch/utils/metrics.py",
+      "bytes": 2936,
+      "sha256": "a26a2983716cecb23af18d9c79573822697e9e6e07c6c11fdd86d832ded0c312"
+    },
+    {
+      "path": "segmentation_models_pytorch/utils/train.py",
+      "bytes": 3254,
+      "sha256": "599e38fb25c696cca4c302bb1c571ba2d8f249054a9a9f6f8479d4925f73e43c"
+    },
+    {
+      "path": "efficientnet_pytorch/__init__.py",
+      "bytes": 169,
+      "sha256": "fb5990bd70a1ddb8f167d58f9ac77ccf1dfd2e0efb5e6352c2d703fa8a571d7e"
+    },
+    {
+      "path": "efficientnet_pytorch/model.py",
+      "bytes": 9658,
+      "sha256": "cdff2437e7c6048c3dedd854e1ab5de829edc28aeaf5ca076cad7aec59571fed"
+    },
+    {
+      "path": "efficientnet_pytorch/utils.py",
+      "bytes": 14150,
+      "sha256": "f079d98ad81b3d2270636cbfc87f25e71dc826377919e9db07f145087d301eea"
+    },
+    {
+      "path": "pretrainedmodels/__init__.py",
+      "bytes": 2210,
+      "sha256": "9bae754dcb989d770cacb076d2e345fb896b5ca56d0be0e74a2ba16035c2a98b"
+    },
+    {
+      "path": "pretrainedmodels/datasets/__init__.py",
+      "bytes": 103,
+      "sha256": "a102314e2eb678e5c5d9fb59537018f756871865af5085dd9873f3f0d5b3a779"
+    },
+    {
+      "path": "pretrainedmodels/datasets/utils.py",
+      "bytes": 7320,
+      "sha256": "1af9871b72b21a53620ae09864ac117cf328550e98451e232bd2a7278054f74c"
+    },
+    {
+      "path": "pretrainedmodels/datasets/voc.py",
+      "bytes": 8913,
+      "sha256": "46c4b742577aecddc00ce2d34bfb92e42e792bdadaec290c1cef5968bd26f470"
+    },
+    {
+      "path": "pretrainedmodels/models/__init__.py",
+      "bytes": 1735,
+      "sha256": "5c69ebf460c354dc8037730e2e336fb70035b234f89808966e2ea869e3cbe626"
+    },
+    {
+      "path": "pretrainedmodels/models/bninception.py",
+      "bytes": 43016,
+      "sha256": "5b6f98bdb2e8160419a80bb131c21f973614cfc0a838ba32223432e574307f3e"
+    },
+    {
+      "path": "pretrainedmodels/models/cafferesnet.py",
+      "bytes": 5568,
+      "sha256": "d8d4827e80300811e38102822fb0302c00f78374b88cfde15c69943a3daff134"
+    },
+    {
+      "path": "pretrainedmodels/models/dpn.py",
+      "bytes": 18182,
+      "sha256": "813d0f45fe82bb2e1c5121a2a17eb41c48bdab6669cef717f1dd9a04f27585f8"
+    },
+    {
+      "path": "pretrainedmodels/models/fbresnet.py",
+      "bytes": 7195,
+      "sha256": "6e8604f0c957f1e88928c6a50a087aeb7f4bf1c93cd4f3e0c644d1e92a1599c3"
+    },
+    {
+      "path": "pretrainedmodels/models/inceptionresnetv2.py",
+      "bytes": 12136,
+      "sha256": "eba4e193378f11515444399c3b63d40dc3e5ccd645f2b956710eb8212f2a572d"
+    },
+    {
+      "path": "pretrainedmodels/models/inceptionv4.py",
+      "bytes": 11379,
+      "sha256": "35d027d3315bcc572714ecb3740bdfb200cba7e624c7bdc0fe19ba1c6d8af51d"
+    },
+    {
+      "path": "pretrainedmodels/models/nasnet.py",
+      "bytes": 30388,
+      "sha256": "e6596aa5e84283eb713c4aa2f964b1d2a509abd4b078459edea1e4da8bfe9856"
+    },
+    {
+      "path": "pretrainedmodels/models/nasnet_mobile.py",
+      "bytes": 31031,
+      "sha256": "5b01d3351cea6a0c6b3f18b852a29021dd44e4120965c39a13c6f735d28b4f0b"
+    },
+    {
+      "path": "pretrainedmodels/models/pnasnet.py",
+      "bytes": 17983,
+      "sha256": "57e1e4d24633612e002d698b3030731e70b7ba7bda5d807e82d5c465d565f8cf"
+    },
+    {
+      "path": "pretrainedmodels/models/polynet.py",
+      "bytes": 17279,
+      "sha256": "c3b89e06f421d949845858c12f2c5d27082c88a69ac3f6f19d10ed5b52ed5d24"
+    },
+    {
+      "path": "pretrainedmodels/models/resnext.py",
+      "bytes": 3699,
+      "sha256": "74bb6e883d47dd8b4b1beaa3730968814d6afadeb06e2a22b7a50a7eb7799fea"
+    },
+    {
+      "path": "pretrainedmodels/models/resnext_features/__init__.py",
+      "bytes": 194,
+      "sha256": "f210b8088de4e1d4c0b6718c79f15a54637e68dea42c021cbe84212a95a44f50"
+    },
+    {
+      "path": "pretrainedmodels/models/resnext_features/resnext101_32x4d_features.py",
+      "bytes": 28756,
+      "sha256": "199a1000fef6ef10cd0bcf347ffcefb2de09f9883cbb47b83b0fa9a974027183"
+    },
+    {
+      "path": "pretrainedmodels/models/resnext_features/resnext101_64x4d_features.py",
+      "bytes": 29620,
+      "sha256": "804396cf6a34d97ec5243e9ace1c498a40f5721b107d452752e607baa9ae8bb0"
+    },
+    {
+      "path": "pretrainedmodels/models/senet.py",
+      "bytes": 16721,
+      "sha256": "963eefa3484bf98343f40810e0be444bb95bbb950de5ecea43b1774b25fdb243"
+    },
+    {
+      "path": "pretrainedmodels/models/torchvision_models.py",
+      "bytes": 20615,
+      "sha256": "b08119ed26324b802202060c38b8ca16a911fd39cfc2348a6f7f8c71d933c4c0"
+    },
+    {
+      "path": "pretrainedmodels/models/utils.py",
+      "bytes": 1573,
+      "sha256": "8087388468641b9ab791cc31a8aabcbb64af6d953bec0a2e2dfd5bd0710454ff"
+    },
+    {
+      "path": "pretrainedmodels/models/vggm.py",
+      "bytes": 4048,
+      "sha256": "d419ad153cbd0f34c0cdb98557223a3d2dbb965818d274c32e3017fdc02a6040"
+    },
+    {
+      "path": "pretrainedmodels/models/wideresnet.py",
+      "bytes": 2830,
+      "sha256": "8e2b862153c883398acc2ba1644fe525aaab8d2bf2e607d0893f58de6be32660"
+    },
+    {
+      "path": "pretrainedmodels/models/xception.py",
+      "bytes": 7536,
+      "sha256": "c767c879b3d18eed01395297c4325930a0ca2a6505eacdec54cf1c4a5a857228"
+    },
+    {
+      "path": "pretrainedmodels/utils.py",
+      "bytes": 3154,
+      "sha256": "5ebc4f6825923e38efcb202583e1b34326379ab6247c45c12b8ed6a68f2502af"
+    },
+    {
+      "path": "pretrainedmodels/version.py",
+      "bytes": 87,
+      "sha256": "733541a9904561a0375153d7986f53a4ac93437dbd12d9441f0dec80a3797d9c"
+    },
+    {
+      "path": "timm/__init__.py",
+      "bytes": 286,
+      "sha256": "f664ef352d89e92a0c681ad812fe9772673d106332b6e1709098146025d202b8"
+    },
+    {
+      "path": "timm/data/__init__.py",
+      "bytes": 553,
+      "sha256": "518eca87f9a417ea0252805cf6165417fdcf525aa68e6ee41a1487bbd46e1e84"
+    },
+    {
+      "path": "timm/data/auto_augment.py",
+      "bytes": 29757,
+      "sha256": "3894530bb051dff9203b98b6d4ba5d14d97080d62cd39e61b1c385969702942d"
+    },
+    {
+      "path": "timm/data/config.py",
+      "bytes": 2915,
+      "sha256": "82b87db06beedd8350266d2939dd3d65546fcfc76731d6dbaa81490cb4ff4c9c"
+    },
+    {
+      "path": "timm/data/constants.py",
+      "bytes": 303,
+      "sha256": "c5cfc0d6856aa93492afd7cd3e28ccdde64f9bc6e06e1f0e121c1db12f97c254"
+    },
+    {
+      "path": "timm/data/dataset.py",
+      "bytes": 4546,
+      "sha256": "06c838d65dd059e77fe02992dfe42f0066ba21636aabe6725c21b0a837f2ab28"
+    },
+    {
+      "path": "timm/data/dataset_factory.py",
+      "bytes": 1161,
+      "sha256": "077d0b9c9b1431b06bbcf016d754f64092f1df20023f3ef4d29e5f0c74d3ba4c"
+    },
+    {
+      "path": "timm/data/distributed_sampler.py",
+      "bytes": 1955,
+      "sha256": "546e8fb0667919a46235f8b6fbac709dbe1b97da6f5eff7dbaa9a5e0c7f6d036"
+    },
+    {
+      "path": "timm/data/loader.py",
+      "bytes": 8732,
+      "sha256": "ae345ae545588fa9ef376aba7e657ab55554ce49250179fdae95d2035874dd79"
+    },
+    {
+      "path": "timm/data/mixup.py",
+      "bytes": 14711,
+      "sha256": "ecabdae098dceceaba66170ab5cdc5d30d64c71b3045b0c4c3ce2a6d3f3f7b7e"
+    },
+    {
+      "path": "timm/data/parsers/__init__.py",
+      "bytes": 42,
+      "sha256": "7f57dfb8ef4f8fbe0f048db2de1d62c1ea286099532650031acf30750b9a666c"
+    },
+    {
+      "path": "timm/data/parsers/class_map.py",
+      "bytes": 571,
+      "sha256": "a378fc45570c9f268a7a84be44eb5684946d5d5c60e31da102b9940996ca16e6"
+    },
+    {
+      "path": "timm/data/parsers/constants.py",
+      "bytes": 43,
+      "sha256": "5f87ae95f56239cae7f3f93e0308ba2d318714ae6f64a5de4bc7b16c3fcab53e"
+    },
+    {
+      "path": "timm/data/parsers/parser.py",
+      "bytes": 487,
+      "sha256": "0682326b957ef81bb25d611e6338beae0f30b17234522122bb1431921a347426"
+    },
+    {
+      "path": "timm/data/parsers/parser_factory.py",
+      "bytes": 1116,
+      "sha256": "93452d7683712041ae9832820e384ecdef31045431ce0385389dd71751c235df"
+    },
+    {
+      "path": "timm/data/parsers/parser_image_folder.py",
+      "bytes": 2508,
+      "sha256": "529e18bf934fbc4e71917bf602da0173615063d5ede40a943a40c3e50af438cb"
+    },
+    {
+      "path": "timm/data/parsers/parser_image_in_tar.py",
+      "bytes": 8987,
+      "sha256": "54d46d32d257f1691c34fc5f4344c75556f67c5c001fc7fb9bdf91b2468ad009"
+    },
+    {
+      "path": "timm/data/parsers/parser_image_tar.py",
+      "bytes": 2589,
+      "sha256": "138f03d917db09fb40b72ee65ed759217f1dd3220f0844086a02d5925884275a"
+    },
+    {
+      "path": "timm/data/parsers/parser_tfds.py",
+      "bytes": 11448,
+      "sha256": "0bbc604fa20d5f4d08895dd0e402c7adf6cfe4b0a6aebc7214a914058a26dbbf"
+    },
+    {
+      "path": "timm/data/random_erasing.py",
+      "bytes": 4512,
+      "sha256": "4fc68a610784279d04402352f0406d96e5007fb2f83176f51cf6c1eebd3ac44e"
+    },
+    {
+      "path": "timm/data/real_labels.py",
+      "bytes": 1590,
+      "sha256": "0fda6036bb3288f2194c355846a166908632262f83a65aa5e1138d67734d1533"
+    },
+    {
+      "path": "timm/data/tf_preprocessing.py",
+      "bytes": 9120,
+      "sha256": "bee252b257819d2e350bdba92f8253b8edfdf67ae88c757f5824b0b50aefebde"
+    },
+    {
+      "path": "timm/data/transforms.py",
+      "bytes": 5343,
+      "sha256": "8ac82d16af60a70d88c94911b0337ea0f97a3058a5a3e844c7f1475a5d2b599f"
+    },
+    {
+      "path": "timm/data/transforms_factory.py",
+      "bytes": 8286,
+      "sha256": "89f77e11b26339ea4fb8f31fdd1a7ffb9ac8d2d549949e81fa8efa8829ee6fc1"
+    },
+    {
+      "path": "timm/loss/__init__.py",
+      "bytes": 191,
+      "sha256": "13203a661de6e9bfaf2ca8c120efcb038f652f64ed3592f64b144d64dfe964bd"
+    },
+    {
+      "path": "timm/loss/asymmetric_loss.py",
+      "bytes": 3322,
+      "sha256": "624324b73c625e770a2bf185e720460ce34e504352769cdbec5265b82c6e4a5c"
+    },
+    {
+      "path": "timm/loss/cross_entropy.py",
+      "bytes": 1082,
+      "sha256": "4a6261660bfc0501110380aed8db895a05821b8521c5b8bc9557e7a309446c1d"
+    },
+    {
+      "path": "timm/loss/jsd.py",
+      "bytes": 1595,
+      "sha256": "3057bc1ff242d6cac513f14a8a717b8cc54841880d5a0793ee464bf567885c62"
+    },
+    {
+      "path": "timm/models/__init__.py",
+      "bytes": 1651,
+      "sha256": "8680e1625029b12866a66fb3a59335e1713363fe388dec90025afbc5b18f89d4"
+    },
+    {
+      "path": "timm/models/byoanet.py",
+      "bytes": 16509,
+      "sha256": "c8ba3dad4f5e769f4e0b3fe5e554f367afe9bf3b28e47587b9cb01bd43af4d54"
+    },
+    {
+      "path": "timm/models/byobnet.py",
+      "bytes": 47127,
+      "sha256": "32a9ddd7b6027cee57ec4a0c485c94b10d715050bb99ca70a2139c1bf01be37b"
+    },
+    {
+      "path": "timm/models/cait.py",
+      "bytes": 14852,
+      "sha256": "0b3d07832ed2da49c75d4a5fa2ef6e7d0c7ee4339fa3e146850fcd1f0e8a7ec6"
+    },
+    {
+      "path": "timm/models/coat.py",
+      "bytes": 26890,
+      "sha256": "04e8308c0111013170ace4f6c06b8fd8d1c9158b8f9b9dc947dcd167f49a5c15"
+    },
+    {
+      "path": "timm/models/convit.py",
+      "bytes": 13719,
+      "sha256": "2b2a500ea6da90f995593272cacc5cd0eeb0fce9b96596439707e6c11ecbf0f5"
+    },
+    {
+      "path": "timm/models/cspnet.py",
+      "bytes": 17990,
+      "sha256": "57fb6be16a42be5e411b38cee0a9838ca782348ef3204e69a31a31274ffcb278"
+    },
+    {
+      "path": "timm/models/densenet.py",
+      "bytes": 15611,
+      "sha256": "ec15bcd3f78c741779e2a3b280fd234060de764f494b2d583eed31d85d280434"
+    },
+    {
+      "path": "timm/models/dla.py",
+      "bytes": 17205,
+      "sha256": "af1eefede8184287301adaf94c87ac94fd00689f3ca05af431d2b8c73af65e56"
+    },
+    {
+      "path": "timm/models/dpn.py",
+      "bytes": 12448,
+      "sha256": "b45701a444bac8533c8decaf23e8226ab5d3cfd604672d9f7b1daf490ecb9e18"
+    },
+    {
+      "path": "timm/models/efficientnet.py",
+      "bytes": 89766,
+      "sha256": "21c8188c0376d9439394793f640317be33fdfa61983f52d8251d16f418d5867b"
+    },
+    {
+      "path": "timm/models/efficientnet_blocks.py",
+      "bytes": 12497,
+      "sha256": "216bda7a8d2dc0c8ec15da2121785833b9631b67682c26a436cbb6daee1f04e3"
+    },
+    {
+      "path": "timm/models/efficientnet_builder.py",
+      "bytes": 19510,
+      "sha256": "1980f87861d9fecab7825702e3fd84a07bbf603fbef29172081adf49bafe2b41"
+    },
+    {
+      "path": "timm/models/factory.py",
+      "bytes": 3647,
+      "sha256": "2cd61c4371cb19116a4321d960850e04e5ef1c94cef8ccba84829e4b44ef7158"
+    },
+    {
+      "path": "timm/models/features.py",
+      "bytes": 12155,
+      "sha256": "0e73bce178b69af3162332b893237648278fb0c3f17a148b58564419cfcc22d7"
+    },
+    {
+      "path": "timm/models/ghostnet.py",
+      "bytes": 9326,
+      "sha256": "0fab6f3f90a5454eaf510cd95a09367b1961082a7bd70d02fb0c290d5d7b772e"
+    },
+    {
+      "path": "timm/models/gluon_resnet.py",
+      "bytes": 11362,
+      "sha256": "8d33925bdfa04ba9aed55f2899033cda71ef8a19f7a2223fe6e3e70d8aacb9ad"
+    },
+    {
+      "path": "timm/models/gluon_xception.py",
+      "bytes": 8705,
+      "sha256": "505d09471275bcf690858b8dc73d211a3952e483c73c182bb761d2938af9f929"
+    },
+    {
+      "path": "timm/models/hardcorenas.py",
+      "bytes": 8036,
+      "sha256": "ae94e6a68fda1c2fa2eb8f9fdadc5e8cf09a8ad4ad8e562ed3f1115ff06e97aa"
+    },
+    {
+      "path": "timm/models/helpers.py",
+      "bytes": 22199,
+      "sha256": "7503708b5de76cd550269ee3a21c1a729c861022feedfd41b157f28d3465d00f"
+    },
+    {
+      "path": "timm/models/hrnet.py",
+      "bytes": 29402,
+      "sha256": "f0bb574f6a0417db704c75abc095b5f12f4e5155c2f51a87c130a77242170ce3"
+    },
+    {
+      "path": "timm/models/hub.py",
+      "bytes": 3410,
+      "sha256": "66d04fb6712a38d848e707a1041e8deb33219ebedf11d8e1db3f5c221e65dad0"
+    },
+    {
+      "path": "timm/models/inception_resnet_v2.py",
+      "bytes": 12464,
+      "sha256": "5a0d7d8687338076d6a873f951a9dfef3ca1494218c6ce8fe914ba537c81e2e6"
+    },
+    {
+      "path": "timm/models/inception_v3.py",
+      "bytes": 17469,
+      "sha256": "09ded6f89ead6a8ee3910f7eb03bf2d06bafd4fbd6148f359317b9a58ad215b3"
+    },
+    {
+      "path": "timm/models/inception_v4.py",
+      "bytes": 10804,
+      "sha256": "93662acf0f809376318429881d739f060ba504388eba077130b36644e4ce8299"
+    },
+    {
+      "path": "timm/models/layers/__init__.py",
+      "bytes": 2191,
+      "sha256": "468317a8b2aabc91c6d180cb27a378f000e3b6c6a147413bbce4040156a59161"
+    },
+    {
+      "path": "timm/models/layers/activations.py",
+      "bytes": 4040,
+      "sha256": "893fd64b078ad41d787c06a67c9385720a90e43a0123a16fb7e5f87d1b98b123"
+    },
+    {
+      "path": "timm/models/layers/activations_jit.py",
+      "bytes": 2529,
+      "sha256": "05023c3188d9849c74c3ac93529b25ff1fed83e5c575b603918cb91040506084"
+    },
+    {
+      "path": "timm/models/layers/activations_me.py",
+      "bytes": 5886,
+      "sha256": "425ae1f8d597c42e8eb31235c29a5e05db1df141965d3f04087f79b456971844"
+    },
+    {
+      "path": "timm/models/layers/adaptive_avgmax_pool.py",
+      "bytes": 3890,
+      "sha256": "23e959f8076f953620baec724c180359caaeaa115fd34b95ba37d5a997cbbff0"
+    },
+    {
+      "path": "timm/models/layers/blur_pool.py",
+      "bytes": 1591,
+      "sha256": "815651a97154a4eb87fee8bdf2c4d2b17b269d65c19b2f4fa0f95781a315f10e"
+    },
+    {
+      "path": "timm/models/layers/bottleneck_attn.py",
+      "bytes": 4749,
+      "sha256": "2e402f264cb9df52f226f3d240cd42a5a4926deb6ffac61121c70cb76823314d"
+    },
+    {
+      "path": "timm/models/layers/cbam.py",
+      "bytes": 4418,
+      "sha256": "e40d0c01dd816810582b35a36cdfedf35a25a75b43300a2e9fcd7a3b24fd6d50"
+    },
+    {
+      "path": "timm/models/layers/classifier.py",
+      "bytes": 2338,
+      "sha256": "51e05bc88f5b32c460389b6a2f671594f3e22df1b20e77472ff20baecd1288b7"
+    },
+    {
+      "path": "timm/models/layers/cond_conv2d.py",
+      "bytes": 5129,
+      "sha256": "60c9df67d312432aaa3d0d55c59b19b16446d4502058d5a5f4c1f35d66759961"
+    },
+    {
+      "path": "timm/models/layers/config.py",
+      "bytes": 3069,
+      "sha256": "3676b6ecffc1d5ccb8a1bb3831ae7fb1de559577bfb021188eff6db7234005c1"
+    },
+    {
+      "path": "timm/models/layers/conv2d_same.py",
+      "bytes": 1490,
+      "sha256": "d9fbf5ccd6992598052753f9aae33da6291057e3dfeb6d0744b5fcca04051c65"
+    },
+    {
+      "path": "timm/models/layers/conv_bn_act.py",
+      "bytes": 1404,
+      "sha256": "813249600e3e40ea4be29aed58773968f7d66eaad1d74480bda5307e74483cde"
+    },
+    {
+      "path": "timm/models/layers/create_act.py",
+      "bytes": 5359,
+      "sha256": "0a6290675beeddb4fb115c267cb8d248463aa8bc11dc379aed947c9ae979c5d2"
+    },
+    {
+      "path": "timm/models/layers/create_attn.py",
+      "bytes": 3633,
+      "sha256": "9c799aa5eebccaef29f25520a09e639533f5800e71bdc7e3bca02fcba7d527a5"
+    },
+    {
+      "path": "timm/models/layers/create_conv2d.py",
+      "bytes": 1500,
+      "sha256": "507e11bd484d0b3d688643376b20ba917c012ee3b5ae8f20a388e980b8328cbb"
+    },
+    {
+      "path": "timm/models/layers/create_norm_act.py",
+      "bytes": 3450,
+      "sha256": "2e7d14385b4c21654978078f256c79aac2cd48397e6fb06bdd9ed74b311506a7"
+    },
+    {
+      "path": "timm/models/layers/drop.py",
+      "bytes": 6938,
+      "sha256": "99cd8bf3d9e503ca4633264141fda078662e4bb7e94367a17c7a5fda646eab4d"
+    },
+    {
+      "path": "timm/models/layers/eca.py",
+      "bytes": 6386,
+      "sha256": "3225616e80d4a8b51f7ae6e9ca959f691dcb30b1f080b08db163b789e99c405b"
+    },
+    {
+      "path": "timm/models/layers/evo_norm.py",
+      "bytes": 3328,
+      "sha256": "77d7e037c4c8c80c280b46343b97c1a20c7290cfe3795e66acab7749a92f7106"
+    },
+    {
+      "path": "timm/models/layers/gather_excite.py",
+      "bytes": 3824,
+      "sha256": "e770c7b7a7324a33ea77d356defa19ba1c3c6fd9d4cefb06f4d565fc3fbd340a"
+    },
+    {
+      "path": "timm/models/layers/global_context.py",
+      "bytes": 2445,
+      "sha256": "e2b71e7a8e87bcbd18b5656c73427823ecdaf7b705fc608cfe498b1f74bced95"
+    },
+    {
+      "path": "timm/models/layers/halo_attn.py",
+      "bytes": 6781,
+      "sha256": "883eec5f0be917b8c1540650bcf416ecf6c391ac535963c0486df4043d843735"
+    },
+    {
+      "path": "timm/models/layers/helpers.py",
+      "bytes": 748,
+      "sha256": "a4765afa3f3147e0562e07e5172cefb709fda359b9dade55fff29ab8c90ebad0"
+    },
+    {
+      "path": "timm/models/layers/inplace_abn.py",
+      "bytes": 3353,
+      "sha256": "e3ef19c9fb5332835a539f4dbd46901fcaa9a8161e4034c88e3bd8130a352f38"
+    },
+    {
+      "path": "timm/models/layers/involution.py",
+      "bytes": 1817,
+      "sha256": "29d8ac81a7eaf6b493088c1ac9e58d4271f97fd9afd1ab992d8d3d71de4880df"
+    },
+    {
+      "path": "timm/models/layers/lambda_layer.py",
+      "bytes": 3188,
+      "sha256": "d3c098dfb2b92d5adba5fad9637729ca498f13819f9ddbc932d21cafceb3399a"
+    },
+    {
+      "path": "timm/models/layers/linear.py",
+      "bytes": 743,
+      "sha256": "6da4b65a9974bd810b9ef86743a2f0eb98d5a2d689cf98866eba0927d2662113"
+    },
+    {
+      "path": "timm/models/layers/median_pool.py",
+      "bytes": 1737,
+      "sha256": "6f4dafdfa546becfe0098f4d855c14efe9a095c5c91f3ac9573704a4452e1c12"
+    },
+    {
+      "path": "timm/models/layers/mixed_conv2d.py",
+      "bytes": 1843,
+      "sha256": "9914a6014b69807c9afd176752ae23f392b9412ec91537523d45ce5132a0a660"
+    },
+    {
+      "path": "timm/models/layers/mlp.py",
+      "bytes": 3774,
+      "sha256": "9aaef8df464caee2e0d8241c4ebe47521d1a3b73ab42b8ea5fffba43cfbbf4cb"
+    },
+    {
+      "path": "timm/models/layers/non_local_attn.py",
+      "bytes": 6147,
+      "sha256": "db1f3186ec3f41eae34c5cb9f4ff8d9d114c15fb0f5eabd73d42c5f0c63bac6c"
+    },
+    {
+      "path": "timm/models/layers/norm.py",
+      "bytes": 828,
+      "sha256": "aa2976c4bba84297389f2877ec62e7cb63ce15eda762642e6f191ca6f0bf82ea"
+    },
+    {
+      "path": "timm/models/layers/norm_act.py",
+      "bytes": 3542,
+      "sha256": "c1cff24f42cd71b22ec56d9508a873ef3d0287d8c47315067671165471e4574e"
+    },
+    {
+      "path": "timm/models/layers/padding.py",
+      "bytes": 2167,
+      "sha256": "0636edc499ae8be0f27aba19a2160c751023e66478a3aa56816d388a68b78432"
+    },
+    {
+      "path": "timm/models/layers/patch_embed.py",
+      "bytes": 1408,
+      "sha256": "11cbc2c04a5812a58a48a56c0e431b4ba010c24164dab32c3123771f6f7ade74"
+    },
+    {
+      "path": "timm/models/layers/pool2d_same.py",
+      "bytes": 3045,
+      "sha256": "52c9ad5a76b993991f5533f6e53d7e38a24e82d71f0500aa4b2d0599a65b8d1c"
+    },
+    {
+      "path": "timm/models/layers/selective_kernel.py",
+      "bytes": 5310,
+      "sha256": "85611c802562817e0e6fa11c0d4fb187b1756b73a891a667222c28cd5b16096d"
+    },
+    {
+      "path": "timm/models/layers/separable_conv.py",
+      "bytes": 2528,
+      "sha256": "5ab6ddcb206d793ddea9ee6b37b4c8ae4aa55977c284ff1fff400c252d6c3433"
+    },
+    {
+      "path": "timm/models/layers/space_to_depth.py",
+      "bytes": 1750,
+      "sha256": "3fef5ccc162f6db3d1ec98be7c1d1d54503fc800494283bd0b7200e2c2fdb6d2"
+    },
+    {
+      "path": "timm/models/layers/split_attn.py",
+      "bytes": 3085,
+      "sha256": "1c7a441d80a2064d1e72b9d9a5355b6fee2be2ad74eb95a2091e9a0b70067cc5"
+    },
+    {
+      "path": "timm/models/layers/split_batchnorm.py",
+      "bytes": 3441,
+      "sha256": "e20846b6588ae73d199f3476f73241feb37d0493e21aecb53d296d995c85e56c"
+    },
+    {
+      "path": "timm/models/layers/squeeze_excite.py",
+      "bytes": 3018,
+      "sha256": "92b4b0a78962ec05a148fe3324b31953097f5c8747264fc46fcd6243fb3c1670"
+    },
+    {
+      "path": "timm/models/layers/std_conv.py",
+      "bytes": 5875,
+      "sha256": "f71d5fcbfc9c2124f12dd4978f07968d9a8d31c60fa4995c88210db8f1349fbd"
+    },
+    {
+      "path": "timm/models/layers/swin_attn.py",
+      "bytes": 7493,
+      "sha256": "b8e4d561787a2cf2dde909c95b584671faf834c9d05c38577e90f2c09f2ecf6f"
+    },
+    {
+      "path": "timm/models/layers/test_time_pool.py",
+      "bytes": 1995,
+      "sha256": "a106f0f9a80e0bab1cdcc8ef6efb31ac1b436badabf606224c45b4d480aa8c36"
+    },
+    {
+      "path": "timm/models/layers/weight_init.py",
+      "bytes": 3324,
+      "sha256": "11b84ad1e7236bae192787972e90d5b3b90bb1eba6241952cd681b1bdbf91cbe"
+    },
+    {
+      "path": "timm/models/levit.py",
+      "bytes": 21130,
+      "sha256": "4eb4e2128453f76da4a8b1e984cb5f9c7060af5334151db3816b02bcd7072227"
+    },
+    {
+      "path": "timm/models/mlp_mixer.py",
+      "bytes": 24628,
+      "sha256": "0393957932b220e37b1468b27d24eb82225a5e0e2bddb1eded10d96f2cf857a6"
+    },
+    {
+      "path": "timm/models/mobilenetv3.py",
+      "bytes": 22541,
+      "sha256": "d7c42ed28e67164fb0670acece6207dc63d1bb29c9956c7f60f9b672234098ab"
+    },
+    {
+      "path": "timm/models/nasnet.py",
+      "bytes": 25944,
+      "sha256": "759ab6d0511479b71175d4e4a4f556a732f61dc01356db44e0c6ba56c5c8033c"
+    },
+    {
+      "path": "timm/models/nfnet.py",
+      "bytes": 40833,
+      "sha256": "9371ae256cb991626814c662f67eee331df112e69843cd0d941e3a3ccf65da8c"
+    },
+    {
+      "path": "timm/models/pit.py",
+      "bytes": 13037,
+      "sha256": "2e95da4e7cd86795827c2b439d78c6d8225387e03f94b122aa845ad8fae2b0c1"
+    },
+    {
+      "path": "timm/models/pnasnet.py",
+      "bytes": 14961,
+      "sha256": "f0521277b78ed8dedf954792b10c12c959b60f384989059b9be102b71c2387dc"
+    },
+    {
+      "path": "timm/models/registry.py",
+      "bytes": 5680,
+      "sha256": "61148f6688ea21f548438cf9c8b2be2e735967615727ffdc3f76cd15555b55c9"
+    },
+    {
+      "path": "timm/models/regnet.py",
+      "bytes": 20998,
+      "sha256": "3e4e586dcf863feeb21d0dae4a7e670d0de390197d0b6ae40945bcc3296e0dfb"
+    },
+    {
+      "path": "timm/models/res2net.py",
+      "bytes": 7865,
+      "sha256": "3ebcebf6157e149412ec4cf4cff7b11ac3ec9672de7f29c13789803c602d147f"
+    },
+    {
+      "path": "timm/models/resnest.py",
+      "bytes": 10092,
+      "sha256": "acec14015e2f4076fcf6ae78a9522b6bc78e5e5a6496aafc01ea7baddd40c628"
+    },
+    {
+      "path": "timm/models/resnet.py",
+      "bytes": 64989,
+      "sha256": "5d748fd9d0a7fed2e3d3284b4287a572a48b1c6105763f2dc2222bde8430ef69"
+    },
+    {
+      "path": "timm/models/resnetv2.py",
+      "bytes": 27479,
+      "sha256": "b10c8a5c3f5cf3926893b1e665ba00868dfbb975281ddc5f82f4e3815344755c"
+    },
+    {
+      "path": "timm/models/rexnet.py",
+      "bytes": 9167,
+      "sha256": "9dc9f88cf5e122e8ba8fc9284edea6e90d261e62e449062284b0c18ddcdebcd1"
+    },
+    {
+      "path": "timm/models/selecsls.py",
+      "bytes": 13124,
+      "sha256": "62b362b78a62818aea2ae40fb018bc9f37d79f895553c86f6b5edb01c081d5ae"
+    },
+    {
+      "path": "timm/models/senet.py",
+      "bytes": 17642,
+      "sha256": "304bca2c2fccb1ad672befdfcc20d28d3824f72b12e211eeeea986062e27ee25"
+    },
+    {
+      "path": "timm/models/sknet.py",
+      "bytes": 8742,
+      "sha256": "dff30d857e0983703c4c057bbc9c5c55a30a61b5173beac5f496cd46588f0fec"
+    },
+    {
+      "path": "timm/models/swin_transformer.py",
+      "bytes": 27144,
+      "sha256": "4407333ac21e18fe8d2ae1373822d32e29bdfca33ec4ad9dd7a951cf61c0ad88"
+    },
+    {
+      "path": "timm/models/tnt.py",
+      "bytes": 11024,
+      "sha256": "d2e2cdaef83fa1eb10fe17fcc3071e2d904c44eda60bc7519ad651da8cc2083f"
+    },
+    {
+      "path": "timm/models/tresnet.py",
+      "bytes": 11596,
+      "sha256": "d9d51b3b2b40a80805c4da20f6a16d33c338c307a9f7e2ce68eb2097b45a9c3b"
+    },
+    {
+      "path": "timm/models/twins.py",
+      "bytes": 17232,
+      "sha256": "6d18dd6b44fe75f012d1fb798c1da333085c1ddc1bb47630054f89b576a5adc7"
+    },
+    {
+      "path": "timm/models/vgg.py",
+      "bytes": 10344,
+      "sha256": "f05afd8859600e283644fd0d033d632971250e39a58f2050462d026aa577ed93"
+    },
+    {
+      "path": "timm/models/visformer.py",
+      "bytes": 15827,
+      "sha256": "030547415c28b9c14eb0f159967340e9f4b3c41ec8982e493f8722a8171204e8"
+    },
+    {
+      "path": "timm/models/vision_transformer.py",
+      "bytes": 42292,
+      "sha256": "948b1de82dfb8ebcc439b7ae5df03d4f9d089121ebba493cb587109f7e59b8af"
+    },
+    {
+      "path": "timm/models/vision_transformer_hybrid.py",
+      "bytes": 16098,
+      "sha256": "7e6d9eb008cb1a3602e1a40b281122dd2faaa95de69041a5745ee45cf7e422f1"
+    },
+    {
+      "path": "timm/models/vovnet.py",
+      "bytes": 13845,
+      "sha256": "7e7cf007f7223a88361dbb7edf8d10013fd442af7a1ea20f446345d3d22e09c8"
+    },
+    {
+      "path": "timm/models/xception.py",
+      "bytes": 7388,
+      "sha256": "9437275300cc5527305f3ae994878a3e94b1ffe2ebd88b5f23454f84fd4aa636"
+    },
+    {
+      "path": "timm/models/xception_aligned.py",
+      "bytes": 8948,
+      "sha256": "05d6d6da3e6a978983d3e4c0a95e85b659f149749a2bb39ee9347ee537a0cc24"
+    },
+    {
+      "path": "timm/optim/__init__.py",
+      "bytes": 440,
+      "sha256": "47a4028c6dcc0de789028d543d0934d5c5905549f5ade64bbf0169d421f69f30"
+    },
+    {
+      "path": "timm/optim/adabelief.py",
+      "bytes": 9812,
+      "sha256": "2780f87ee22c4add4140ae9e42d7e76227db0b880b5d34bb04f86a1f1b938593"
+    },
+    {
+      "path": "timm/optim/adafactor.py",
+      "bytes": 8126,
+      "sha256": "33519b74a769488d34d8e4b91790848b89998cc96fc3df7910a991cf8a9a5914"
+    },
+    {
+      "path": "timm/optim/adahessian.py",
+      "bytes": 6535,
+      "sha256": "bc9b50f1b65318bae4318b863ce25d80efb957c86356f336225f874aa839f40a"
+    },
+    {
+      "path": "timm/optim/adamp.py",
+      "bytes": 3689,
+      "sha256": "311a1b886c8f02041705a09dabe02900731845c37bb9d455c87b9c7773b356a5"
+    },
+    {
+      "path": "timm/optim/adamw.py",
+      "bytes": 4965,
+      "sha256": "32331eeca262241f1907194b623b82c40717ee2bfbb72fc998c56d9a0df02029"
+    },
+    {
+      "path": "timm/optim/lookahead.py",
+      "bytes": 3815,
+      "sha256": "7bfed9e0a55a005924bb55424d8617a97f4767027fb0af0b23711aaaf36fcb5a"
+    },
+    {
+      "path": "timm/optim/nadam.py",
+      "bytes": 3758,
+      "sha256": "b288c8645ac8eb4f2c8e2a5c0264069bc65823a6a7df0102fe7e194d0d3a2987"
+    },
+    {
+      "path": "timm/optim/novograd.py",
+      "bytes": 2925,
+      "sha256": "85caf09387410397d6f7cba87c1a0db40c86fa578a05e518b9a803d4f6a34570"
+    },
+    {
+      "path": "timm/optim/nvnovograd.py",
+      "bytes": 4795,
+      "sha256": "88cd66af428b64a3b283f124f34ddc017884777ec7b56d594597a96807bd8e5f"
+    },
+    {
+      "path": "timm/optim/optim_factory.py",
+      "bytes": 6630,
+      "sha256": "ea4a26957a5565802ddd80f2de99bf1dd8dc5e9bf7b09aa601bbd2a7ce083714"
+    },
+    {
+      "path": "timm/optim/radam.py",
+      "bytes": 5924,
+      "sha256": "7c947f26ca01f1af09aa936e35527847221b2d409c23a73d8bcdf42ecd230faf"
+    },
+    {
+      "path": "timm/optim/rmsprop_tf.py",
+      "bytes": 6127,
+      "sha256": "30708c92097bb654085083c70355f2437f424fd8f4693f175e32908f891c0df1"
+    },
+    {
+      "path": "timm/optim/sgdp.py",
+      "bytes": 3231,
+      "sha256": "20de1e18ad152964ee123bffe20ba9fd4574fa4fcfa85c6bcd66c84f88996e10"
+    },
+    {
+      "path": "timm/scheduler/__init__.py",
+      "bytes": 206,
+      "sha256": "ebe28574439380008037c670e4fdfe3f8ef742bfd63f87687e47fd1314e9c479"
+    },
+    {
+      "path": "timm/scheduler/cosine_lr.py",
+      "bytes": 3977,
+      "sha256": "c4832f3345a15f28fa85e61a73887450a58aabaa8b3589ea80ebdc2b81b8521e"
+    },
+    {
+      "path": "timm/scheduler/plateau_lr.py",
+      "bytes": 4140,
+      "sha256": "f37d4b07c5c4da71824a65d279685237c6c3aff4b8ad2f66011d5364d97eb6d0"
+    },
+    {
+      "path": "timm/scheduler/scheduler.py",
+      "bytes": 4750,
+      "sha256": "b7517bb0f79a3334e2a3ac5ecb14bdcf69cb28c62dd3c734c4e3d212d0955228"
+    },
+    {
+      "path": "timm/scheduler/scheduler_factory.py",
+      "bytes": 3268,
+      "sha256": "ccb1d1ae562d45621d3c4d05df81969c9c32fc7355d54a2d8cd97d1c103470d2"
+    },
+    {
+      "path": "timm/scheduler/step_lr.py",
+      "bytes": 1902,
+      "sha256": "d8bf2e03f9aae7fdb98cbd16012367690dc8917f6ae5c66013bf3d3c1357af28"
+    },
+    {
+      "path": "timm/scheduler/tanh_lr.py",
+      "bytes": 4045,
+      "sha256": "24aa0c5bdfd0518df0a259348fc9612d2ed3743a3065f22218fb68c528336cd0"
+    },
+    {
+      "path": "timm/utils/__init__.py",
+      "bytes": 569,
+      "sha256": "8ea745ce2ddf53b360cac36d30573f62c9b8037e885770f82ce17cec01902022"
+    },
+    {
+      "path": "timm/utils/agc.py",
+      "bytes": 1624,
+      "sha256": "ea56420a17db5b428634c7e4cf3b560ff34ff3b112a298e4db85ed6f759b06a5"
+    },
+    {
+      "path": "timm/utils/checkpoint_saver.py",
+      "bytes": 6133,
+      "sha256": "4658e280f89c3001e7938f0ad906e5d7b7169d07a980ee103194341428ddf31c"
+    },
+    {
+      "path": "timm/utils/clip_grad.py",
+      "bytes": 796,
+      "sha256": "8981447fb7ef3dba728792b5488f8429ecb91aab36833b51f555141a36b4181d"
+    },
+    {
+      "path": "timm/utils/cuda.py",
+      "bytes": 1703,
+      "sha256": "9deae13026a530cbf54076575b56eb708bedce95b06a55982d36fabc9cf66e76"
+    },
+    {
+      "path": "timm/utils/distributed.py",
+      "bytes": 896,
+      "sha256": "303d716b5ec628fc8fa14278948931b9c983eb7e466ca36e56f72c54242586c7"
+    },
+    {
+      "path": "timm/utils/jit.py",
+      "bytes": 648,
+      "sha256": "3a911bb40dd38094cd0df2965f6a0eb1dd69e129b9450a999d9cf937bf2dda59"
+    },
+    {
+      "path": "timm/utils/log.py",
+      "bytes": 1015,
+      "sha256": "05d6763aa5a8deff1def0b03449fae00272878d5214bc4c94b0237098beadd2b"
+    },
+    {
+      "path": "timm/utils/metrics.py",
+      "bytes": 867,
+      "sha256": "3dc6e6ae0848c40457c1c49f5bd1b748b0377be83788d2cf4df69b21f1db7ed1"
+    },
+    {
+      "path": "timm/utils/misc.py",
+      "bytes": 644,
+      "sha256": "a3a65bbd9241f8ce8d5fbdc4dd914ace92a96e75766d4f99123f910e5cfe3f9f"
+    },
+    {
+      "path": "timm/utils/model.py",
+      "bytes": 3377,
+      "sha256": "107388a1a7b2419fd6848ada46be2929ca71f83e64e6576c72f5baeb1d656404"
+    },
+    {
+      "path": "timm/utils/model_ema.py",
+      "bytes": 5670,
+      "sha256": "3c6d01ea4d7df317f7eac2b53eb4f7d8b68c7bacca97350f3d999a3e84916e24"
+    },
+    {
+      "path": "timm/utils/random.py",
+      "bytes": 178,
+      "sha256": "62cbfa1779c83bc25813c8fa52b0f11b2243a77b8da6ae6ff14d0aa8bffc7627"
+    },
+    {
+      "path": "timm/utils/summary.py",
+      "bytes": 1184,
+      "sha256": "a5dbc19d7b0b012e023c694c841d25914ca2cca198e173fd33d7fe55695a240d"
+    },
+    {
+      "path": "timm/version.py",
+      "bytes": 23,
+      "sha256": "716703ef6cfabb60fc63e9c2b3dffc548a7b985a33502597710387cc785e0e2e"
+    }
+  ],
+  "pip_check_exit": 0,
+  "pip_check": "No broken requirements found.\n",
+  "logs_sha256": {
+    "pip_download.log": "09dac018a11f60f567066227926659c70baefaee149a692624ccec0a29d7af7e",
+    "pip_download_local_transport.log": "6591f1a578ed6737398c52344de812dd5c8919ee4f9e175049160809b62fd680",
+    "pip_install.log": "717f261f7dbc61a9f8dc47e3ce9b1ed18cc3cfa1a93057b20c779a157f0ebd36",
+    "pip_download_six.log": "4b4586f17aa843cb650e52629adf6c912740ea97b3b3827191e304ac58b5d19a",
+    "pip_install_six.log": "489d9a9063ed24083ad042c5970f391d8664aeb4df2fbdbf29fe588fa6eda0c3"
+  },
+  "verification_script_sha256": "e5dd979231c99e48922c737f73e306213b6439e9447a86418c0a9ef76b1e8d84",
+  "model_not_constructed_by_snapshot": true
+}

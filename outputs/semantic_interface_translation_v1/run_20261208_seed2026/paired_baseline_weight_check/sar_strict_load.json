@@ -1,0 +1,27 @@
+{
+  "mode": "load",
+  "side": "sar",
+  "execution_commit": "e91326cbe20ac3c5b4897f4f0e2b62e71e3bac12",
+  "environment": {
+    "python": "3.8.20 | packaged by conda-forge | (default, Sep 30 2024, 17:52:49) \n[GCC 13.3.0]",
+    "packages": {
+      "torch": "1.10.2+cpu",
+      "torchvision": "0.11.3+cpu",
+      "numpy": "1.23.4",
+      "segmentation-models-pytorch": "0.2.0",
+      "pretrainedmodels": "0.7.4",
+      "efficientnet-pytorch": "0.6.3",
+      "timm": "0.4.12"
+    },
+    "device": "cpu",
+    "cuda_visible_devices": ""
+  },
+  "status": "FAILED",
+  "teacher_forwards": 0,
+  "real_image_reads": 0,
+  "parameter_updates": 0,
+  "error": "ModuleNotFoundError(\"No module named 'six'\")",
+  "traceback": "Traceback (most recent call last):\n  File \".local/paired_baseline_weight_check_v1/execution_v2/verify_checkpoints.py\", line 109, in <module>\n    (inspect if args.mode=='inspect' else load)(args,result)\n  File \".local/paired_baseline_weight_check_v1/execution_v2/verify_checkpoints.py\", line 73, in load\n    import segmentation_models_pytorch as smp\n  File \"/mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/env/lib/python3.8/site-packages/segmentation_models_pytorch/__init__.py\", line 1, in <module>\n    from .unet import Unet\n  File \"/mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/env/lib/python3.8/site-packages/segmentation_models_pytorch/unet/__init__.py\", line 1, in <module>\n    from .model import Unet\n  File \"/mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/env/lib/python3.8/site-packages/segmentation_models_pytorch/unet/model.py\", line 3, in <module>\n    from ..encoders import get_encoder\n  File \"/mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/env/lib/python3.8/site-packages/segmentation_models_pytorch/encoders/__init__.py\", line 4, in <module>\n    from .resnet import resnet_encoders\n  File \"/mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/env/lib/python3.8/site-packages/segmentation_models_pytorch/encoders/resnet.py\", line 32, in <module>\n    from pretrainedmodels.models.torchvision_models import pretrained_settings\n  File \"/mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/env/lib/python3.8/site-packages/pretrainedmodels/__init__.py\", line 4, in <module>\n    from . import datasets\n  File \"/mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/env/lib/python3.8/site-packages/pretrainedmodels/datasets/__init__.py\", line 2, in <module>\n    from .voc import Voc2007Classification\n  File \"/mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/env/lib/python3.8/site-packages/pretrainedmodels/datasets/voc.py\", line 6, in <module>\n    from six.moves.urllib.parse import urlparse\nModuleNotFoundError: No module named 'six'\n",
+  "elapsed_s": 14.492232748889364,
+  "max_rss_kib_linux": 741984
+}

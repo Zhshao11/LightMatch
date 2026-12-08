@@ -1,0 +1,24 @@
+{
+  "mode": "inspect",
+  "side": "optical",
+  "execution_commit": "4504243c0d027a316593236676c099dea85f6d66",
+  "environment": {
+    "python": "3.10.20 (main, Mar 11 2026, 17:46:40) [GCC 14.3.0]",
+    "packages": {
+      "torch": "2.11.0+cu128",
+      "torchvision": "0.26.0+cu128",
+      "numpy": "2.2.6",
+      "timm": "1.0.30"
+    },
+    "device": "cpu",
+    "cuda_visible_devices": ""
+  },
+  "status": "FAILED",
+  "teacher_forwards": 0,
+  "real_image_reads": 0,
+  "parameter_updates": 0,
+  "error": "ValueError('Missing scSE parameters')",
+  "traceback": "Traceback (most recent call last):\n  File \"/mnt/sda/zhushihao/LightMatch/outputs/semantic_interface_translation_v1/run_20261208_seed2026/paired_baseline_weight_check/verify_checkpoints.py\", line 108, in <module>\n    (inspect if args.mode=='inspect' else load)(args,result)\n  File \"/mnt/sda/zhushihao/LightMatch/outputs/semantic_interface_translation_v1/run_20261208_seed2026/paired_baseline_weight_check/verify_checkpoints.py\", line 43, in inspect\n    if not any('.scse.' in k for k in arrays): raise ValueError('Missing scSE parameters')\nValueError: Missing scSE parameters\n",
+  "elapsed_s": 3.4791973280953243,
+  "max_rss_kib_linux": 676764
+}
