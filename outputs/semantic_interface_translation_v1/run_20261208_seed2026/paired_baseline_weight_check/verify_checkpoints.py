@@ -40,7 +40,8 @@ def inspect(args, result):
         inventory.append(dict(original_key=k,key=norm,shape=list(t.shape),dtype=str(t.dtype),numel=t.numel(),sha256=tensor_sha(t)))
     stem=arrays['encoder._conv_stem.weight']; head=arrays['segmentation_head.0.weight']
     if stem.shape!=(48,args.channels,3,3) or head.shape!=(9,16,3,3): raise ValueError('Stem/head shape does not match frozen contract')
-    if not any('.scse.' in k for k in arrays): raise ValueError('Missing scSE parameters')
+    if not (any('.cSE.' in k for k in arrays) and any('.sSE.' in k for k in arrays)):
+        raise ValueError('Missing scSE cSE/sSE branches')
     neutral=Path(args.neutral); neutral.parent.mkdir(parents=True,exist_ok=True)
     if neutral.exists(): raise FileExistsError(neutral)
     np.savez(str(neutral),**arrays)
