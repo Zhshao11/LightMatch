@@ -1,0 +1,57 @@
+{
+  "assignment": {
+    "logit_shape": "B,Kp,Nprime",
+    "softmax_axis": 1,
+    "per_token_sum_over_prototypes": 1,
+    "aggregation": "A @ V / sum_over_tokens(A)",
+    "broadcast": "A.transpose @ gated_prototypes",
+    "mixed_normalization": false
+  },
+  "load_loss": {
+    "scope": "per_pair marginal then mean pairs",
+    "balanced_onehot_fixture": 0.0,
+    "all_tokens_uniform_fixture": 0.0,
+    "single_prototype_monopoly_fixture_K4": 1.3862528800964355,
+    "distinguishes_monopoly": true,
+    "distinguishes_uniform_per_token_degeneracy": false,
+    "new_entropy_loss_added": false
+  },
+  "background": {
+    "eligible_for_GlobalMatcher": true,
+    "eligible_for_LocalRefiner": true,
+    "coordinates": "weighted centroid of unselected valid tokens",
+    "similarity_homogeneity_weight_present": false,
+    "centroid_image_support_checked": true,
+    "GT_support_used_to_select_inference_candidates": false
+  },
+  "coordinates": {
+    "keep": "stride8 original centers",
+    "background": "continuous centroid",
+    "fine_sample_stride": 2,
+    "GT": "continuous projected compressed xy using existing nominal geometry",
+    "teacher_patch": "(xy+.5)*grid_hw/input_hw-.5 with border replication",
+    "student_semantic_target": "stride8 bilinear sample at exact projected xy with valid stencil"
+  },
+  "gate_gradient": {
+    "scalar_then_direct_cosine_control_absmax_bound": 1e-12,
+    "actual_coarse_only_predictor_L1": 0.4000147581100464,
+    "keep_route_only_background_detached_L1": 0.04985758662223816,
+    "evidence_scope": "one fixed synthetic fixture, not proof of real optimization efficacy"
+  },
+  "quadratic_tensors": {
+    "inference_matcher": "Nprime0 x Nprime1 logits, masks, row/col/conf",
+    "coarse_supervision": "Nprime0 x Nprime1 cdist",
+    "matchability_training": "N0 x N1 fullgrid cdist twice",
+    "distill_relation": "M x M, M<=128",
+    "prototype_cross_attention": "Kp x Kp",
+    "external_teacher_attention": "T x T, training-only",
+    "scan_work": "N*(log H+log W), not O(N)"
+  },
+  "readiness": {
+    "CPU_correctness": "PASSED",
+    "GPU_forward_backward_and_memory": "NOT_RUN_RESOURCES_BUSY",
+    "real_training_authorized": false,
+    "real_teacher_semantic_reliability": "UNVALIDATED",
+    "immediate_real_training_ready": false
+  }
+}
