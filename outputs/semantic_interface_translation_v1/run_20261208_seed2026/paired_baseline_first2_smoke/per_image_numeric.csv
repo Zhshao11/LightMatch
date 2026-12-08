@@ -1,0 +1,5 @@
+pair_id,side,predicted_classes,dominant_class,dominant_fraction,invalid_fraction,mean_max_probability_uncalibrated,probability_sum_max_error,state_and_rng_unchanged,worker_peak_rss_mib_not_gpu,numeric_path,class0_pixels,class1_pixels,class2_pixels,class3_pixels,class4_pixels,class5_pixels,class6_pixels,class7_pixels,class8_pixels
+osdataset/256/train/1118,sar,"2,3,4,5,8",Pavement,0.6961212158203125,0.0,0.3304360508918762,2.980232238769531e-07,True,918.20703125,results/sar/1118_numeric.json,0,0,12865,45621,7,18,0,0,7025
+osdataset/256/train/1545,sar,"2,3,4,5,6,8",Pavement,0.6549072265625,0.0,0.3475152850151062,2.384185791015625e-07,True,918.20703125,results/sar/1545_numeric.json,0,0,3271,42920,42,302,1,0,19000
+osdataset/256/train/1118,optical,"3,4,7,8",buildings,0.744171142578125,0.0,0.836394190788269,2.980232238769531e-07,True,910.33203125,results/optical/1118_numeric.json,0,0,0,10130,3818,0,0,2818,48770
+osdataset/256/train/1545,optical,"1,2,3,4,5,6,8",Grass,0.419219970703125,0.0,0.8588094711303711,4.172325134277344e-07,True,910.33203125,results/optical/1545_numeric.json,0,370,27474,3946,5522,334,24314,0,3576

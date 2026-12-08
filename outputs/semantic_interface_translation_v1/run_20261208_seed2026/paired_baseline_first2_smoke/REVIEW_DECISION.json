@@ -1,0 +1,38 @@
+{
+  "schema": "paired_first2_smoke_review.v1",
+  "stage_status": "FIRST2_NUMERICAL_INTERFACE_PASS",
+  "experiment_status": "BLOCKED_TEACHER",
+  "execution_commit": "dacbe0109c75e9edfde6355c0a6c8d3f78d98710",
+  "qualitative_review_completed": true,
+  "segmentation_ground_truth_used": false,
+  "semantic_accuracy_validated": false,
+  "semantic_risks": [
+    {
+      "sample": "1545",
+      "optical_water_pixels": 24314,
+      "sar_water_pixels": 1,
+      "denominator_each": 65536
+    },
+    {
+      "sample": "1118",
+      "optical_buildings_pixels": 48770,
+      "fraction": 0.744171142578125,
+      "interpretation": "visually suspect coverage of areas appearing open; no ground truth error rate claimed"
+    }
+  ],
+  "unique_next_step": "review fixed first2 visualizations and class distributions; decide whether to retain these teachers, with no automatic further execution",
+  "next_execution_authorized": false,
+  "counts": {
+    "source_read_attempts": 4,
+    "pixel_decode_attempts": 4,
+    "pixel_decodes_succeeded": 4,
+    "teacher_forward_attempts": 4,
+    "teacher_forwards_completed": 4,
+    "backward_calls": 0,
+    "optimizer_steps": 0
+  },
+  "new_dependencies": 0,
+  "correction": 0,
+  "registration_metrics": false,
+  "private_images_uploaded_to_github": false
+}

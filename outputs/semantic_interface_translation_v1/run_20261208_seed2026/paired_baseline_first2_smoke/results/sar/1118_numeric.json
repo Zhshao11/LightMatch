@@ -1,0 +1,125 @@
+{
+  "pair_id": "osdataset/256/train/1118",
+  "index": 0,
+  "native_input": {
+    "native_mode": "L",
+    "native_size_wh": [
+      256,
+      256
+    ],
+    "native_dtype": "uint8",
+    "native_stats": {
+      "min": 0.0,
+      "max": 255.0,
+      "mean": 37.3748779296875,
+      "quantiles_0_25_50_75_100": [
+        0.0,
+        18.0,
+        29.0,
+        46.0,
+        255.0
+      ]
+    },
+    "image_sha256": "82e213b2ab62ff49e70c8df4a0680511f38a2db8d2b237572f36b1bebe2fefa5",
+    "source_bytes_read": 49822,
+    "source_file_reads": 1,
+    "decoder": "Pillow native L; no color conversion"
+  },
+  "status": "NUMERICAL_INTERFACE_PASS",
+  "tensor_shape": [
+    1,
+    1,
+    256,
+    256
+  ],
+  "tensor_dtype": "torch.float32",
+  "tensor_range": [
+    0.0,
+    1.0
+  ],
+  "logits_shape": [
+    1,
+    9,
+    256,
+    256
+  ],
+  "logits_stats": {
+    "min": -4.992769718170166,
+    "max": 2.9029452800750732,
+    "mean": -0.18891800940036774,
+    "quantiles_0_25_50_75_100": [
+      -4.992769718170166,
+      -1.139061599969864,
+      -0.11973180621862411,
+      0.6335135251283646,
+      2.9029452800750732
+    ]
+  },
+  "probability_sum_max_error": 2.980232238769531e-07,
+  "confidence_stats_uncalibrated": {
+    "min": 0.15232467651367188,
+    "max": 0.6599934697151184,
+    "mean": 0.3304360508918762,
+    "quantiles_0_25_50_75_100": [
+      0.15232467651367188,
+      0.29161249846220016,
+      0.3176307827234268,
+      0.36207351833581924,
+      0.6599934697151184
+    ]
+  },
+  "entropy_stats": {
+    "min": 1.1332610845565796,
+    "max": 2.1678545475006104,
+    "mean": 1.7761858701705933,
+    "quantiles_0_25_50_75_100": [
+      1.1332610845565796,
+      1.73136568069458,
+      1.792786955833435,
+      1.8399505317211151,
+      2.1678545475006104
+    ]
+  },
+  "class_pixel_counts": [
+    0,
+    0,
+    12865,
+    45621,
+    7,
+    18,
+    0,
+    0,
+    7025
+  ],
+  "class_pixel_fractions": [
+    0.0,
+    0.0,
+    0.1963043212890625,
+    0.6961212158203125,
+    0.0001068115234375,
+    0.000274658203125,
+    0.0,
+    0.0,
+    0.1071929931640625
+  ],
+  "invalid_fraction": 0.0,
+  "valid_pixels": 65536,
+  "predicted_raw_class_ids": [
+    2,
+    3,
+    4,
+    5,
+    8
+  ],
+  "predicted_landcover_ids": [
+    2,
+    3,
+    4,
+    5,
+    8
+  ],
+  "elapsed_forward_s_not_benchmark": 1.9722229230683297,
+  "all_input_output_finite": true,
+  "state_and_rng_unchanged": true,
+  "output_coordinates": "native256 integer pixel centers (x=col,y=row), identity mapping"
+}

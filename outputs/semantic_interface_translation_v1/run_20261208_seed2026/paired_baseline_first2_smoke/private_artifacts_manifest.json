@@ -1,0 +1,75 @@
+{
+  "schema": "paired_first2_private_artifacts.v1",
+  "privacy": "image/derived-prediction files only on user local and server; excluded from GitHub",
+  "local_root": "/Users/shihao/Documents/ChatGPT/LightMatch/outputs/semantic_interface_translation_v1/run_20261208_seed2026/paired_baseline_first2_smoke",
+  "server_root": "/mnt/sda/zhushihao/LightMatch/outputs/semantic_interface_translation_v1/run_20261208_seed2026/paired_baseline_first2_smoke",
+  "files": [
+    {
+      "path": "results/first2_contact_sheet.png",
+      "bytes": 817220,
+      "sha256": "aa213c60db5631854fb93fe7810ffc22f5f03c66eb5a1d4f88266b0a0b7666a6"
+    },
+    {
+      "path": "results/optical/1118_overview.png",
+      "bytes": 149956,
+      "sha256": "55bd02a8df30b8a7abedaebb74d058471f2f0c0ba40a4a0489b384cf23cf40a7"
+    },
+    {
+      "path": "results/optical/1118_raw_class_id.png",
+      "bytes": 1815,
+      "sha256": "e08373303bf0911a226ffb75d06a8e1a391501eeeb4ab2968d8283f0150b1f41"
+    },
+    {
+      "path": "results/optical/1118_semantic_valid.png",
+      "bytes": 565,
+      "sha256": "f19e1d8eb9a3e5be118fd10d537b1ac5a9e6fbb7eae5b5ccd49eb51ebf768a44"
+    },
+    {
+      "path": "results/optical/1545_overview.png",
+      "bytes": 142945,
+      "sha256": "45666e570f3dc7afa0ab67797dec5428a5a3445e4ee2e443111febaa68ba15ed"
+    },
+    {
+      "path": "results/optical/1545_raw_class_id.png",
+      "bytes": 2690,
+      "sha256": "633932961d9bcc0d5c9fb8fcfa049269171e92651d140bed2bdf41aff8d310d7"
+    },
+    {
+      "path": "results/optical/1545_semantic_valid.png",
+      "bytes": 565,
+      "sha256": "f19e1d8eb9a3e5be118fd10d537b1ac5a9e6fbb7eae5b5ccd49eb51ebf768a44"
+    },
+    {
+      "path": "results/sar/1118_overview.png",
+      "bytes": 222184,
+      "sha256": "2e8a8c3eb0c1812618b138eb644889992800342de84a2023b579c7df5bf28732"
+    },
+    {
+      "path": "results/sar/1118_raw_class_id.png",
+      "bytes": 7402,
+      "sha256": "f5a649d978af3bef7e4b8a7845981a7d4d9ccd738e8d92e4d01b996d132adfab"
+    },
+    {
+      "path": "results/sar/1118_semantic_valid.png",
+      "bytes": 565,
+      "sha256": "f19e1d8eb9a3e5be118fd10d537b1ac5a9e6fbb7eae5b5ccd49eb51ebf768a44"
+    },
+    {
+      "path": "results/sar/1545_overview.png",
+      "bytes": 261492,
+      "sha256": "9b3e48aaba8134eae05629cfd31cf8c7220c1e0b5fa8f5dbc48403aab7c9a533"
+    },
+    {
+      "path": "results/sar/1545_raw_class_id.png",
+      "bytes": 9829,
+      "sha256": "28a8cd306435c250bef16a9fdeff27532d88ab5bad54a403a48185cf2448d4ce"
+    },
+    {
+      "path": "results/sar/1545_semantic_valid.png",
+      "bytes": 565,
+      "sha256": "f19e1d8eb9a3e5be118fd10d537b1ac5a9e6fbb7eae5b5ccd49eb51ebf768a44"
+    }
+  ],
+  "contains_generated_visualizations_and_masks": true,
+  "source_images_reopened_for_report": false
+}

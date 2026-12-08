@@ -1,0 +1,2 @@
+# Real source-containing overviews and prediction masks remain on authorized hosts.
+results/**/*.png

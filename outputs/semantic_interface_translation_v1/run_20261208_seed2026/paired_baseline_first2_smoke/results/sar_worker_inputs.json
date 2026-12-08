@@ -1,0 +1,53 @@
+{
+  "side": "sar",
+  "rows": [
+    {
+      "pair_id": "osdataset/256/train/1118",
+      "relative_path": "Patch-level Subset/OSdataset/256/train/sar1118.png",
+      "sha256": "82e213b2ab62ff49e70c8df4a0680511f38a2db8d2b237572f36b1bebe2fefa5"
+    },
+    {
+      "pair_id": "osdataset/256/train/1545",
+      "relative_path": "Patch-level Subset/OSdataset/256/train/sar1545.png",
+      "sha256": "09b49e9c9330cc50be0f4bef63bb3f4ef1a49eb03e975b148e6080b59b1372fc"
+    }
+  ],
+  "rows_sha256": "763cd5d1af57c7d997588ac063edcb44ac923ce5e9547bfb64d8609e33f727ff",
+  "teacher": {
+    "raw_checkpoint_path": "/mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/weights/SAR_Pesudo_u-efficientnet-b4_s0_CELoss.pth",
+    "raw_checkpoint_sha256": "c772452dfd4c1411a47b308fa654a2a49b058d79f62abd7206a2639886d7ebaa",
+    "neutral_path": "/mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/sar_tensors.npz",
+    "inspection_path": "/mnt/sda/zhushihao/LightMatch/outputs/semantic_interface_translation_v1/run_20261208_seed2026/paired_baseline_weight_check/sar_inspection_v2.json"
+  },
+  "runtime": {
+    "packages": {
+      "timm": "0.4.12",
+      "torch": "1.10.2+cpu",
+      "pip": "23.0.1",
+      "torchvision": "0.11.3+cpu",
+      "typing_extensions": "4.13.2",
+      "efficientnet-pytorch": "0.6.3",
+      "pillow": "10.4.0",
+      "pretrainedmodels": "0.7.4",
+      "setuptools": "56.0.0",
+      "numpy": "1.23.4",
+      "munch": "4.0.0",
+      "six": "1.16.0",
+      "segmentation-models-pytorch": "0.2.0",
+      "tqdm": "4.70.1"
+    },
+    "environment_snapshot_path": "/mnt/sda/zhushihao/LightMatch/outputs/semantic_interface_translation_v1/run_20261208_seed2026/paired_baseline_weight_check/environment_snapshot_v2_before_load.json",
+    "environment_snapshot_sha256": "43ac8f6b96fa58790922300ba073ea2c11c399d97c4709e6d28ab6a00aa22459"
+  },
+  "settings": {
+    "seed": 2026,
+    "device": "cpu",
+    "precision": "float32",
+    "batch": 1,
+    "max_forwards": 2,
+    "single_view": true,
+    "probability_sum_atol": 1e-05
+  },
+  "dataset_root": "/mnt/sda/zhushihao/data/vis_sar/OSDataset2.0",
+  "execution_commit": "dacbe0109c75e9edfde6355c0a6c8d3f78d98710"
+}

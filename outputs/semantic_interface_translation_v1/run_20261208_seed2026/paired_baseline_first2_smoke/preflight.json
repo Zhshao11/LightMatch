@@ -1,0 +1,9 @@
+{
+  "source_ast": "PASS",
+  "frozen_manifest_hash": "PASS",
+  "pair_contract_hash": "PASS",
+  "weight_summary_hash": "PASS",
+  "source_sha256": "796211ef71c5292daef47eeb14d0cc1530f2fd0991897eb407103bb20b50fe93",
+  "real_image_pixel_reads_before_execution": 0,
+  "metadata_only": true
+}

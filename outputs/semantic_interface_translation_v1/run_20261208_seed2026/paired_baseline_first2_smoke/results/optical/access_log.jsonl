@@ -1,0 +1,2 @@
+{"pair_id": "osdataset/256/train/1118", "relative_path": "Patch-level Subset/OSdataset/256/train/opt1118.png", "expected_sha256": "2da722f3ab40a91ecfa8afe1337d0556615cf877c626e3f91a852269cd6241ed", "role": "module_train", "event": "source_file_read_attempt"}
+{"pair_id": "osdataset/256/train/1545", "relative_path": "Patch-level Subset/OSdataset/256/train/opt1545.png", "expected_sha256": "8e4a869a7f4768ae4f6df1a152cf8d889183e602b9443296ef6fe30e0a00f9a4", "role": "module_train", "event": "source_file_read_attempt"}

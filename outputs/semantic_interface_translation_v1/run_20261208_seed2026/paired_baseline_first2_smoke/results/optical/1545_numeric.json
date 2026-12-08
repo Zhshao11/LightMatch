@@ -1,0 +1,129 @@
+{
+  "pair_id": "osdataset/256/train/1545",
+  "index": 1,
+  "native_input": {
+    "native_mode": "L",
+    "native_size_wh": [
+      256,
+      256
+    ],
+    "native_dtype": "uint8",
+    "native_stats": {
+      "min": 1.0,
+      "max": 238.0,
+      "mean": 98.38548278808594,
+      "quantiles_0_25_50_75_100": [
+        1.0,
+        90.0,
+        98.0,
+        103.0,
+        238.0
+      ]
+    },
+    "image_sha256": "8e4a869a7f4768ae4f6df1a152cf8d889183e602b9443296ef6fe30e0a00f9a4",
+    "source_bytes_read": 32770,
+    "source_file_reads": 1,
+    "decoder": "Pillow native L; no color conversion"
+  },
+  "status": "NUMERICAL_INTERFACE_PASS",
+  "tensor_shape": [
+    1,
+    3,
+    256,
+    256
+  ],
+  "tensor_dtype": "torch.float32",
+  "tensor_range": [
+    0.003921568859368563,
+    0.9333333373069763
+  ],
+  "logits_shape": [
+    1,
+    9,
+    256,
+    256
+  ],
+  "logits_stats": {
+    "min": -17.643268585205078,
+    "max": 9.50364875793457,
+    "mean": -3.4314024448394775,
+    "quantiles_0_25_50_75_100": [
+      -17.643268585205078,
+      -6.36802864074707,
+      -3.884555220603943,
+      -0.7108435481786728,
+      9.50364875793457
+    ]
+  },
+  "probability_sum_max_error": 4.172325134277344e-07,
+  "confidence_stats_uncalibrated": {
+    "min": 0.24812790751457214,
+    "max": 0.9999983310699463,
+    "mean": 0.8588094711303711,
+    "quantiles_0_25_50_75_100": [
+      0.24812790751457214,
+      0.7498040050268173,
+      0.9606426954269409,
+      0.9979722797870636,
+      0.9999983310699463
+    ]
+  },
+  "entropy_stats": {
+    "min": 2.6773825084092095e-05,
+    "max": 1.7631011009216309,
+    "mean": 0.374877393245697,
+    "quantiles_0_25_50_75_100": [
+      2.6773825084092095e-05,
+      0.016257003415375948,
+      0.19549931585788727,
+      0.7153179347515106,
+      1.7631011009216309
+    ]
+  },
+  "class_pixel_counts": [
+    0,
+    370,
+    27474,
+    3946,
+    5522,
+    334,
+    24314,
+    0,
+    3576
+  ],
+  "class_pixel_fractions": [
+    0.0,
+    0.005645751953125,
+    0.419219970703125,
+    0.060211181640625,
+    0.084259033203125,
+    0.005096435546875,
+    0.371002197265625,
+    0.0,
+    0.0545654296875
+  ],
+  "invalid_fraction": 0.0,
+  "valid_pixels": 65536,
+  "predicted_raw_class_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8
+  ],
+  "predicted_landcover_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8
+  ],
+  "elapsed_forward_s_not_benchmark": 0.24712066806387156,
+  "all_input_output_finite": true,
+  "state_and_rng_unchanged": true,
+  "output_coordinates": "native256 integer pixel centers (x=col,y=row), identity mapping"
+}

@@ -1,0 +1,190 @@
+{
+  "schema": "paired_first2_manifest.v1",
+  "scope": "small public code/numerics/hash metadata; private PNG identity in separate manifest",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 101,
+      "sha256": "4cac868121988be39ad128e759de89ca98eaf3566310bac092bdadf64ca13b58"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 7233,
+      "sha256": "3859ba3a44fc45c9c69441e183640825923daa8731cafa0104e85e6f019f8a62"
+    },
+    {
+      "path": "REPRODUCE_zh.md",
+      "bytes": 2808,
+      "sha256": "d06be520d626f7452f2239f4d77821064e2ad5d145da49e108fa0fdc11459e26"
+    },
+    {
+      "path": "REVIEW.md",
+      "bytes": 1165,
+      "sha256": "7141acfc316e2c0127b318f8a01cf495e322e672aaff2d4f47c82be89d57228e"
+    },
+    {
+      "path": "REVIEW_DECISION.json",
+      "bytes": 1281,
+      "sha256": "475073bb0834637d297641639f04b890397b59175aa78be11fa4062935acf06d"
+    },
+    {
+      "path": "console.log",
+      "bytes": 1318,
+      "sha256": "8515c8ccdc83f1178c2c3a68c2eae16d97d2a5ac310662c68c84eb5e65f0c55e"
+    },
+    {
+      "path": "delivery_verification.json",
+      "bytes": 2380,
+      "sha256": "dd9f54101a17db22ff7bc3492baa5f6cfd1404e955bd63fccd31f73bf8f6b29a"
+    },
+    {
+      "path": "per_image_numeric.csv",
+      "bytes": 1125,
+      "sha256": "398c35f7888bd0c416bf55b315bf7579cf5cdd355705cc2d7f4eff8c84388587"
+    },
+    {
+      "path": "preflight.json",
+      "bytes": 286,
+      "sha256": "f0f211470cff6430fd9e77b1abb9cf455be37ae19568b138d67be5eb09d2ddeb"
+    },
+    {
+      "path": "private_artifacts_manifest.json",
+      "bytes": 2773,
+      "sha256": "7e76794487d1bfda1826deba47f84b1c4ebb2499ea6b58715a497f7db27f1057"
+    },
+    {
+      "path": "results/executed_plan.json",
+      "bytes": 6181,
+      "sha256": "0ac237992d942b7abff5404699fd4084cc4978f6c26659a9cb3ad2171a2f3bf1"
+    },
+    {
+      "path": "results/optical/1118_numeric.json",
+      "bytes": 2466,
+      "sha256": "ed9357bb261e1499a38af12bfbb847f56765fc28591071e4db19c3e54529c8f9"
+    },
+    {
+      "path": "results/optical/1545_numeric.json",
+      "bytes": 2575,
+      "sha256": "0776b019dd7b212734543593e50960f8d42872a978fc5a76187588231ac06e88"
+    },
+    {
+      "path": "results/optical/access_log.jsonl",
+      "bytes": 518,
+      "sha256": "e3882d1fa89b0f5a95ed4cb67cffa2cf761d51b3ee1a91f8fabfd8dbb3a4b111"
+    },
+    {
+      "path": "results/optical/rng_after.json",
+      "bytes": 245,
+      "sha256": "54cc02db7fb05617d9833b410fb4bcc5116a967e78d0fb62759472dbc5507007"
+    },
+    {
+      "path": "results/optical/rng_before.json",
+      "bytes": 245,
+      "sha256": "54cc02db7fb05617d9833b410fb4bcc5116a967e78d0fb62759472dbc5507007"
+    },
+    {
+      "path": "results/optical/state_after.json",
+      "bytes": 294627,
+      "sha256": "b75f1f0f78c3f50d70996d92778e7ef8ed7a992dcc86a6817d4c8feada929cc7"
+    },
+    {
+      "path": "results/optical/state_before.json",
+      "bytes": 294627,
+      "sha256": "b75f1f0f78c3f50d70996d92778e7ef8ed7a992dcc86a6817d4c8feada929cc7"
+    },
+    {
+      "path": "results/optical/worker_result.json",
+      "bytes": 8144,
+      "sha256": "3aa33e1900b9322c2b3cc0ac7545d6cff23b2c03cb59915fb89240dfca4ac2bb"
+    },
+    {
+      "path": "results/optical_stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "results/optical_stdout.txt",
+      "bytes": 470,
+      "sha256": "2dd063617f6efba5f1aa09e58ecb857e7942efa95ccb253690bc5601894c9d23"
+    },
+    {
+      "path": "results/optical_worker_inputs.json",
+      "bytes": 2199,
+      "sha256": "d5cffd4598a0fc3e9913262f61ffc4b7a1e1981a05a34889e6784649af2ae3bf"
+    },
+    {
+      "path": "results/sar/1118_numeric.json",
+      "bytes": 2475,
+      "sha256": "1b3e1fa70e8623a99f49ad2cd5870ea3c4ee9fed1f7d94254018eb54f9d35e46"
+    },
+    {
+      "path": "results/sar/1545_numeric.json",
+      "bytes": 2495,
+      "sha256": "f9f6ff5df62f8b29f579d8e24932050499d89b7459998408425afd794bb2ccda"
+    },
+    {
+      "path": "results/sar/access_log.jsonl",
+      "bytes": 518,
+      "sha256": "6cf6d6e64217a5b45274ad02baf6782b009efd332a765f348c99c8e010581297"
+    },
+    {
+      "path": "results/sar/rng_after.json",
+      "bytes": 245,
+      "sha256": "d01d291ce035c7fbe1c8979a23ec439e5dde2d87ac41120c2162ab67621a3035"
+    },
+    {
+      "path": "results/sar/rng_before.json",
+      "bytes": 245,
+      "sha256": "d01d291ce035c7fbe1c8979a23ec439e5dde2d87ac41120c2162ab67621a3035"
+    },
+    {
+      "path": "results/sar/state_after.json",
+      "bytes": 294627,
+      "sha256": "e84fdf880de124ae8106bd605c426206f39d4ce1b4007b50497a8b9b8c83dc76"
+    },
+    {
+      "path": "results/sar/state_before.json",
+      "bytes": 294627,
+      "sha256": "e84fdf880de124ae8106bd605c426206f39d4ce1b4007b50497a8b9b8c83dc76"
+    },
+    {
+      "path": "results/sar/worker_result.json",
+      "bytes": 8070,
+      "sha256": "525d8012de371d2a4c11e4ebdc490800a095ad03c899994772b01433ad5748ff"
+    },
+    {
+      "path": "results/sar_stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "results/sar_stdout.txt",
+      "bytes": 466,
+      "sha256": "9067a8daee4c00a9f0acc124d133e188b4a59c49460a660a74fa1176984c986a"
+    },
+    {
+      "path": "results/sar_worker_inputs.json",
+      "bytes": 2187,
+      "sha256": "cee7639b72d9d10150c2bbccde7b08e10906f416c3c150f9f5bb1d1665efcb67"
+    },
+    {
+      "path": "results/summary.json",
+      "bytes": 1318,
+      "sha256": "8515c8ccdc83f1178c2c3a68c2eae16d97d2a5ac310662c68c84eb5e65f0c55e"
+    },
+    {
+      "path": "run_plan.json",
+      "bytes": 6094,
+      "sha256": "4a6de570d8d46fa74df0ace51d63863d0dd83882487b6fdf0a221fec46f153c6"
+    },
+    {
+      "path": "smoke_first2.py",
+      "bytes": 19042,
+      "sha256": "796211ef71c5292daef47eeb14d0cc1530f2fd0991897eb407103bb20b50fe93"
+    }
+  ],
+  "self_included": false,
+  "private_pngs_not_in_git": 13,
+  "execution_commit": "dacbe0109c75e9edfde6355c0a6c8d3f78d98710",
+  "delivery_commit": "Git branch HEAD after delivery; no self-reference"
+}

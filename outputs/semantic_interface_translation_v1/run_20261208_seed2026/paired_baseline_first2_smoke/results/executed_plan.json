@@ -1,0 +1,128 @@
+{
+  "schema": "paired_baseline_first2_smoke_plan.v1",
+  "authorization": "User: \u53ef\u4ee5\u8fdb\u884c\u4e0b\u4e00\u6b65, after strict-loading report naming fixed first2 zero-update smoke",
+  "start_commit": "7ff73fbc4aeb1bbd5ed97b38b13f837840496411",
+  "execution_commit_binding": "CLI commit stored in executed_plan and each worker result; source committed before pixels",
+  "dataset_root": "/mnt/sda/zhushihao/data/vis_sar/OSDataset2.0",
+  "sample_manifest_path": "/mnt/sda/zhushihao/LightMatch/outputs/semantic_interface_translation_v1/run_20261208_seed2026/sample_manifest.json",
+  "sample_manifest_sha256": "f2247fe7150050dc08dc97f0e339d3f226cb849c225405e558cf9ff6469330e9",
+  "pair_contract_path": "/mnt/sda/zhushihao/LightMatch/outputs/semantic_interface_translation_v1/run_20261208_seed2026/paired_baseline_teacher_gate/pair_contract.json",
+  "pair_contract_sha256": "dd56f886281dbab8c8ae3efe92795c763f07c1142db6dfaf2d1e2cc86c2422cc",
+  "weight_summary_path": "/mnt/sda/zhushihao/LightMatch/outputs/semantic_interface_translation_v1/run_20261208_seed2026/paired_baseline_weight_check/summary.json",
+  "weight_summary_sha256": "9c28768766afbb9ad13dd9ea81c04dc55aee0b66e67474baf157c2a7f68c9699",
+  "runtime": {
+    "packages": {
+      "timm": "0.4.12",
+      "torch": "1.10.2+cpu",
+      "pip": "23.0.1",
+      "torchvision": "0.11.3+cpu",
+      "typing_extensions": "4.13.2",
+      "efficientnet-pytorch": "0.6.3",
+      "pillow": "10.4.0",
+      "pretrainedmodels": "0.7.4",
+      "setuptools": "56.0.0",
+      "numpy": "1.23.4",
+      "munch": "4.0.0",
+      "six": "1.16.0",
+      "segmentation-models-pytorch": "0.2.0",
+      "tqdm": "4.70.1"
+    },
+    "environment_snapshot_path": "/mnt/sda/zhushihao/LightMatch/outputs/semantic_interface_translation_v1/run_20261208_seed2026/paired_baseline_weight_check/environment_snapshot_v2_before_load.json",
+    "environment_snapshot_sha256": "43ac8f6b96fa58790922300ba073ea2c11c399d97c4709e6d28ab6a00aa22459"
+  },
+  "settings": {
+    "seed": 2026,
+    "device": "cpu",
+    "precision": "float32",
+    "batch": 1,
+    "max_forwards": 2,
+    "single_view": true,
+    "probability_sum_atol": 1e-05
+  },
+  "teachers": {
+    "sar": {
+      "raw_checkpoint_path": "/mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/weights/SAR_Pesudo_u-efficientnet-b4_s0_CELoss.pth",
+      "raw_checkpoint_sha256": "c772452dfd4c1411a47b308fa654a2a49b058d79f62abd7206a2639886d7ebaa",
+      "neutral_path": "/mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/sar_tensors.npz",
+      "inspection_path": "/mnt/sda/zhushihao/LightMatch/outputs/semantic_interface_translation_v1/run_20261208_seed2026/paired_baseline_weight_check/sar_inspection_v2.json"
+    },
+    "optical": {
+      "raw_checkpoint_path": "/mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/weights/u-efficientnet-b4_s0_CELoss_pretrained.pth",
+      "raw_checkpoint_sha256": "a10b97b4b0caeed02aa292e822e702d21f9b99aa0a3d1d759dba57e93cf5f3ea",
+      "neutral_path": "/mnt/sda/zhushihao/LightMatch/.local/paired_baseline_weight_check_v1/optical_tensors.npz",
+      "inspection_path": "/mnt/sda/zhushihao/LightMatch/outputs/semantic_interface_translation_v1/run_20261208_seed2026/paired_baseline_weight_check/optical_inspection_v2.json"
+    }
+  },
+  "sample_ids": [
+    "osdataset/256/train/1118",
+    "osdataset/256/train/1545"
+  ],
+  "access_budget": {
+    "unique_training_pairs": 2,
+    "unique_images": 4,
+    "pixel_decode_attempts_max": 4,
+    "real_single_view_forward_attempts_max": 4,
+    "warmup": 0,
+    "synthetic_forwards": 0,
+    "repeat_or_retry": false,
+    "remaining28": 0,
+    "validation_test": 0
+  },
+  "preprocess": {
+    "native": "PNG L uint8 256x256 required, no silent color conversion",
+    "decode_adapter": "Pillow native decode instead of rasterio; no GeoTIFF or RGB ordering needed for frozen L images",
+    "sar": "[1,1,256,256] float32 /255",
+    "optical": "repeat native L to 3 identical planes -> [1,3,256,256] float32 /255",
+    "optical_status": "UNVALIDATED_GRAY_INPUT",
+    "resize_crop_pad": null,
+    "extra_intensity_or_mean_std_normalization": null,
+    "coordinate_maps": "identity matrices for both unaugmented native256",
+    "TTA": false,
+    "difference_from_official": "single-view interface smoke, no official four-flip ensemble; not an official-accuracy reproduction"
+  },
+  "outputs": {
+    "logits_shape": [
+      1,
+      9,
+      256,
+      256
+    ],
+    "argmax": "all9 channels including0",
+    "class0_semantic_valid": false,
+    "confidence_threshold": null,
+    "persist": [
+      "numeric input/output summaries and fractions",
+      "raw uint8 class-ID PNG",
+      "semantic valid-mask PNG",
+      "native/labels/overlay visualization",
+      "all state/BN buffers and RNG hashes before/after"
+    ],
+    "no_features_or_full_probability_export": true
+  },
+  "state_policy": {
+    "eval": true,
+    "requires_grad": false,
+    "torch_context": "inference_mode",
+    "all_parameters_and_persistent_buffers": "826 state hashes before and after every forward",
+    "all_named_buffers_including_nonpersistent": "compare full named_buffers",
+    "rng": "python,numpy,torch CPU unchanged for all forwards",
+    "optimizer_backward_TTAadapt": false,
+    "extra_model_downloads": false
+  },
+  "stop_conditions": [
+    "input/weight/environment/source identity drift",
+    "outside first2 or cross-side path",
+    "mode/dtype/shape or coordinate contract mismatch",
+    "nonfinite input/logits/probabilities",
+    "sum-prob error >1e-5",
+    "any model parameter/buffer/BN/RNG change",
+    "exact single class all65536pixels, including allbackground",
+    "process/model/runtime failure; no fallback teacher or configuration"
+  ],
+  "protected_historical_status": "BLOCKED_TEACHER unchanged; smoke passing is not semantic validation",
+  "no_correction_or_registration_metrics": true,
+  "no_new_downloads_or_dependencies": true,
+  "source_sha256": "796211ef71c5292daef47eeb14d0cc1530f2fd0991897eb407103bb20b50fe93",
+  "storage_preflight": "server free1.9TiB; small artifacts only, no new datasets or weights",
+  "execution_commit": "dacbe0109c75e9edfde6355c0a6c8d3f78d98710"
+}

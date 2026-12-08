@@ -1,0 +1,31 @@
+{
+  "side": "sar",
+  "status": "FIRST2_NUMERICAL_INTERFACE_PASS",
+  "counters": {
+    "source_read_attempts": 2,
+    "pixel_decode_attempts": 2,
+    "pixel_decodes_succeeded": 2,
+    "teacher_forward_attempts": 2,
+    "teacher_forwards_completed": 2,
+    "backward_calls": 0,
+    "optimizer_steps": 0
+  },
+  "error": null,
+  "classes": [
+    [
+      2,
+      3,
+      4,
+      5,
+      8
+    ],
+    [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8
+    ]
+  ]
+}

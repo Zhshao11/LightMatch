@@ -1,0 +1,58 @@
+{
+  "schema": "paired_first2_delivery_verification.v1",
+  "checks": "PASS",
+  "actual_source_image_access_log_events": 4,
+  "unique_original_files": 4,
+  "unique_train_pairs": 2,
+  "all_access_within_exact_first2_and_own_side": true,
+  "all826_state_tensors_equal_original_checkpoint_and_before_after": true,
+  "all318_buffers_and_rng_unchanged": true,
+  "all_input_output_finite": true,
+  "probability_sum_atol": 1e-05,
+  "actual_max_probability_sum_error": 4.172325134277344e-07,
+  "private_pngs_excluded_from_git": 13,
+  "protected_historical_sha256": {
+    "sample_manifest.json": "f2247fe7150050dc08dc97f0e339d3f226cb849c225405e558cf9ff6469330e9",
+    "status.json": "2ec5323e2eeb09f60dcef7f725f4d79d9fba52ff18657f42e803ed778c1bcc9d",
+    "config.yaml": "627efbc2a660f8170d27b6ee189f6d6c9397c8723cc678238b1590c8c5ad7a4f",
+    "coordinate_audit.md": "80745221b6fbfe52e943bddac3571f3154bd1f0bb4885c4e85a26081c2661e39",
+    "REPORT.md": "a6a5f2d7b3cfde43107c112497aa75b136a40ff8f0b8c3285fb0e0a843218a65",
+    "manifest.json": "5accb55b8090f7bcddea56068e6e939cdf857554d2a9a350f5a9a2ee885bab33",
+    "paired_baseline_weight_check/manifest.json": "80d157d8c69a7f92fae6cfde05d903404172f4bb0f13d12e3ac15c486af03334",
+    "paired_baseline_teacher_gate/manifest.json": "e8f1536ca81a6225590a6696745efb652cc7f9aeaa9c0f247b63ebdd3b77e3a4",
+    "teacher_adaptation_review/optical_png_headers_unbuffered.json": "cd091ef0bf94a92ee581a0543ad5f66cb8f35c91038faa12a85f0e0afc01a711"
+  },
+  "per_forward": [
+    {
+      "side": "sar",
+      "pair_id": "osdataset/256/train/1118",
+      "state_and_rng_unchanged": true,
+      "sum_classes": 65536,
+      "input_sha_matches": true
+    },
+    {
+      "side": "sar",
+      "pair_id": "osdataset/256/train/1545",
+      "state_and_rng_unchanged": true,
+      "sum_classes": 65536,
+      "input_sha_matches": true
+    },
+    {
+      "side": "optical",
+      "pair_id": "osdataset/256/train/1118",
+      "state_and_rng_unchanged": true,
+      "sum_classes": 65536,
+      "input_sha_matches": true
+    },
+    {
+      "side": "optical",
+      "pair_id": "osdataset/256/train/1545",
+      "state_and_rng_unchanged": true,
+      "sum_classes": 65536,
+      "input_sha_matches": true
+    }
+  ],
+  "no_new_tests_or_rerun": true,
+  "source_execution_commit": "dacbe0109c75e9edfde6355c0a6c8d3f78d98710",
+  "main_model_and_experiment_algorithm_unchanged": true
+}
