@@ -1,0 +1,61 @@
+{
+  "provenance": "user-supplied implementation summary, preserved as historical claim; not independently reproduced this task",
+  "old_gpu": "RTX5090 CUDA_VISIBLE_DEVICES=4",
+  "historical_config": "uncommitted source now snapshot d787a0f",
+  "old_measurement": "diagnostics=True pipeline, random initialized models; raw repeating samples/commit not provided",
+  "rows": [
+    {
+      "variant": "foundation_v0",
+      "hw": 256,
+      "params_M": 0.0874,
+      "coarse_matrix": [
+        1024,
+        1024
+      ],
+      "coarse_ms": 2.251,
+      "peak_memory_reported_MB": 92.15,
+      "total_ms": 20.84
+    },
+    {
+      "variant": "prototrim_v1",
+      "hw": 256,
+      "params_M": 0.1431,
+      "coarse_matrix": [
+        320,
+        320
+      ],
+      "coarse_ms": 2.059,
+      "peak_memory_reported_MB": 24.48,
+      "total_ms": 31.641
+    },
+    {
+      "variant": "foundation_v0",
+      "hw": 512,
+      "params_M": 0.0874,
+      "coarse_matrix": [
+        4096,
+        4096
+      ],
+      "coarse_ms": 5.321,
+      "peak_memory_reported_MB": 1165.82,
+      "total_ms": 18.442
+    },
+    {
+      "variant": "prototrim_v1",
+      "hw": 512,
+      "params_M": 0.1431,
+      "coarse_matrix": [
+        1280,
+        1280
+      ],
+      "coarse_ms": 2.849,
+      "peak_memory_reported_MB": 161.36,
+      "total_ms": 26.561
+    }
+  ],
+  "comparison_to_new_cpu_results": "not pooled or directly compared, different device/protocol",
+  "earlier_test_claim": {
+    "uncapped_unittest": "77 OK claimed by user; not rerun wholesale",
+    "capped_historical_files": "77 tests, errors3; preserved current files with identity removed by previous rerun, not overwritten in this task"
+  }
+}
