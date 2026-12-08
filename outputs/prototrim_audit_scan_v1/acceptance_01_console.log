@@ -1,0 +1,30 @@
+/mnt/sda/zhushihao/LightMatch/.local/prototrim_audit_scan_v1/worktree/tests/test_prototrim_audit.py:94: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  l=matchability_supervision_loss(aux,torch.eye(3),zero,zero,self.cfg['supervision']);self.assertEqual(float(l),0.)
+REGULARIZATION_FIXTURE [0.0, 0.0, 1.3862528800964355]
+COARSE_ONLY_PREDICTOR_GRAD_L1 0.4000147581100464
+test_01_zero_teacher_params_and_roundtrip (test_prototrim.ProtoTrimTests) ... ok
+test_02_rep_direction_stem_fusion_equivalence (test_prototrim.ProtoTrimTests) ... ok
+test_03_odd_sizes_partial_and_all_invalid (test_prototrim.ProtoTrimTests) ... ok
+test_04_prototype_anti_collapse_and_gradient_flow (test_prototrim.ProtoTrimTests) ... ok
+test_05_batched_forward_and_eval_adapter (test_prototrim.ProtoTrimTests) ... ok
+test_01_assignment_axis_and_weighted_aggregation (test_prototrim_audit.ProtoTrimAudit) ... ok
+test_02_regularization_monopoly_balanced_and_uniform (test_prototrim_audit.ProtoTrimAudit) ... ok
+test_03_stable_ties_and_centroid_in_hole (test_prototrim_audit.ProtoTrimAudit) ... ok
+test_04_background_reaches_matching_and_fine (test_prototrim_audit.ProtoTrimAudit) ... ok
+test_05_continuous_coordinates_support_and_gt_labels (test_prototrim_audit.ProtoTrimAudit) ... ok
+test_06_matchability_gradient_after_normalization_and_cancellation_control (test_prototrim_audit.ProtoTrimAudit) ... ok
+test_07_missing_teacher_fail_closed_disabled_no_teacher_calls (test_prototrim_audit.ProtoTrimAudit) ... ok
+test_08_all_empty_and_supervision_support (test_prototrim_audit.ProtoTrimAudit) ... ok
+test_09_batched_eval_isolation_B1_B2_B4 (test_prototrim_audit.ProtoTrimAudit) ... ok
+test_10_scan_matches_serial_reference (test_prototrim_audit.ProtoTrimAudit) ... ok
+test_11_dino_coordinate_and_default_non_square_strict_load (test_prototrim_audit.ProtoTrimAudit) ... ok
+test_12_distill_bilinear_projection_and_semantic_only_direct_grad (test_prototrim_audit.ProtoTrimAudit) ... ok
+test_13_no_scan_exact_configuration_difference (test_prototrim_audit.ProtoTrimAudit) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 10.392s
+
+OK
+
+{"tests": 18, "failures": 0, "errors": 0, "skipped": 0, "elapsed_s": 10.392650348017924, "optimizer_attempts": 0, "real_image_access_attempts": 0, "device": "CPU", "test_pattern": "test_prototrim*.py", "source_commit": "2ed7144ec364b69ea4080677d51b2a735f18d793"}

@@ -1,0 +1,30 @@
+{
+  "model_computation_commit": "2ed7144ec364b69ea4080677d51b2a735f18d793",
+  "initial_perf_commit": "2ed7144ec364b69ea4080677d51b2a735f18d793",
+  "resume_measurement_control_commit": "c6d533f107e383bf433acd875e58db42634b27a7",
+  "complete_index_records": 24,
+  "timed_records": 20,
+  "fusion_skips": 4,
+  "original_failure_retained": true,
+  "completed_initial_records_reused_without_rerun": 10,
+  "only_incomplete_jobs_continued": true,
+  "tolerances_not_relaxed": true,
+  "model_loss_config_source_unchanged_across_control_resume": true,
+  "code_hashes": {
+    "src/lightmatch/models/context/proto_trim.py": "6eae83c93c6ead8e46fea4d7c5b5a1811a6cf287dce71dc9dbd23fd7f08895d5",
+    "src/lightmatch/models/semantic/distill.py": "a2d863dd7f22b4c71a227f5e5e83b8a3f1794f07f60b13365e1b13f200ad365a",
+    "src/lightmatch/losses/proto_losses.py": "d574f6abdbd6ec37da79877d3e336c4db2f1f47d5432d1bdc5871e47c93c1321",
+    "src/lightmatch/losses/supervision.py": "73937a48922c50457bff8fabfccce81e8e0348721c04571e98b6435c46342160",
+    "src/lightmatch/models/matcher.py": "0ac127f3daa821aeecdf808bd9df7f928fb72a479bde7a85873ac87a788139b9",
+    "src/lightmatch/models/coarse/global_match.py": "2804ba296c44895dcafd4d218654ecc6d2c4485d0f79b0fe49202282a8ec29f2",
+    "src/lightmatch/models/fine/local.py": "da4d677628b25aaf8a8af93a7ead195f1c86c7e10fb05b497526ab17e79864e8",
+    "configs/prototrim_v1.json": "c5251c3bfc02d898c02ab0c753c59dc7ef682f9b11cc15fb34eab971dec5e69d",
+    "configs/prototrim_v1_no_scan.json": "a552ae99aa57200a25f5b9e1335b006ddcd6d06d465962056f2d94f1491fa1ff"
+  },
+  "v0_original_seed": 20261204,
+  "v1_seed": 2026,
+  "seed_note": "v0 retained its original config/setup seed; v1 scan pair shares exact surviving weights",
+  "GPU_performance_not_run": true,
+  "no_real_images": true,
+  "optimizer_updates": 0
+}

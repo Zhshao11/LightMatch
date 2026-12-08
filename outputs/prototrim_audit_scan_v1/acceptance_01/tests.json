@@ -1,0 +1,12 @@
+{
+  "tests": 18,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "elapsed_s": 10.392650348017924,
+  "optimizer_attempts": 0,
+  "real_image_access_attempts": 0,
+  "device": "CPU",
+  "test_pattern": "test_prototrim*.py",
+  "source_commit": "2ed7144ec364b69ea4080677d51b2a735f18d793"
+}

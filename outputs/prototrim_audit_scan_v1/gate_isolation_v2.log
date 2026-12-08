@@ -1,0 +1,8 @@
+test_06_matchability_gradient_after_normalization_and_cancellation_control (test_prototrim_audit.ProtoTrimAudit) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.575s
+
+OK
+COARSE_ONLY_PREDICTOR_GRAD_L1 0.4000147581100464
+KEEP_GATE_ONLY_ROUTE_GRAD_L1 0.04985758662223816

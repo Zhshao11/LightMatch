@@ -1,0 +1,19 @@
+{
+  "checks": "PASS",
+  "unique_targeted_tests": 18,
+  "strengthened_existing_case_executions": 2,
+  "optimizer_steps": 0,
+  "real_image_reads": 0,
+  "source_hashes_match_execution_commit": true,
+  "v0_state_output_loss_gradient_exact": true,
+  "only_scan_config_diff": true,
+  "ablation_shared_surviving_states_exact": true,
+  "all_same_size_inputs_have_same_hash": true,
+  "same_model_state_hash_across_blocks_and_fusion_builds": true,
+  "timed_raw_record_n": 100,
+  "timed_record_count": 20,
+  "failed_fusion_records_excluded": 4,
+  "public_process_path_redaction": true,
+  "original_worktree_unchanged": true,
+  "GPU_contexts": 0
+}

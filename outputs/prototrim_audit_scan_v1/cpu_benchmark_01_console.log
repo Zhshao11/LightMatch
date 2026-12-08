@@ -1,0 +1,16 @@
+COMPLETED v0_256_unfused_round0.json
+COMPLETED v1_on_256_unfused_round0.json
+COMPLETED v1_off_256_unfused_round0.json
+COMPLETED v0_256_fused_round0.json
+COMPLETED v1_on_256_fused_round0.json
+COMPLETED v1_off_256_fused_round0.json
+COMPLETED v0_512_unfused_round0.json
+COMPLETED v1_on_512_unfused_round0.json
+COMPLETED v1_off_512_unfused_round0.json
+COMPLETED v0_512_fused_round0.json
+Traceback (most recent call last):
+  File "/mnt/sda/zhushihao/LightMatch/.local/prototrim_audit_scan_v1/worktree/scripts/profile_prototrim_audit.py", line 123, in <module>
+    a=p.parse_args();(run if a.command=='run'else worker)(a)
+  File "/mnt/sda/zhushihao/LightMatch/.local/prototrim_audit_scan_v1/worktree/scripts/profile_prototrim_audit.py", line 116, in run
+    if p.returncode:raise RuntimeError('Benchmark worker failed: '+str(target))
+RuntimeError: Benchmark worker failed: outputs/prototrim_audit_scan_v1/cpu_benchmark_01/v1_on_512_fused_round0.json

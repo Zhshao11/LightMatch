@@ -1,0 +1,14 @@
+{
+  "kind": "diagnostic following frozen raw-index fusion-gate failure; not a changed pass rule",
+  "model_source_commit": "2ed7144ec364b69ea4080677d51b2a735f18d793",
+  "raw_index_coarse_max_error": 2.2391138076782227,
+  "coarse_max_error_after_anchor_identity_permutation": 7.152557373046875e-06,
+  "raw_candidate_ids_equal": true,
+  "source_coordinate_max_error": 0.0,
+  "target_coordinate_max_error": 3.0517578125e-05,
+  "confidence_max_error": 9.094947017729282e-13,
+  "real_images": 0,
+  "optimizer_steps": 0,
+  "included_in_timing": false,
+  "original_failure_kept": true
+}

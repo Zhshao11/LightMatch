@@ -1,0 +1,21 @@
+{
+  "kind": "existing official DINOv2 ViT-S/14 backbone, synthetic input only",
+  "path": "/mnt/sda/zhushihao/Semantically-guided-disambiguation-matching/external/semantic_teacher_v1/dinov2_vits14_pretrain.pth",
+  "bytes": 88283115,
+  "sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+  "checkpoint_newly_downloaded": false,
+  "teacher_is_landcover_segmentation": false,
+  "synthetic_test_resize_hw": [
+    [
+      252,
+      252
+    ],
+    [
+      252,
+      280
+    ]
+  ],
+  "strict_loading": true,
+  "only_omitted_unused_key": "mask_token",
+  "real_images": 0
+}

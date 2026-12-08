@@ -1,0 +1,23 @@
+{
+  "CPU_correctness_passed": true,
+  "unique_targeted_tests": 18,
+  "stronger_existing_fixture_executions": 2,
+  "v0_bitwise_regression": true,
+  "scan_ablation_single_change_verified": true,
+  "GPU_acceptance_completed": false,
+  "GPU_reason": "all8 devices have other compute processes",
+  "immediate_real_training_ready": false,
+  "research_hypotheses_need_not_be_proven_before_small_scale_research": true,
+  "next_step": "fixed-version GPU FP32 synthetic forward/backward/state/memory acceptance when free, then separately budgeted/authorized small real training",
+  "real_training_authorized": false,
+  "model_source_commit": "2ed7144ec364b69ea4080677d51b2a735f18d793",
+  "benchmark_control_resume_commit": "c6d533f107e383bf433acd875e58db42634b27a7",
+  "actual_counts": {
+    "real_images": 0,
+    "validation_test_access": 0,
+    "optimizer_steps": 0,
+    "GPU_contexts": 0,
+    "weight_dataset_downloads": 0,
+    "dependency_installs": 0
+  }
+}

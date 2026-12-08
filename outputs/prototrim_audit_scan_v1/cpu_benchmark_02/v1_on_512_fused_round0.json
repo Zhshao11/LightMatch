@@ -1,0 +1,27 @@
+{
+  "status": "FUSION_NOT_EQUIVALENT_NOT_TIMED",
+  "variant": "v1_on",
+  "size": 512,
+  "fused": true,
+  "round": 0,
+  "order": "v0,v1_on,v1_off",
+  "source_commit": "c6d533f107e383bf433acd875e58db42634b27a7",
+  "input_sha256": "45f55bc166c1f495a50a72d93bff782454e55bdc28c5ed613721959eb043168b",
+  "unfused_state_sha256": "3e0bdccae040814f82ec7d30fe2c779fb2fdb7483c3f948fb13f40a3b7d09f00",
+  "fusion_equivalence": {
+    "coarse_logit_max_error": 2.2391138076782227,
+    "candidate_ids_equal": true,
+    "error": "Tensor-likes are not close!\n\nMismatched elements: 5114 / 1638400 (0.3%)\nGreatest absolute difference: 2.2391138076782227 at index (289, 614) (up to 5e-05 allowed)\nGreatest relative difference: 0.43608343601226807 at index (622, 614) (up to 5e-05 allowed)",
+    "backbone_coarse_max_errors": {
+      "optical": 2.384185791015625e-07,
+      "sar": 4.3958425521850586e-07
+    },
+    "keep_order_coordinate_mismatches_side0": 0,
+    "keep_membership_symmetric_difference_side0": 0,
+    "keep_order_coordinate_mismatches_side1": 4,
+    "keep_membership_symmetric_difference_side1": 0
+  },
+  "real_image_reads": 0,
+  "optimizer_steps": 0,
+  "tolerance_unchanged": true
+}

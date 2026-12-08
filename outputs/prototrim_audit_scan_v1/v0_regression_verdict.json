@@ -1,0 +1,7 @@
+{
+  "all_state_output_loss_gradient_hashes_exact": true,
+  "original_commit": "c68a3011a74978cba5d70475392f03d7fdb83ba7",
+  "corrected_commit": "2ed7144ec364b69ea4080677d51b2a735f18d793",
+  "optimizer_steps": 0,
+  "image_reads": 0
+}

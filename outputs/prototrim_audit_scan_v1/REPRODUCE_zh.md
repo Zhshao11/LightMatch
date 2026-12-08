@@ -46,7 +46,7 @@ v1_on的合成初始化seed2026；v1_off复制全部存活参数与buffer，严�
 
 第一顺序块v0→v1_on→v1_off，第二块v1_off→v1_on→v0。每条路径独立预热10次、测100次：纯前向diagnostics=False且无hooks；诊断路径另开diagnostics=True并装分项wall-time hooks，保存总context、projection、scan、compression、routing、coarse和fine分项。分项有包含关系，不能把context总量再加上内部子项当总延迟；未归属的支持核验/张量整理在context总量里，但不在compressor模块hook里。CPU不使用CUDA同步；GPU旧profile与本轮分开，不合并成绩。
 
-固定64窗口fine-only微基准为单独轨道，不向端到端路径强塞候选，也不计入其总延迟；实际pipeline候选/窗口数原样记录。融合前后分别测，仅融合现有backbone RepVGG/RepDirection分支；eval合成coarse logits按5e-5容差、candidate IDs严格相同、精细坐标/置信度按1e-4容差验收。融合后参数共享形式改变，应分别报告参数量；不把融合后的模型直接拿去恢复训练。
+固定64窗口fine-only微基准为单独轨道，不向端到端路径强塞候选，也不计入其总延迟；实际pipeline候选/细化对数K原样记录；每侧采样K个窗口，两侧合计2K，raw字段refinement_window_counts指每侧窗口数/细化对数。固定64微基准对应两侧合计128窗口。融合前后分别测，仅融合现有backbone RepVGG/RepDirection分支；eval合成coarse logits按5e-5容差、candidate IDs严格相同、精细坐标/置信度按1e-4容差验收。融合后参数共享形式改变，应分别报告参数量；不把融合后的模型直接拿去恢复训练。
 
 内存单位为MiB。CPU原始记录为新worker的ru_maxrss，包含Python/Torch导入、模型、融合等值校验及独立细化微基准的进程高水位，不能冒充GPU allocated/模型独占显存，也不据此评价模块显存下降幅度。GPU全8卡有其他任务，未运行GPU上下文、CUDA峰值显存或GPU速度实验。没有抢占、等待或停止他人任务。
 

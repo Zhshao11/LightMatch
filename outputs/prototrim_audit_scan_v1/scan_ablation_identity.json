@@ -1,0 +1,13 @@
+{
+  "all_surviving_parameters_and_buffers_exact": true,
+  "common_state_keys": 169,
+  "removed_scan_state_keys": 20,
+  "config_difference_only": "context.mamba_layers:1->0",
+  "router_layers_both": 2,
+  "coarse_budget_both": 64,
+  "fine_window_both": 9,
+  "input_generator_independent": true,
+  "model_forwards": 0,
+  "optimizer_steps": 0,
+  "new_random_initialization_for_retained_weights": false
+}

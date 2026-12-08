@@ -11,7 +11,7 @@
 |3. 背景代表是否进入最终匹配和细化？|是。keep与bg拼接后全体进入router→GlobalMatcher；anchor_mask仅记录身份，没有限制候选只能选锚点。bg被选中后按质心在原1/2结构图裁窗口，LocalRefiner源固定/目标期望。|测试04强制一个合法bg代表成为候选，证明实际进入细化并使用其连续质心。它不是仅用于上下文的隐藏摘要。|
 |4. 压缩坐标、有效掩码与GT如何对接？|keep保留stride8原网格坐标；bg为剩余有效token的权重质心。matcher替换coarse_xy/coarse_valid后，以相同坐标做GT投影及6/10px监督，再传fine.sample(stride2)。预测只接收image-valid支持；监督支持独立，仅loss可见。|修复bg质心可能落入支持孔洞：压缩后用image mask核验质心，不用GT支持筛候选。修复新增matchability/distill源/目标监督支持遗漏。测试03/05/08覆盖孔洞、连续坐标和全空。|
 |5. 分数门控经过归一化还有效吗？|纯x乘正标量后立即cosine归一化会抵消，不能把该形式当梯度保证。当前完整路径还有带bias投影、非线性原型路由、加权背景特征/质心，因此实际粗损失到预测头并未完全断开。|测试06的双精度纯标量控制梯度<1e-12；完整v1仅粗损失反传预测头L1≈0.400015，未加入BCE/正则/蒸馏。额外切断背景特征/坐标梯度后，保留token门控梯度L1≈0.049858仍非零。保留门控，不靠一个非零总loss梯度宣称该乘法本身有贡献，也不据fixture推断真实训练充分。|
-|6. 哪些张量仍二次规模？|GlobalMatcher logits/valid/row/col/conf及粗监督cdist均O(N'0*N'1)，并未去掉softmax；matchability监督的未压缩full-grid cdist是O(N0*N1)，正反各一次；蒸馏关系O(M²)，M≤128，学生双线性查找线性于栅格；原型cross-attn O(Kp²)，assignment O(N'Kp)。外置DINO训练教师的自注意力另有O(T²)，不计入推理模型。|256：N1024、N'320，匹配矩阵102400元素；512：N4096、N'1280，1638400元素。未压缩matchability cdist分别1048576/16777216元素。只路由可称O(N'Kp)，整网不能称线性。|
+|6. 哪些张量仍二次规模？|GlobalMatcher logits/valid/row/col/conf及粗监督cdist均O(N'0*N'1)，并未去掉softmax；matchability监督的未压缩full-grid cdist是O(N0*N1)，正反各一次；蒸馏关系O(M²)，M≤128，学生双线性查找线性于栅格；原型cross-attn O(Kp²)，assignment O(N'Kp)。外置DINO训练教师的自注意力另有O(T²)，不计入推理模型。|256：N1024、N'320，匹配矩阵102400元素；512：N4096、N'1280，1638400元素。未压缩matchability cdist分别1048576/16777216元素。v0 CrossContext还另有原分辨率N0×N1的score/prob，v1原型上下文没有这项全图cross-attention。只路由可称O(N'Kp)，整网不能称线性。|
 
 其中bg weights为`(1-m+.05)*remaining_valid`，没有额外特征相似度/同质性判定；“同质背景”是未验证假设，不能据模块名当作成立。bg坐标是特征摘要的代理位置，不保证区域几何可由质心点准确代表。
 

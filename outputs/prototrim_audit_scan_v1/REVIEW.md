@@ -22,7 +22,7 @@
 
 ## 性能记录解读
 
-纯前向关闭diagnostics和hooks，诊断计时为独立pass；内层compression/routing/projection/scan属于context总项，不能相加重算总延迟。候选数可能随模型输出变化，预算保持64；固定64窗口是另外的微基准，不是替换实际pipeline。CPU shared host的测量顺序/噪声在order_summary.csv逐块保留。
+纯前向关闭diagnostics和hooks，诊断计时为独立pass；内层compression/routing/projection/scan属于context总项，不能相加重算总延迟。候选数可能随模型输出变化，预算保持64；细化对数为K、每侧K窗口、两侧共2K窗口；固定64窗口是另外的微基准，不是替换实际pipeline。CPU shared host的测量顺序/噪声在order_summary.csv逐块保留。
 
 融合后的backbone卷积对应不同BN，可能不再共享同一Parameter对象；参数量应按测量状态报告，训练保持原结构，不以融合结果恢复训练。CPU RSS不是GPU显存，未GPU实测不能宣布GPU收益。全部速度数字仅是合成模型性能，没有配准精度或系统吞吐结论。
 

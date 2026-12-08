@@ -1,0 +1,45 @@
+{
+  "jobs": [
+    "/mnt/sda/zhushihao/LightMatch/.local/prototrim_audit_scan_v1/worktree/outputs/prototrim_audit_scan_v1/cpu_benchmark_01/v0_256_unfused_round0.json",
+    "/mnt/sda/zhushihao/LightMatch/.local/prototrim_audit_scan_v1/worktree/outputs/prototrim_audit_scan_v1/cpu_benchmark_01/v1_on_256_unfused_round0.json",
+    "/mnt/sda/zhushihao/LightMatch/.local/prototrim_audit_scan_v1/worktree/outputs/prototrim_audit_scan_v1/cpu_benchmark_01/v1_off_256_unfused_round0.json",
+    "/mnt/sda/zhushihao/LightMatch/.local/prototrim_audit_scan_v1/worktree/outputs/prototrim_audit_scan_v1/cpu_benchmark_01/v0_256_fused_round0.json",
+    "/mnt/sda/zhushihao/LightMatch/.local/prototrim_audit_scan_v1/worktree/outputs/prototrim_audit_scan_v1/cpu_benchmark_01/v1_on_256_fused_round0.json",
+    "/mnt/sda/zhushihao/LightMatch/.local/prototrim_audit_scan_v1/worktree/outputs/prototrim_audit_scan_v1/cpu_benchmark_01/v1_off_256_fused_round0.json",
+    "/mnt/sda/zhushihao/LightMatch/.local/prototrim_audit_scan_v1/worktree/outputs/prototrim_audit_scan_v1/cpu_benchmark_01/v0_512_unfused_round0.json",
+    "/mnt/sda/zhushihao/LightMatch/.local/prototrim_audit_scan_v1/worktree/outputs/prototrim_audit_scan_v1/cpu_benchmark_01/v1_on_512_unfused_round0.json",
+    "/mnt/sda/zhushihao/LightMatch/.local/prototrim_audit_scan_v1/worktree/outputs/prototrim_audit_scan_v1/cpu_benchmark_01/v1_off_512_unfused_round0.json",
+    "/mnt/sda/zhushihao/LightMatch/.local/prototrim_audit_scan_v1/worktree/outputs/prototrim_audit_scan_v1/cpu_benchmark_01/v0_512_fused_round0.json",
+    "/mnt/sda/zhushihao/LightMatch/.local/prototrim_audit_scan_v1/worktree/outputs/prototrim_audit_scan_v1/cpu_benchmark_02/v1_on_512_fused_round0.json",
+    "/mnt/sda/zhushihao/LightMatch/.local/prototrim_audit_scan_v1/worktree/outputs/prototrim_audit_scan_v1/cpu_benchmark_02/v1_off_512_fused_round0.json",
+    "/mnt/sda/zhushihao/LightMatch/.local/prototrim_audit_scan_v1/worktree/outputs/prototrim_audit_scan_v1/cpu_benchmark_02/v1_off_256_unfused_round1.json",
+    "/mnt/sda/zhushihao/LightMatch/.local/prototrim_audit_scan_v1/worktree/outputs/prototrim_audit_scan_v1/cpu_benchmark_02/v1_on_256_unfused_round1.json",
+    "/mnt/sda/zhushihao/LightMatch/.local/prototrim_audit_scan_v1/worktree/outputs/prototrim_audit_scan_v1/cpu_benchmark_02/v0_256_unfused_round1.json",
+    "/mnt/sda/zhushihao/LightMatch/.local/prototrim_audit_scan_v1/worktree/outputs/prototrim_audit_scan_v1/cpu_benchmark_02/v1_off_256_fused_round1.json",
+    "/mnt/sda/zhushihao/LightMatch/.local/prototrim_audit_scan_v1/worktree/outputs/prototrim_audit_scan_v1/cpu_benchmark_02/v1_on_256_fused_round1.json",
+    "/mnt/sda/zhushihao/LightMatch/.local/prototrim_audit_scan_v1/worktree/outputs/prototrim_audit_scan_v1/cpu_benchmark_02/v0_256_fused_round1.json",
+    "/mnt/sda/zhushihao/LightMatch/.local/prototrim_audit_scan_v1/worktree/outputs/prototrim_audit_scan_v1/cpu_benchmark_02/v1_off_512_unfused_round1.json",
+    "/mnt/sda/zhushihao/LightMatch/.local/prototrim_audit_scan_v1/worktree/outputs/prototrim_audit_scan_v1/cpu_benchmark_02/v1_on_512_unfused_round1.json",
+    "/mnt/sda/zhushihao/LightMatch/.local/prototrim_audit_scan_v1/worktree/outputs/prototrim_audit_scan_v1/cpu_benchmark_02/v0_512_unfused_round1.json",
+    "/mnt/sda/zhushihao/LightMatch/.local/prototrim_audit_scan_v1/worktree/outputs/prototrim_audit_scan_v1/cpu_benchmark_02/v1_off_512_fused_round1.json",
+    "/mnt/sda/zhushihao/LightMatch/.local/prototrim_audit_scan_v1/worktree/outputs/prototrim_audit_scan_v1/cpu_benchmark_02/v1_on_512_fused_round1.json",
+    "/mnt/sda/zhushihao/LightMatch/.local/prototrim_audit_scan_v1/worktree/outputs/prototrim_audit_scan_v1/cpu_benchmark_02/v0_512_fused_round1.json"
+  ],
+  "iters": 100,
+  "warmup": 10,
+  "orders": [
+    [
+      "v0",
+      "v1_on",
+      "v1_off"
+    ],
+    [
+      "v1_off",
+      "v1_on",
+      "v0"
+    ]
+  ],
+  "device": "CPU",
+  "GPU_status": "BLOCKED_ALL_GPUS_HAVE_OTHER_COMPUTE_PROCESSES",
+  "claim": "synthetic model timings only; no registration accuracy/system speedup"
+}
