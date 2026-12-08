@@ -1,0 +1,72 @@
+{
+  "schema": "lightmatch.teacher_adaptation_review.manifest.v1",
+  "review_base_commit": "59bde5fc7eb26a0888ad9f2e6d726befaa1a4913",
+  "delivery_commit": "Git commit containing this manifest; no self-reference",
+  "original_experiment_status": "BLOCKED_TEACHER",
+  "files": {
+    "ADAPTER_SPEC.md": {
+      "bytes": 7074,
+      "sha256": "ac663db4c84c2d343123cfccbce3a127d09ff0f6d0a228d78cc1a68e92836101"
+    },
+    "OPTICAL_INPUT_AUDIT.md": {
+      "bytes": 5522,
+      "sha256": "100f76362219f7851d1c29bbe43d5f522e096b01ae7f2ad82143c7b0fab26fd0"
+    },
+    "REVIEW_SUMMARY.md": {
+      "bytes": 5445,
+      "sha256": "c11cd8b1511cc9c12182a532a081010f7c2d18f5904cbee42bf6815d207a3793"
+    },
+    "SMOKE_PLAN.md": {
+      "bytes": 9286,
+      "sha256": "3b41fb2c0ccbebe15e4d02e5ce69edb72d1373e4bfe9da6dc4aa4b9c91299813"
+    },
+    "WEIGHT_CLASS_PROVENANCE.md": {
+      "bytes": 8911,
+      "sha256": "da9f48bda90ee8a508184900e5b4fb280e1ec6debe08a1be3b394dd991eb14c7"
+    },
+    "adapter_contract.py": {
+      "bytes": 3093,
+      "sha256": "4d7f0482b1c944f89c3d5ad2a72a00a8f898a1dd5e9fe78b656b6cd64d3c009c"
+    },
+    "class_mapping.json": {
+      "bytes": 5136,
+      "sha256": "fcab0835dfc349e391257e3d1a8702c022533d73d09d9fb579f4005eb87e69a9"
+    },
+    "execution_audit.json": {
+      "bytes": 2872,
+      "sha256": "8e9fd9d53fff11d5203dbd15d390bf5f7677bb03cabbbd891a5a9909e94bfc24"
+    },
+    "interface_tests.json": {
+      "bytes": 427,
+      "sha256": "50a172739d53607e054e88a626fc19b646db0b04d5b4eb2c0a28ae962c3427f9"
+    },
+    "interface_tests.log": {
+      "bytes": 1243,
+      "sha256": "6df8e2dc0ae218d6c49866f5d742cdfa1c625fbaf70c350bf353c8fdbeff2aed"
+    },
+    "optical_png_headers.json": {
+      "bytes": 22307,
+      "sha256": "3539ee3ab5a25a199c9d321d58c33e3ac5ec7a24cbd901d1f4d3977163f49811"
+    },
+    "optical_png_headers_unbuffered.json": {
+      "bytes": 23177,
+      "sha256": "cd091ef0bf94a92ee581a0543ad5f66cb8f35c91038faa12a85f0e0afc01a711"
+    },
+    "public_history.json": {
+      "bytes": 4428,
+      "sha256": "407cfaa4bc53e98c85ef8c62af86c7b3cc0dfc9167f981d36cc51973bccbf8ec"
+    },
+    "read_png_headers.py": {
+      "bytes": 4184,
+      "sha256": "d2c421987d56728105dd5d5fafce5175dc4d3b50b3858aaf329ebb1d306e7e53"
+    },
+    "smoke_plan.json": {
+      "bytes": 4932,
+      "sha256": "251fb141bd5f719d367b4fc43756751cae5e84cfe2deb85881c5f636257be361"
+    },
+    "test_adapter_contract.py": {
+      "bytes": 6198,
+      "sha256": "bf24de5a9356df84d77b35152149cf369158118992d3bf9748729e2e55b74fbe"
+    }
+  }
+}

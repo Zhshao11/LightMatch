@@ -1,0 +1,118 @@
+{
+  "schema": "lightmatch.fusar.reachable_history_audit.v1",
+  "repository": "https://github.com/fudanxu/FUSAR-Map",
+  "head": "dfa658b6cb9a01f5d189486555eead80dbc35bcb",
+  "first_FUSAR_source_commit": "7d763f614d1909d303724287f64b3574546857c9",
+  "reachable_commits": [
+    {
+      "sha": "dfa658b6cb9a01f5d189486555eead80dbc35bcb",
+      "author_date": "2025-04-29T11:44:57+08:00",
+      "subject": "Update README.md google drive download link"
+    },
+    {
+      "sha": "4239e41ba027d72fcc0cf720508a991ded528dd9",
+      "author_date": "2021-03-06T10:32:19+08:00",
+      "subject": "Add files via upload"
+    },
+    {
+      "sha": "1c33a5c4d927ccddc25d875b2a10bfa315e1b760",
+      "author_date": "2021-03-02T13:30:38+08:00",
+      "subject": "Add files via upload"
+    },
+    {
+      "sha": "7ed80ba671494aef288a1361eb8311920663add2",
+      "author_date": "2021-03-02T13:29:12+08:00",
+      "subject": "Add files via upload"
+    },
+    {
+      "sha": "7d763f614d1909d303724287f64b3574546857c9",
+      "author_date": "2021-03-02T13:27:46+08:00",
+      "subject": "Add files via upload"
+    },
+    {
+      "sha": "c17bf3007cb3969af4cb7550c7ecbca66bf7cac2",
+      "author_date": "2021-03-02T10:25:27+08:00",
+      "subject": "Initial commit"
+    }
+  ],
+  "public_branch": "main",
+  "git_tags": [],
+  "source_change_after_first_upload": false,
+  "scope": "All6 commits reachable from currently advertisedmain;14Python source files inspected; no unadvertised/deleted/private history claim",
+  "public_code_files": [
+    {
+      "path": "Model/2020 Gaofen Challenge/Mean_flip/deeplab_weights_xception_65.py",
+      "sha256": "789ae90e10c27374e9f0c4f1f7ff89a64aedba9b52161f971407ecc05f263c21",
+      "lines": 232
+    },
+    {
+      "path": "Model/2020 Gaofen Challenge/Mean_flip/main_m3.py",
+      "sha256": "439980e023b2b26a1b8c756fe376d575a1f79bf3ac15313b8dcb0be7bd58ebbf",
+      "lines": 639
+    },
+    {
+      "path": "Model/2020 Gaofen Challenge/Mid_flip/deeplab_weights_xception_65.py",
+      "sha256": "789ae90e10c27374e9f0c4f1f7ff89a64aedba9b52161f971407ecc05f263c21",
+      "lines": 232
+    },
+    {
+      "path": "Model/2020 Gaofen Challenge/Mid_flip/main_t0_15_flip.py",
+      "sha256": "a564a09831311c3eb846d9d4bdbff0fcb826fd8aca8c223d79587ac7f1c58db6",
+      "lines": 699
+    },
+    {
+      "path": "Model/2020 Gaofen Challenge/train.py",
+      "sha256": "184315ea32e48f048ca45cfb0830ef6ed1cc0b6a96c0cff5d99692297054df72",
+      "lines": 239
+    },
+    {
+      "path": "Model/FUSAR-Map/Segnet_whole.py",
+      "sha256": "86c761bf8046616f28f009f0ead707ca1a5248f1f150ebae9f39b4199ef801d3",
+      "lines": 183
+    },
+    {
+      "path": "Model/FUSAR-Map/Unet_weights.py",
+      "sha256": "91c9c0a0748b7f597704fd9640fd2482228744b6700aab5e58dd7b899e3f0700",
+      "lines": 135
+    },
+    {
+      "path": "Model/FUSAR-Map/Unet_whole.py",
+      "sha256": "242f9c6de5784c885817aef707464a55186388ad8cf5bd521b250e652fad88d2",
+      "lines": 183
+    },
+    {
+      "path": "Model/FUSAR-Map/deeplab_256_test.py",
+      "sha256": "c319ce6c12fb67903ca13de89ea61ae6ba1a33c6cb322c38385abb49d78c226d",
+      "lines": 97
+    },
+    {
+      "path": "Model/FUSAR-Map/deeplab_weights_xception_65.py",
+      "sha256": "362fb2252a53f21ef69878dc90fe6ea40bfdef0b1974b7f19c7e97178d2a5181",
+      "lines": 232
+    },
+    {
+      "path": "Model/FUSAR-Map/deeplab_whole.py",
+      "sha256": "fb52ad0ddbeff675ab60fb405a03df59069ec5475cba46882aa6536ae97fc09c",
+      "lines": 183
+    },
+    {
+      "path": "Model/FUSAR-Map/segnet_256_test.py",
+      "sha256": "727175b60becc19755a83a70729275a7f13b15e093796a12cf7a69b798650b9d",
+      "lines": 101
+    },
+    {
+      "path": "Model/FUSAR-Map/segnet_new.py",
+      "sha256": "8692fe1445e0645641ab7ca4513cd9b9452ef70f353c9e64f3b2c0a3b2226200",
+      "lines": 228
+    },
+    {
+      "path": "Model/FUSAR-Map/unet_256_test.py",
+      "sha256": "ead18d933b1b8a6eceaa217a788545e188f2b8fc6b175600b0c2e26a7e329a79",
+      "lines": 99
+    }
+  ],
+  "download_method": "Git metadata/tree history via blob:none,no-checkout; onlyPython blobs explicitly fetched, no publicTIFF/image/PDF/XLSX payload read",
+  "evidence_gap": "No reachableFUSAR training/inference code binds the exact5-outputHDF5SHA to class order. Genericclasses argument, commentedfifthlabel, SegNet default5 and7-classChallenge branch are not such bindings.",
+  "current_round_model_weight_downloads": 0,
+  "current_round_dataset_downloads": 0
+}

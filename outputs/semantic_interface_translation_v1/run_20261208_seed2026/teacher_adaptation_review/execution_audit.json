@@ -1,0 +1,73 @@
+{
+  "schema": "lightmatch.teacher_adaptation_review.execution.v1",
+  "base_code_commit": "59bde5fc7eb26a0888ad9f2e6d726befaa1a4913",
+  "server_checkout_at_execution": "c68a3011a74978cba5d70475392f03d7fdb83ba7",
+  "execution_identity": "Isolated script byte hashes plus frozen manifest; protected runtime unchanged",
+  "script_sha256": {
+    "read_png_headers.py": "d2c421987d56728105dd5d5fafce5175dc4d3b50b3858aaf329ebb1d306e7e53",
+    "adapter_contract.py": "4d7f0482b1c944f89c3d5ad2a72a00a8f898a1dd5e9fe78b656b6cd64d3c009c",
+    "test_adapter_contract.py": "bf24de5a9356df84d77b35152149cf369158118992d3bf9748729e2e55b74fbe"
+  },
+  "sample_manifest_sha256": "f2247fe7150050dc08dc97f0e339d3f226cb849c225405e558cf9ff6469330e9",
+  "original22_artifacts_verified_unchanged": true,
+  "prior_weight_static4_artifacts_verified_unchanged": true,
+  "original_model_loss_loader_candidate_diagnostic_config_diff_empty": true,
+  "teacher_status": "BLOCKED_TEACHER",
+  "optical_header_audit": {
+    "unique_training_images": 30,
+    "events": 60,
+    "first_pass_logical_bytes": 990,
+    "first_pass_buffered": true,
+    "first_pass_low_level_prefetch": "UNKNOWN; no image codec invoked",
+    "final_pass_events": 30,
+    "final_pass_bytes_requested": 990,
+    "final_pass_unbuffered": true,
+    "final_pass_IDAT_requests": 0,
+    "sar_files": 0,
+    "development_test_files": 0
+  },
+  "public_history": {
+    "reachable_commits": 6,
+    "Python_source_files": 14,
+    "gitfilter": "blob:none,no-checkout",
+    "image_PDF_XLSX_payloads_fetched": 0,
+    "tags_found": 0
+  },
+  "test_acceptance": {
+    "unique_tests": 11,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "source_sha256": "bf24de5a9356df84d77b35152149cf369158118992d3bf9748729e2e55b74fbe",
+    "torch_imported": false,
+    "tensorflow_imported": false,
+    "real_image_pixels_read": 0,
+    "real_teacher_forwards": 0,
+    "correction_trials": 0,
+    "parameter_updates": 0,
+    "scope": "syntheticcontractsandtemporarysyntheticPNGheadersonly;notactualteacheracceptance"
+  },
+  "counters": {
+    "real_image_pixel_reads_or_decodes": 0,
+    "real_teacher_forwards": 0,
+    "correction_experiments": 0,
+    "parameter_updates": 0,
+    "new_model_weight_downloads": 0,
+    "new_dataset_downloads": 0,
+    "dependencies_installed": 0,
+    "external_author_messages": 0
+  },
+  "limitations": [
+    "Exact SAR5 channel class order unresolved",
+    "Optical grayscale semantic adaptation unverified",
+    "Actual teacher zero-update invariance NOT TESTED",
+    "No dependency lock for real teacher execution"
+  ],
+  "artifact_transfer_events": [
+    {
+      "issue": "SSH connection closed during transfer of test logs",
+      "resolution": "Read-only transfer retried successfully; no tests or real computations restarted"
+    }
+  ],
+  "final_action": "Submit complete package and stop for one concentrated review"
+}

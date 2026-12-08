@@ -1,0 +1,16 @@
+test_01_unresolved_real_class_mapping_rejects_before_use (test_adapter_contract.ContractTests) ... ok
+test_02_unknown_winner_is_invalid_not_reassigned (test_adapter_contract.ContractTests) ... ok
+test_03_masks_and_complete_channel_mapping (test_adapter_contract.ContractTests) ... ok
+test_04_nonfinite_and_invalid_probabilities_stop (test_adapter_contract.ContractTests) ... ok
+test_05_gray_replication_is_only_shape_and_has_exact_equal_channels (test_adapter_contract.ContractTests) ... ok
+test_06_full_named_state_detects_BN_parameter_and_added_buffer_changes (test_adapter_contract.ContractTests) ... ok
+test_07_invalid_semantics_do_not_create_ground_interfaces (test_adapter_contract.ContractTests) ... ok
+test_08_label_coordinate_restore_preserves_IDs_and_ignore (test_adapter_contract.ContractTests) ... ok
+test_09_header_reader_stops_before_synthetic_pixel_payload (test_adapter_contract.ContractTests) ... ok
+test_10_logit_postprocessing_is_finite_without_changing_full_argmax (test_adapter_contract.ContractTests) ... ok
+test_11_corrupt_IHDR_rejected_and_state_shape_dtype_changes_rejected (test_adapter_contract.ContractTests) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.003s
+
+OK

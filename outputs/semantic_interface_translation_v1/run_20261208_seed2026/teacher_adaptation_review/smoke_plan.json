@@ -1,0 +1,178 @@
+{
+  "schema": "lightmatch.teacher_adaptation_review.smoke_plan.v1",
+  "execution_authorized": false,
+  "ready_to_execute": false,
+  "sample_manifest_sha256": "f2247fe7150050dc08dc97f0e339d3f226cb849c225405e558cf9ff6469330e9",
+  "selection": "first2rowsinexistingfrozen30order",
+  "samples": [
+    {
+      "pair_id": "osdataset/256/train/1118",
+      "split": "train",
+      "optical_path": "Patch-level Subset/OSdataset/256/train/opt1118.png",
+      "sar_path": "Patch-level Subset/OSdataset/256/train/sar1118.png",
+      "optical_sha256": "2da722f3ab40a91ecfa8afe1337d0556615cf877c626e3f91a852269cd6241ed",
+      "sar_sha256": "82e213b2ab62ff49e70c8df4a0680511f38a2db8d2b237572f36b1bebe2fefa5"
+    },
+    {
+      "pair_id": "osdataset/256/train/1545",
+      "split": "train",
+      "optical_path": "Patch-level Subset/OSdataset/256/train/opt1545.png",
+      "sar_path": "Patch-level Subset/OSdataset/256/train/sar1545.png",
+      "optical_sha256": "8e4a869a7f4768ae4f6df1a152cf8d889183e602b9443296ef6fe30e0a00f9a4",
+      "sar_sha256": "09b49e9c9330cc50be0f4bef63bb3f4ef1a49eb03e975b148e6080b59b1372fc"
+    }
+  ],
+  "image_access_budget": {
+    "pairs": 2,
+    "optical_unique": 2,
+    "sar_unique": 2,
+    "total_unique_images": 4,
+    "development_test": 0,
+    "remaining28pixels": 0
+  },
+  "future_teacher_forward_budget": {
+    "synthetic_max_per_teacher": 1,
+    "real_max_per_teacher": 2,
+    "total_real": 4,
+    "total_including_synthetic": 6,
+    "warmup": 0,
+    "retry": false
+  },
+  "input_generation": {
+    "native256_images": true,
+    "SAR_affine_augmentation": false,
+    "geometric_truth_loaded": false,
+    "other_modality_available_to_each_adapter": false
+  },
+  "seed": 2026,
+  "device": "CPU_only",
+  "precision": "FP32",
+  "actual_batch_per_teacher": 1,
+  "worker_processes": "onepermodality,sequential",
+  "CPU_threads_per_worker": 1,
+  "proposed_process_RSS_limit_GiB": 8,
+  "optical": {
+    "native_hw": [
+      256,
+      256
+    ],
+    "stored_mode": "L,8bit",
+    "shape_adapter": "repeatgraytoRGBwithoutclaimingcolorrecovery",
+    "test_resize_hw": [
+      1024,
+      1024
+    ],
+    "pixel_centers": "align_corners=False",
+    "native_to_input_matrix": [
+      [
+        4,
+        0,
+        1.5
+      ],
+      [
+        0,
+        4,
+        1.5
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "crop": null,
+    "padding": null,
+    "value_scale_before_normalization": [
+      0,
+      255
+    ],
+    "channel_order": "nativegray->RGB;OpenMMLabcolorpipelineconversionconsistent",
+    "mean": [
+      123.675,
+      116.28,
+      103.53
+    ],
+    "std": [
+      58.395,
+      57.12,
+      57.375
+    ],
+    "output": "officialbilinearlogitsrestoretoori_shape256withalign_cornersFalse,thenfullargmax;confidence=softmaxofrestoredlogits"
+  },
+  "SAR": {
+    "native_hw": [
+      256,
+      256
+    ],
+    "input_hw": [
+      256,
+      256
+    ],
+    "shape_adapter": "singleSARgrayto3channelsperauthorformat",
+    "normalization": "x/127.5-1",
+    "crop": null,
+    "padding": null,
+    "native_to_input_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "output": "authorhead5,output256;internalbilinearalign_cornersTruefollowedbysoftmax;fullargmax;mappingblockeduntilverified"
+  },
+  "state_policy": {
+    "optimizers_created": 0,
+    "backward_calls": 0,
+    "parameters_require_grad": false,
+    "test_time_adaptation": false,
+    "pseudo_label_updates": false,
+    "TTA": false,
+    "torch": "eval(),requires_grad_(False),inference_mode();complete state_dict plusnamedbuffersbeforeandaftereveryforward",
+    "tensorflow": "noevalmethod;equivalentinference learning_phase0,trainingFalse,trainableFalse;global/localmodelvariablesincludingBNsnapshotted;noUPDATE_OPSortrainoprun",
+    "comparison": "exactnamedkeyset,dtype,shape,andtensorbytes;statechangefailsandstops",
+    "state_baseline": "afterstrictcompletecheckpointloadbeforefirstsyntheticforward"
+  },
+  "stop_conditions": [
+    "unverifiedclasscontract",
+    "missingdependencylock",
+    "weightorsampleidentitymismatch",
+    "nonfiniteinputoroutput",
+    "incompleteload",
+    "unexpectedcrop/padding",
+    "statechangeincludingBN",
+    "inputoutsidefirst2allowlist"
+  ],
+  "metrics": {
+    "class_pixel_fractions": true,
+    "invalid_fraction": true,
+    "uncalibrated_confidence_summaries": true,
+    "segmentation_accuracy": false,
+    "registration_SR": false,
+    "AUC": false,
+    "B_C_comparison": false
+  },
+  "main_blockers": [
+    "exactSAR5channelclasscontractunresolved",
+    "opticalgrayscalesemanticsunvalidated",
+    "teacherframeworkdependenciesmissingandnotlocked"
+  ],
+  "current_round": {
+    "real_image_pixels": 0,
+    "real_teacher_forwards": 0,
+    "correction_trials": 0,
+    "parameter_updates": 0,
+    "new_weights_downloaded": 0,
+    "new_dependencies_installed": 0
+  }
+}

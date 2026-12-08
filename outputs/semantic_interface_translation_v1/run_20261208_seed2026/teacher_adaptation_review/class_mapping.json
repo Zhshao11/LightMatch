@@ -1,0 +1,157 @@
+{
+  "schema": "lightmatch.teacher_adaptation_review.class_mapping.v1",
+  "status": "BLOCKED_CLASS_PROVENANCE",
+  "execution_allowed": false,
+  "original_experiment_status": "BLOCKED_TEACHER",
+  "sar": {
+    "filename": "deeplabv3_val_acc_5.hdf5",
+    "sha256": "395f3a7dafabff83c79ba472cb42eb5df5c4a6656ce8c3d970bbfa9cc57ea152",
+    "output_channels": 5,
+    "channel_semantics_verified": false,
+    "channels": [
+      {
+        "output_channel": 0,
+        "training_target_id": null,
+        "raw_label_value": null,
+        "class_name": "UNKNOWN",
+        "unknown_or_ignore_relation": "UNRESOLVED",
+        "common_class_id": null,
+        "corresponding_version": null,
+        "evidence_status": "NO_EXACT_WEIGHT_TO_TRAINING_BINDING"
+      },
+      {
+        "output_channel": 1,
+        "training_target_id": null,
+        "raw_label_value": null,
+        "class_name": "UNKNOWN",
+        "unknown_or_ignore_relation": "UNRESOLVED",
+        "common_class_id": null,
+        "corresponding_version": null,
+        "evidence_status": "NO_EXACT_WEIGHT_TO_TRAINING_BINDING"
+      },
+      {
+        "output_channel": 2,
+        "training_target_id": null,
+        "raw_label_value": null,
+        "class_name": "UNKNOWN",
+        "unknown_or_ignore_relation": "UNRESOLVED",
+        "common_class_id": null,
+        "corresponding_version": null,
+        "evidence_status": "NO_EXACT_WEIGHT_TO_TRAINING_BINDING"
+      },
+      {
+        "output_channel": 3,
+        "training_target_id": null,
+        "raw_label_value": null,
+        "class_name": "UNKNOWN",
+        "unknown_or_ignore_relation": "UNRESOLVED",
+        "common_class_id": null,
+        "corresponding_version": null,
+        "evidence_status": "NO_EXACT_WEIGHT_TO_TRAINING_BINDING"
+      },
+      {
+        "output_channel": 4,
+        "training_target_id": null,
+        "raw_label_value": null,
+        "class_name": "UNKNOWN",
+        "unknown_or_ignore_relation": "UNRESOLVED",
+        "common_class_id": null,
+        "corresponding_version": null,
+        "evidence_status": "NO_EXACT_WEIGHT_TO_TRAINING_BINDING"
+      }
+    ],
+    "source_head": "dfa658b6cb9a01f5d189486555eead80dbc35bcb",
+    "architecture_candidate": "AuthorDeeplabv3,classes=5,OS16,middle_repeat16,input256x256x3; no strictload attempted; not declared matchingtrainingversion",
+    "exact_training_commit": null,
+    "unknown_output_channel": null,
+    "unknown_is_normal_training_target": null,
+    "unknown_is_ignored_in_loss": null,
+    "unknown_equals_background": null,
+    "unknown_equals_nodata": null,
+    "unknown_semantic_relationship": "UNKNOWN; do not equate unknown,background,unlabeled,nodata",
+    "official_5channel_postprocessing": "UNRESOLVED; public4channelinference uses fullargmax and nounknownmask",
+    "proposed_after_verification": {
+      "full_channel_argmax_first": true,
+      "remove_unknown_before_argmax": false,
+      "renormalize_known_channels": false,
+      "unknown_winner_common_label": -1,
+      "unknown_winner_semantic_valid": false,
+      "confidence": "raw maximum overALLchannels;uncalibrated",
+      "confidence_threshold": null
+    },
+    "class_contract_gates": [
+      "everychannelnameandtargetIDboundtothisweight",
+      "documentedunknowntrainingandinferencerelationship",
+      "noassumedpaletteorder",
+      "strictcompleteweightloading"
+    ],
+    "policy_never_equate_unknown_background_nodata_without_evidence": true
+  },
+  "optical": {
+    "model": "FCN-HRNetV2p-W18-Small LoveDA",
+    "repository_commit": "b040e147adfa027bbc071b624bedf0ae84dfc922",
+    "weight_downloaded_this_round": false,
+    "raw_annotation_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "model_output_channels": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "class_names": [
+      "background",
+      "building",
+      "road",
+      "water",
+      "barren",
+      "forest",
+      "agricultural"
+    ],
+    "raw_nodata_label": 0,
+    "reduce_zero_label": true,
+    "source_class_order_verified": true,
+    "common_class_mapping_approved": false,
+    "common_class_ids_by_channel": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "input_path": "B:actual8bitmonograyscalerepeated3channelsfornumericalcompatibilityonly",
+    "original_trueRGB_available_in_frozen30": false,
+    "semantic_adaptation_verified": false,
+    "confidence_threshold": null
+  },
+  "common_labels": {
+    "ignore": -1,
+    "approved_classes": [],
+    "status": "NOT_FROZEN_FOR_EXECUTION",
+    "meaningful_interface_pair_count": null,
+    "provisional_named_overlap": [
+      "building",
+      "water"
+    ],
+    "not_approved_mapping": true,
+    "binary_warning": "Oneclasspaircannotproveclassidentitycontribution"
+  },
+  "boundary_policy": {
+    "semantic_valid": "image_valid AND geometric_support AND winningchannelmaps_to_knowncommonclass",
+    "ignore_adjacencies_excluded": true,
+    "padding_border_not_ground_interface": true
+  },
+  "real_runtime_policy": "Refuseinferenceworkflowbeforeclasscontractandseparateapproval;contractfixturemappingsarenotrealSARmappings"
+}

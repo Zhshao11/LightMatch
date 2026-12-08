@@ -1,0 +1,14 @@
+{
+  "unique_tests": 11,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "source_sha256": "bf24de5a9356df84d77b35152149cf369158118992d3bf9748729e2e55b74fbe",
+  "torch_imported": false,
+  "tensorflow_imported": false,
+  "real_image_pixels_read": 0,
+  "real_teacher_forwards": 0,
+  "correction_trials": 0,
+  "parameter_updates": 0,
+  "scope": "syntheticcontractsandtemporarysyntheticPNGheadersonly;notactualteacheracceptance"
+}
