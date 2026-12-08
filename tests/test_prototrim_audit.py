@@ -86,6 +86,22 @@ class ProtoTrimAudit(unittest.TestCase):
   loss.backward();g=m.context.compressor.predictor[0].weight.grad
   self.assertIsNotNone(g);self.assertTrue(torch.isfinite(g).all());self.assertGreater(float(g.abs().sum()),1e-8)
   print('COARSE_ONLY_PREDICTOR_GRAD_L1',float(g.abs().sum()))
+  # Isolate the keep scalar route: detach all background features and coordinates.
+  m.zero_grad(set_to_none=True)
+  f0=m.backbone(data['image0'],data['image_valid_mask0'],'optical')
+  f1=m.backbone(data['image1'],data['image_valid_mask1'],'sar')
+  c0,_=m.context._encode_side(f0);c1,_=m.context._encode_side(f1)
+  c0['matchability'].retain_grad()
+  k=c0['keep_count']
+  z0=torch.cat([c0['tokens'][:,:k],c0['tokens'][:,k:].detach()],1)
+  k1=c1['keep_count'];z1=torch.cat([c1['tokens'][:,:k1],c1['tokens'][:,k1:].detach()],1)
+  q0,q1,_=m.context.router(z0,z1,c0['valid'],c1['valid'])
+  scores=m.coarse(q0[0],q1[0],c0['valid'][0],c1['valid'][0])['logits']
+  objective=F.cross_entropy(scores,torch.arange(len(scores))%scores.shape[1]);objective.backward()
+  isolated=c0['matchability'].grad
+  self.assertIsNotNone(isolated);self.assertGreater(float(isolated.abs().sum()),1e-8)
+  print('KEEP_GATE_ONLY_ROUTE_GRAD_L1',float(isolated.abs().sum()))
+
  def test_07_missing_teacher_fail_closed_disabled_no_teacher_calls(self):
   m=LightMatch(self.cfg).eval();data,H=synthetic(size=64);o=m(**data);kw=dict(sampling_identity=dict(seed=1,pair_id='s',presentation_token=0),supervision_support_masks=(data['image_valid_mask0'],data['image_valid_mask1']),diagnostics=False)
   with self.assertRaisesRegex(ValueError,'requires an external frozen teacher'):training_loss(m,o,H,**kw)
