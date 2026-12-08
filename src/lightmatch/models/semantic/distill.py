@@ -42,27 +42,37 @@ class DINOv2SubspaceTeacher(BaseDistillationTeacher):
     def __init__(self, weights_path: str, device: str = 'cpu', resize_hw: tuple = (252, 252)):
         super().__init__()
         import timm
-        self.resize_hw = tuple(resize_hw)
-        self.backbone = timm.create_model('vit_small_patch14_dinov2.lvd142m', pretrained=False, num_classes=0)
+        self.resize_hw = tuple(int(v) for v in resize_hw)
+        if len(self.resize_hw) != 2 or any(v < 14 or v % 14 for v in self.resize_hw):
+            raise ValueError('Teacher resize_hw must contain two positive patch14 multiples')
+        self.backbone = timm.create_model(
+            'vit_small_patch14_dinov2.lvd142m', pretrained=False, num_classes=0,
+            img_size=self.resize_hw,
+        )
         state = torch.load(weights_path, map_location='cpu', weights_only=True)
         if 'model' in state:
             state = state['model']
-        # Adjust positional embedding if resize_hw != default 518
-        if 'pos_embed' in state and state['pos_embed'].shape != self.backbone.pos_embed.shape:
-            pos = state['pos_embed']
-            cls_pos, grid_pos = pos[:, :1], pos[:, 1:]
-            gh = gw = int(round(grid_pos.shape[1] ** 0.5))
-            th, tw = self.resize_hw[0] // 14, self.resize_hw[1] // 14
-            grid_pos = grid_pos.reshape(1, gh, gw, -1).permute(0, 3, 1, 2)
-            grid_pos = F.interpolate(grid_pos, size=(th, tw), mode='bicubic', align_corners=False)
-            grid_pos = grid_pos.permute(0, 2, 3, 1).reshape(1, th * tw, -1)
-            state['pos_embed'] = torch.cat([cls_pos, grid_pos], dim=1)
-            # Also resize backbone pos_embed to match
-            self.backbone.pos_embed = nn.Parameter(torch.empty_like(state['pos_embed']), requires_grad=False)
-            self.backbone.patch_embed.img_size = self.resize_hw
-            self.backbone.patch_embed.grid_size = (th, tw)
-            self.backbone.patch_embed.num_patches = th * tw
-        self.backbone.load_state_dict(state, strict=False)
+        state = dict(state)
+        # Official DINO mask token is unused by timm image inference. Nothing else is omitted.
+        dropped = ['mask_token'] if 'mask_token' in state else []
+        for key in dropped:
+            if tuple(state[key].shape) != (1, self.backbone.num_features):
+                raise ValueError('Unexpected DINO mask_token shape')
+            del state[key]
+        pos = state['pos_embed']
+        count = pos.shape[1] - 1
+        side = int(round(count ** 0.5))
+        if side * side != count:
+            raise ValueError('Expected official square DINO patch positional grid')
+        th, tw = self.resize_hw[0] // 14, self.resize_hw[1] // 14
+        if (side, side) != (th, tw):
+            grid = pos[:, 1:].reshape(1, side, side, -1).permute(0, 3, 1, 2)
+            grid = F.interpolate(grid, size=(th, tw), mode='bicubic', align_corners=False)
+            state['pos_embed'] = torch.cat([pos[:, :1], grid.permute(0, 2, 3, 1).reshape(1, th * tw, -1)], dim=1)
+        loaded = self.backbone.load_state_dict(state, strict=True)
+        self.load_audit = dict(strict=True, omitted_noninference_keys=dropped,
+                               missing=list(loaded.missing_keys), unexpected=list(loaded.unexpected_keys),
+                               resize_hw=self.resize_hw, patch_grid=(th, tw))
         for p in self.backbone.parameters():
             p.requires_grad_(False)
         self.backbone.eval().to(device)
@@ -73,7 +83,9 @@ class DINOv2SubspaceTeacher(BaseDistillationTeacher):
 
     @torch.no_grad()
     def extract_grid_features(self, image: torch.Tensor, xy: torch.Tensor, input_hw: tuple, modality: str) -> torch.Tensor:
-        # image: [1, 1, H, W] in [0, 1]
+        if image.ndim != 4 or image.shape[:2] != (1, 1) or tuple(image.shape[-2:]) != tuple(input_hw):
+            raise ValueError('Teacher expects own-side grayscale B1 image in declared input coordinates')
+        self.backbone.eval()
         rgb = image.repeat(1, 3, 1, 1)
         resized = F.interpolate(rgb, size=self.resize_hw, mode='bilinear', align_corners=False)
         normed = (resized - self.mean.to(image.device)) / self.std.to(image.device)
@@ -81,10 +93,16 @@ class DINOv2SubspaceTeacher(BaseDistillationTeacher):
         patch_tokens = tokens[:, self.backbone.num_prefix_tokens:]
         th, tw = self.resize_hw[0] // 14, self.resize_hw[1] // 14
         fmap = patch_tokens.transpose(1, 2).reshape(1, -1, th, tw)
-        # Map input_hw coordinates to patch-grid coordinates (stride=1 in resized grid).
-        h_in, w_in = input_hw
-        scaled_xy = xy.clone()
-        scaled_xy[:, 0] = xy[:, 0] / max(w_in - 1, 1) * (tw - 1)
-        scaled_xy[:, 1] = xy[:, 1] / max(h_in - 1, 1) * (th - 1)
+        # Half-pixel resize followed by patch14 centers at 6.5 + 14*j.
+        scaled_xy = self.patch_coordinates(xy, input_hw, (th, tw))
+        # Explicit border replication outside patch-center hull; no zero feature attenuation.
+        scaled_xy = torch.minimum(torch.maximum(scaled_xy, torch.zeros_like(scaled_xy)),
+                                  scaled_xy.new_tensor([tw - 1, th - 1]))
         sampled = sample_map(fmap, scaled_xy, stride=1)
         return F.normalize(sampled, dim=-1)
+
+    @staticmethod
+    def patch_coordinates(xy, input_hw, grid_hw):
+        h, w = input_hw
+        th, tw = grid_hw
+        return (xy + 0.5) * xy.new_tensor([tw / w, th / h]) - 0.5

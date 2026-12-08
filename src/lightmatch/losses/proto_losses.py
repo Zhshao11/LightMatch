@@ -1,14 +1,14 @@
 import torch
 import torch.nn.functional as F
-from lightmatch.geometry import transform, supported
+from lightmatch.geometry import transform, supported, sample_map
 
 
 def matchability_supervision_loss(proto_aux, matrix, mask0, mask1, cfg):
     """Supervise SG-ATC matchability predictor with covisible geometric-structural anchors."""
     xy0 = proto_aux['full_xy0']
     xy1 = proto_aux['full_xy1']
-    v0 = proto_aux['full_valid0']
-    v1 = proto_aux['full_valid1']
+    v0 = proto_aux['full_valid0'] & supported(mask0, xy0)
+    v1 = proto_aux['full_valid1'] & supported(mask1, xy1)
 
     def _side_loss(src_xy, tgt_xy, src_mask, tgt_mask, mat, src_valid, tgt_valid, logits, edge_var):
         if not src_valid.any():
@@ -34,7 +34,10 @@ def matchability_supervision_loss(proto_aux, matrix, mask0, mask1, cfg):
 
 
 def prototype_regularization_loss(proto_aux):
-    """Anti-collapse regularization: prototype orthogonality + batch-level assignment load balancing."""
+    """Prototype orthogonality + per-pair marginal load balancing.
+
+    Penalizes single-prototype monopoly; does not penalize all-uniform token assignments.
+    """
     prototypes = proto_aux['prototypes']  # [Kp, Ds]
     kp = prototypes.shape[0]
     p_norm = F.normalize(prototypes, dim=-1)
@@ -48,7 +51,7 @@ def prototype_regularization_loss(proto_aux):
         mean_a = (assign * valid[None, :].to(assign.dtype)).sum(dim=-1) / valid.sum().clamp_min(1)
         mean_a = mean_a.clamp_min(1e-6)
         # Uniform distribution entropy = log(Kp); minimize (log(Kp) - H(mean_a)) = sum(p log p) + log(Kp)
-        return (mean_a * mean_a.log()).sum() + torch.log(mean_a.new_tensor(float(kp)))
+        return ((mean_a * mean_a.log()).sum() + torch.log(mean_a.new_tensor(float(kp)))).clamp_min(0)
 
     bal0 = _balance(proto_aux['assign0'], proto_aux['valid0'])
     bal1 = _balance(proto_aux['assign1'], proto_aux['valid1'])
@@ -77,8 +80,8 @@ def subspace_relational_distillation_loss(
 
     xy0 = proto_aux['full_xy0']
     xy1 = proto_aux['full_xy1']
-    v0 = proto_aux['full_valid0']
-    v1 = proto_aux['full_valid1']
+    v0 = proto_aux['full_valid0'] & supported(mask0, xy0)
+    v1 = proto_aux['full_valid1'] & supported(mask1, xy1)
     with torch.no_grad():
         proj = transform(xy0, matrix)
         covis = v0 & torch.isfinite(proj).all(-1) & supported(mask1, proj)
@@ -96,13 +99,19 @@ def subspace_relational_distillation_loss(
         teacher_logits = (t0 @ t1.T) / temp
         teacher_prob = F.softmax(teacher_logits, dim=-1)
 
-    # Bilinear/nearest lookup from full_sem0 and projected anc_xy1 on full_sem1
-    s0 = F.normalize(proto_aux['full_sem0'][covis_idx], dim=-1)
-    # Match each projected anchor to its nearest valid coarse grid node in image1 for clean full-grid alignment
-    dist1 = torch.cdist(anc_xy1, xy1)
-    dist1 = dist1.masked_fill(~v1[None, :], 1e6)
-    nn1 = dist1.argmin(dim=-1)
-    s1 = F.normalize(proto_aux['full_sem1'][nn1], dim=-1)
+    # Sample student and teacher at the same projected continuous target coordinates.
+    # Full semantic grid has regular stride8 centers; reject invalid interpolation stencils.
+    h1, w1 = proto_aux['full_hw1']
+    fmap = proto_aux['full_sem1'].T.reshape(1, -1, h1, w1)
+    validmap = v1.to(fmap.dtype).reshape(1, 1, h1, w1)
+    sampleable = sample_map(validmap, anc_xy1, stride=8)[:, 0] > .999
+    if not sampleable.any():
+        return (proto_aux['full_sem0'].sum() + proto_aux['full_sem1'].sum()) * 0.0
+    s0 = F.normalize(proto_aux['full_sem0'][covis_idx][sampleable], dim=-1)
+    s1 = F.normalize(sample_map(fmap, anc_xy1, stride=8)[sampleable], dim=-1)
+    # Keep the same eligible anchors in both axes of the relation matrix.
+    teacher_logits = teacher_logits[sampleable][:, sampleable]
+    teacher_prob = F.softmax(teacher_logits, dim=-1)
 
     student_logits = (s0 @ s1.T) / temp
     loss_01 = F.kl_div(F.log_softmax(student_logits, dim=-1), teacher_prob, reduction='batchmean')

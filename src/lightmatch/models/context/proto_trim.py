@@ -2,10 +2,11 @@ import math
 import torch
 from torch import nn
 import torch.nn.functional as F
+from lightmatch.geometry import supported
 
 
 class _BidirectionalAxisScan(nn.Module):
-    """Deterministic linear-complexity bidirectional gated state-space scan along a spatial axis."""
+    """Deterministic gated axis scan: O(L log L) work, O(log L) Python stages."""
 
     def __init__(self, channels: int):
         super().__init__()
@@ -140,10 +141,9 @@ class SemanticMatchabilityCompressor(nn.Module):
         logits_flat = logits_map.flatten(1)  # [B, N]
 
         k_keep = max(1, min(n, int(round(self.keep_ratio * n))))
-        # Add tiny deterministic descending tie-breaker so identical scores always keep consistent order.
-        tie_eps = torch.arange(n, 0, -1, device=feat.device, dtype=feat.dtype) * (1e-7 / max(n, 1))
-        score_for_topk = torch.where(valid_flat, m_flat + tie_eps[None, :], feat.new_full((b, n), -1.0))
-        top_vals, top_idx = torch.topk(score_for_topk, k=k_keep, dim=-1, sorted=True)
+        # Stable descending order: equal scores retain ascending original raster ID.
+        score_for_topk = m_flat.masked_fill(~valid_flat, -1.0)
+        top_idx = torch.argsort(score_for_topk, dim=-1, descending=True, stable=True)[:, :k_keep]
 
         keep_valid = valid_flat.gather(1, top_idx)
         keep_m = m_flat.gather(1, top_idx)
@@ -241,6 +241,8 @@ class SemanticPrototypeRouter(nn.Module):
         self.dim = dim
         self.dim_sem = dim_sem
         self.dim_struct = dim - dim_sem
+        if layers < 1:
+            raise ValueError('At least one routing layer is required')
         self.num_prototypes = num_prototypes
         self.layers = layers
         self.temp = temp
@@ -298,7 +300,7 @@ class SemanticPrototypeRouter(nn.Module):
             v0 = blk['tok_v'](sem0)
             v1 = blk['tok_v'](sem1)
 
-            # Token -> Prototype assignment probabilities (over K_p prototypes per token; rotation-invariant)
+            # Token -> Prototype assignment probabilities, normalized over prototypes per token
             logits_a0 = torch.bmm(q_p, k0.transpose(1, 2)) / self.temp  # [B, Kp, N']
             logits_a1 = torch.bmm(q_p, k1.transpose(1, 2)) / self.temp
             a0 = torch.softmax(logits_a0, dim=1) * valid0[:, None, :].to(x0.dtype)
@@ -399,6 +401,10 @@ class ProtoTrimContext(nn.Module):
         full_tokens = x.flatten(2).transpose(1, 2)  # [1, N, D]
         valid_flat = f['coarse_valid'].unsqueeze(0) if f['coarse_valid'].ndim == 1 else f['coarse_valid']
         comp = self.compressor(x, f['coarse_xy'], valid_flat)
+        # A weighted centroid may fall in a hole even if contributing pixels are valid.
+        # Check the predicted coordinate against image support, never GT support.
+        for index in range(len(comp['tokens'])):
+            comp['valid'][index] = comp['valid'][index] & supported(f['mask'][index:index+1], comp['xy'][index])
         return comp, full_tokens
 
     def forward(self, f0: dict, f1: dict, *, capture: bool = False, return_aux: bool = False):
@@ -427,6 +433,8 @@ class ProtoTrimContext(nn.Module):
             full_xy1=f1['coarse_xy'],
             full_valid0=f0['coarse_valid'],
             full_valid1=f1['coarse_valid'],
+            full_hw0=tuple(f0['coarse'].shape[-2:]),
+            full_hw1=tuple(f1['coarse'].shape[-2:]),
             full_sem0=full0[0, :, :self.dim_sem],
             full_sem1=full1[0, :, :self.dim_sem],
             full_struct0=full0[0, :, self.dim_sem:],

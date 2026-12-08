@@ -91,14 +91,19 @@ def training_loss(model,output,matrix,*,sampling_identity,supervision_support_ma
     total_loss=cfg['coarse_weight']*coarse+cfg['fine_weight']*fine
     extra_detail={}
     if 'proto_aux' in output:
+        requires_teacher = (model.config['semantic'].get('enabled', False)
+                            and cfg.get('distill_weight', 0.2) > 0)
+        if requires_teacher and (teacher is None or images is None):
+            raise ValueError('Enabled ProtoTrim distillation requires an external frozen teacher and own-side images')
         paux=output['proto_aux']
         m_loss=matchability_supervision_loss(paux,matrix,*supervision_support_masks,cfg)
         p_loss=prototype_regularization_loss(paux)
         img0,img1=(images if images is not None else (None,None))
-        d_loss=subspace_relational_distillation_loss(
+        d_loss=(subspace_relational_distillation_loss(
             paux,matrix,*supervision_support_masks,teacher=teacher,image0=img0,image1=img1,
             input_hw0=tuple(f0['metadata']['input_hw']),input_hw1=tuple(f1['metadata']['input_hw']),
             temp=cfg.get('distill_temp',0.1),max_anchors=cfg.get('distill_max_anchors',128))
+            if requires_teacher else paux['full_sem0'].sum()*0)
         total_loss=total_loss+cfg.get('matchability_weight',0.3)*m_loss+cfg.get('proto_weight',0.1)*p_loss+cfg.get('distill_weight',0.2)*d_loss
         extra_detail=dict(matchability=float(m_loss.detach()),proto_reg=float(p_loss.detach()),distill=float(d_loss.detach()))
     return total_loss,dict(
