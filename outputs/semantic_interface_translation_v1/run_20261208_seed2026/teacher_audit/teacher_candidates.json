@@ -1,0 +1,735 @@
+{
+  "schema": "lightmatch.semantic_teacher_audit.v1",
+  "audit_date": "2026-12-08",
+  "base_commit": "c68a3011a74978cba5d70475392f03d7fdb83ba7",
+  "status": "REQUIRES_EXTERNAL_ADAPTATION",
+  "original_experiment_status": "BLOCKED_TEACHER",
+  "status_explanation": "No current-input-compatible independent multiclass pair verified. Public task weights do exist; clean SAR checkpoint semantic contract and optical modality adaptation unresolved. Public labeled FUSAR-Map/LoveDA offer conditional external-adaptation paths, not training authorization.",
+  "candidate_count": 2,
+  "candidates": [
+    {
+      "id": "SAR_FUSAR_MAP_DEEPLAB",
+      "priority": 1,
+      "name": "FUSAR-Map official DeepLabv3+ task checkpoints",
+      "modality": "SAR",
+      "audit_level": "TASK_WEIGHTS_LISTED_BUT_CONTRACT_UNRESOLVED",
+      "ready_for_real_experiment": false,
+      "paper_or_model_page": [
+        "https://doi.org/10.1109/JSTARS.2021.3063797",
+        "https://shixianzheng.github.io/FUSAR-Map/"
+      ],
+      "official_repository": "https://github.com/fudanxu/FUSAR-Map",
+      "repository_commit": "dfa658b6cb9a01f5d189486555eead80dbc35bcb",
+      "official_identity_basis": "Author project page identifies Shi/Fu/Wang/Xu and Fudan affiliation and links to this code repository; repository links back and cites matching DOI. Crossref confirms paper title/authors.",
+      "weight_entry": {
+        "url": "https://pan.baidu.com/s/1c9Pd_6UuwImG_s3jX04gEQ",
+        "public_extraction_code": "elif",
+        "task": "FUSAR-Map semantic segmentation, distinct from separate2020 Gaofen Challenge weight link",
+        "public_listing_verified": true,
+        "code_verification_errno": 0,
+        "listing_errno": 0,
+        "files": [
+          {
+            "server_filename": "deeplabv3_val_loss_5.hdf5",
+            "size": 166083008,
+            "isdir": 0
+          },
+          {
+            "server_filename": "deeplabv3_val_loss.hdf5",
+            "size": 166081984,
+            "isdir": 0
+          },
+          {
+            "server_filename": "deeplabv3_val_acc_5.hdf5",
+            "size": 166083008,
+            "isdir": 0
+          },
+          {
+            "server_filename": "deeplabv3_val_acc.hdf5",
+            "size": 166081984,
+            "isdir": 0
+          }
+        ],
+        "body_bytes_downloaded": 0,
+        "sha256": null,
+        "hash_status": "NOT_DOWNLOADED_NOT_VERIFIED",
+        "full_download_account_client_requirements": "UNKNOWN; listing was public after public code"
+      },
+      "access_and_license": {
+        "weight_license": "UNKNOWN",
+        "code_license": "UNKNOWN; no root LICENSE or explicit license in inspected README/source",
+        "paper_license_crossref": "CC-BY-4.0, paper only; not inherited by weights",
+        "dataset_license": "UNKNOWN; author task dataset terms need confirmation",
+        "authentication_for_listing": "public extraction code, no user account"
+      },
+      "inference_input": {
+        "single_image": true,
+        "modality": "GF-3 single-pol SAR display amplitude image",
+        "tensor_shape": [
+          256,
+          256,
+          3
+        ],
+        "physical_channels": "one SAR intensity source loaded into RGB representation; not3 polarizations",
+        "precise_polarization": "UNKNOWN",
+        "multitemporal_required": false,
+        "requires_optical": false,
+        "requires_registered_other_modality": false,
+        "requires_geometry_ground_truth": false
+      },
+      "numerical_preprocessing": {
+        "dataset_dtype": "uint8 patches; author page separately mentions single-precision SAR_geocode",
+        "range": "0..255 display values",
+        "network_normalization": "img/127.5-1",
+        "rgb_loading": "Keras load_img default RGB -> img_to_array",
+        "radiometric_stretch": "Exact source amplitude-to-uint8 transform for specified task checkpoint UNKNOWN",
+        "preprocessing_fixed_code": {
+          "url": "https://github.com/fudanxu/FUSAR-Map/blob/dfa658b6cb9a01f5d189486555eead80dbc35bcb/Model/FUSAR-Map/deeplab_256_test.py",
+          "commit": "dfa658b6cb9a01f5d189486555eead80dbc35bcb",
+          "path": "Model/FUSAR-Map/deeplab_256_test.py",
+          "lines": [
+            43,
+            59
+          ]
+        }
+      },
+      "training_data": {
+        "name": "FUSAR-Map",
+        "images": 610,
+        "source_patch_hw": [
+          1024,
+          1024
+        ],
+        "sensor": "GF-3 single-pol",
+        "coverage": "8 areas in6 Chinese provinces; >4500km2 according to author page",
+        "task_training_patch_hw": [
+          256,
+          256
+        ],
+        "nominal_GSD_m": "UNKNOWN in inspected textual evidence; per-image metadata exists but not verified",
+        "checkpoint_train_split": "UNKNOWN",
+        "overlap_with_current_OSdataset_scenes": "UNKNOWN"
+      },
+      "output": {
+        "task": "pixelwise semantic segmentation",
+        "dataset_class_names": [
+          "building",
+          "vegetation",
+          "water",
+          "road",
+          "unknown"
+        ],
+        "public_4class_code_nominal_order": [
+          "building",
+          "vegetation",
+          "water",
+          "other/road_with_unknown"
+        ],
+        "checkpoint_class_order": "UNVERIFIED",
+        "checkpoint5_suffix_meaning": "UNVERIFIED; do not infer from filename",
+        "critical_label_issue": "DeepLab elementwise color equality then road+bare_land sum produces red=[1,0,0,1], green=[0,1,0,1], blue=[0,0,1,0], yellow/black=[0,0,0,1]. U-Net instead merges black into vegetation. Cannot certify these functions generated published weight files."
+      },
+      "current_input_matches": [
+        "same GF-3 sensor family",
+        "single-image SAR intensity",
+        "uint8 display-domain input rather than mandatory calibrated dual-pol backscatter",
+        "256 task inference size"
+      ],
+      "gaps": [
+        "specified checkpoint-to-code-to-class contract unresolved",
+        "task weight and dataset license unresolved",
+        "OS exact polarization unknown",
+        "cross-dataset radiometric stretch and scale differences",
+        "old Python3.6/TensorFlow-GPU1.15 isolated environment required or verified conversion",
+        "no downloaded weight hash or strict complete-head-load audit"
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/fudanxu/FUSAR-Map/blob/dfa658b6cb9a01f5d189486555eead80dbc35bcb/README.md",
+          "commit": "dfa658b6cb9a01f5d189486555eead80dbc35bcb",
+          "path": "README.md",
+          "lines": [
+            6,
+            22
+          ]
+        },
+        {
+          "url": "https://github.com/fudanxu/FUSAR-Map/blob/dfa658b6cb9a01f5d189486555eead80dbc35bcb/Model/FUSAR-Map/deeplab_256_test.py",
+          "commit": "dfa658b6cb9a01f5d189486555eead80dbc35bcb",
+          "path": "Model/FUSAR-Map/deeplab_256_test.py",
+          "lines": [
+            43,
+            59
+          ]
+        },
+        {
+          "url": "https://github.com/fudanxu/FUSAR-Map/blob/dfa658b6cb9a01f5d189486555eead80dbc35bcb/Model/FUSAR-Map/deeplab_whole.py",
+          "commit": "dfa658b6cb9a01f5d189486555eead80dbc35bcb",
+          "path": "Model/FUSAR-Map/deeplab_whole.py",
+          "lines": [
+            28,
+            42
+          ]
+        },
+        {
+          "url": "https://github.com/fudanxu/FUSAR-Map/blob/dfa658b6cb9a01f5d189486555eead80dbc35bcb/Model/FUSAR-Map/deeplab_whole.py",
+          "commit": "dfa658b6cb9a01f5d189486555eead80dbc35bcb",
+          "path": "Model/FUSAR-Map/deeplab_whole.py",
+          "lines": [
+            58,
+            120
+          ]
+        },
+        {
+          "url": "https://github.com/fudanxu/FUSAR-Map/blob/dfa658b6cb9a01f5d189486555eead80dbc35bcb/Model/FUSAR-Map/Unet_whole.py",
+          "commit": "dfa658b6cb9a01f5d189486555eead80dbc35bcb",
+          "path": "Model/FUSAR-Map/Unet_whole.py",
+          "lines": [
+            28,
+            41
+          ]
+        },
+        {
+          "url": "https://shixianzheng.github.io/FUSAR-Map/",
+          "kind": "author project page",
+          "verified": [
+            "single-pol GF-3",
+            "610x1024x1024",
+            "four named classes plus unknown",
+            "uint8 patches",
+            "code repository link"
+          ]
+        },
+        {
+          "url": "https://api.crossref.org/works/10.1109/JSTARS.2021.3063797",
+          "kind": "DOI metadata"
+        },
+        {
+          "url": "https://pan.baidu.com/s/1c9Pd_6UuwImG_s3jX04gEQ",
+          "kind": "public directory metadata only",
+          "verified_filenames": [
+            "deeplabv3_val_loss_5.hdf5",
+            "deeplabv3_val_loss.hdf5",
+            "deeplabv3_val_acc_5.hdf5",
+            "deeplabv3_val_acc.hdf5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPTICAL_MMSEG_HR18S_LOVEDA",
+      "priority": 2,
+      "name": "OpenMMLab FCN-HRNetV2p-W18-Small LoveDA task checkpoint",
+      "modality": "optical",
+      "audit_level": "TASK_WEIGHT_ENDPOINT_VERIFIED_INPUT_ADAPTATION_UNRESOLVED",
+      "ready_for_real_experiment": false,
+      "paper_or_model_page": [
+        "https://arxiv.org/abs/1908.07919v2",
+        "https://arxiv.org/abs/2110.08733v6",
+        "https://github.com/open-mmlab/mmsegmentation/blob/b040e147adfa027bbc071b624bedf0ae84dfc922/configs/hrnet/metafile.yaml"
+      ],
+      "official_repository": "https://github.com/open-mmlab/mmsegmentation",
+      "repository_commit": "b040e147adfa027bbc071b624bedf0ae84dfc922",
+      "official_identity_basis": "Official OpenMMLab framework model index/config supplies exact task checkpoint; LoveDA author repo explicitly links to MMSegmentation. Not represented as a checkpoint personally trained by LoveDA paper authors.",
+      "weight_entry": {
+        "url": "https://download.openmmlab.com/mmsegmentation/v0.5/hrnet/fcn_hr18s_512x512_80k_loveda/fcn_hr18s_512x512_80k_loveda_20211210_203228-60a86a7a.pth",
+        "status": 200,
+        "content_length": "16138903",
+        "content_type": "application/octet-stream",
+        "etag": "\"877DAEB65521F26BDC1AF1D4DCA25A44\"",
+        "weight_body_bytes_read": 0,
+        "task": "FCN-HRNetV2p-W18-Small semantic segmentation trained on LoveDA,7-class decoder",
+        "http_method": "HEAD only",
+        "sha256": null,
+        "hash_status": "NOT_DOWNLOADED_NOT_VERIFIED",
+        "authentication": "No account/token required for successfulHEAD; weight body not read"
+      },
+      "access_and_license": {
+        "code_license": "Apache-2.0",
+        "weight_specific_license": "UNKNOWN as separate statement in inspected model index; do not equate framework code license with all data/model rights",
+        "training_dataset_terms": "LoveDA author README and Zenodo description: academic/noncommercial CC-BY-NC-SA4.0 and Google Earth terms",
+        "license_inconsistency": "Zenodo API metadata.license.id=cc-by-4.0 conflicts with same record description and author README noncommercial restriction; unresolved"
+      },
+      "inference_input": {
+        "single_image": true,
+        "modality": "optical true-color RGB",
+        "channels": 3,
+        "supported_current_gray_only": "UNVERIFIED; gray repetition is only tensor compatibility",
+        "requires_sar": false,
+        "requires_registered_other_modality": false,
+        "requires_geometry_ground_truth": false,
+        "multitemporal_required": false
+      },
+      "numerical_preprocessing": {
+        "input_value_scale": "0..255",
+        "channel_order": "OpenMMLab loader BGR -> RGB",
+        "mean": [
+          123.675,
+          116.28,
+          103.53
+        ],
+        "std": [
+          58.395,
+          57.12,
+          57.375
+        ],
+        "training_crop_hw": [
+          512,
+          512
+        ],
+        "documented_test_resize_hw": [
+          1024,
+          1024
+        ],
+        "experiment_backmapping": "Must be fixed and audited before any256 experiment; not implemented/changed this round"
+      },
+      "training_data": {
+        "name": "LoveDA",
+        "images": 5987,
+        "nominal_GSD_m": 0.3,
+        "coverage": "Nanjing/Changzhou/Wuhan; urban/rural",
+        "task_model_index_training": "LoveDA;80k iterations",
+        "dataset_repository": "https://github.com/Junjue-Wang/LoveDA",
+        "dataset_repository_commit": "ef294f40c1c29f24fbc010bc794ef148742af4dd",
+        "dataset_access": "https://zenodo.org/records/5706578",
+        "raw_image_or_mask_downloads": 0
+      },
+      "output": {
+        "task": "pixelwise semantic segmentation",
+        "class_order": [
+          "background",
+          "building",
+          "road",
+          "water",
+          "barren",
+          "forest",
+          "agricultural"
+        ],
+        "model_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "original_annotation_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "original_nodata": 0,
+        "reduce_zero_label": true,
+        "nodata_is_not_background": true
+      },
+      "current_input_matches": [
+        "single optical image",
+        "pixelwise land-cover task",
+        "potential common building/water and conditional road semantics"
+      ],
+      "gaps": [
+        "actual current PNG trueRGB availability UNKNOWN",
+        "current interface is grayscale/255, incompatible with blindly assuming nativeRGB statistics",
+        "0.3m training imagery versus current1m nominal scale",
+        "no downloaded checkpoint hash/strict-load check",
+        "data/license restrictions need confirmation",
+        "no matching SAR clean multiclass output contract"
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/open-mmlab/mmsegmentation/blob/b040e147adfa027bbc071b624bedf0ae84dfc922/configs/hrnet/metafile.yaml",
+          "commit": "b040e147adfa027bbc071b624bedf0ae84dfc922",
+          "path": "configs/hrnet/metafile.yaml",
+          "lines": [
+            587,
+            610
+          ]
+        },
+        {
+          "url": "https://github.com/open-mmlab/mmsegmentation/blob/b040e147adfa027bbc071b624bedf0ae84dfc922/configs/hrnet/fcn_hr18s_4xb4-80k_loveda-512x512.py",
+          "commit": "b040e147adfa027bbc071b624bedf0ae84dfc922",
+          "path": "configs/hrnet/fcn_hr18s_4xb4-80k_loveda-512x512.py",
+          "lines": [
+            1,
+            9
+          ]
+        },
+        {
+          "url": "https://github.com/open-mmlab/mmsegmentation/blob/b040e147adfa027bbc071b624bedf0ae84dfc922/configs/hrnet/fcn_hr18_4xb4-80k_loveda-512x512.py",
+          "commit": "b040e147adfa027bbc071b624bedf0ae84dfc922",
+          "path": "configs/hrnet/fcn_hr18_4xb4-80k_loveda-512x512.py",
+          "lines": [
+            1,
+            8
+          ]
+        },
+        {
+          "url": "https://github.com/open-mmlab/mmsegmentation/blob/b040e147adfa027bbc071b624bedf0ae84dfc922/configs/_base_/models/fcn_hr18.py",
+          "commit": "b040e147adfa027bbc071b624bedf0ae84dfc922",
+          "path": "configs/_base_/models/fcn_hr18.py",
+          "lines": [
+            1,
+            13
+          ]
+        },
+        {
+          "url": "https://github.com/open-mmlab/mmsegmentation/blob/b040e147adfa027bbc071b624bedf0ae84dfc922/configs/_base_/datasets/loveda.py",
+          "commit": "b040e147adfa027bbc071b624bedf0ae84dfc922",
+          "path": "configs/_base_/datasets/loveda.py",
+          "lines": [
+            18,
+            24
+          ]
+        },
+        {
+          "url": "https://github.com/open-mmlab/mmsegmentation/blob/b040e147adfa027bbc071b624bedf0ae84dfc922/mmseg/datasets/loveda.py",
+          "commit": "b040e147adfa027bbc071b624bedf0ae84dfc922",
+          "path": "mmseg/datasets/loveda.py",
+          "lines": [
+            8,
+            28
+          ]
+        },
+        {
+          "url": "https://github.com/Junjue-Wang/LoveDA/blob/ef294f40c1c29f24fbc010bc794ef148742af4dd/README.md",
+          "commit": "ef294f40c1c29f24fbc010bc794ef148742af4dd",
+          "path": "README.md",
+          "lines": [
+            1,
+            145
+          ]
+        },
+        {
+          "url": "https://zenodo.org/api/records/5706578",
+          "kind": "dataset record metadata, no archives fetched"
+        },
+        {
+          "url": "https://download.openmmlab.com/mmsegmentation/v0.5/hrnet/fcn_hr18s_512x512_80k_loveda/fcn_hr18s_512x512_80k_loveda_20211210_203228-60a86a7a.pth",
+          "kind": "HTTP HEAD only",
+          "status": 200,
+          "content_length": "16138903"
+        }
+      ]
+    }
+  ],
+  "current_input": {
+    "optical_decoded_channels": 1,
+    "optical_storage_channel_count": "UNKNOWN",
+    "optical_true_RGB_recoverability": "UNKNOWN",
+    "sar_decoded_channels": 1,
+    "sar_encoded_channels": "UNKNOWN",
+    "sar_polarization": "UNKNOWN",
+    "allowed_decoded_dtype": "uint8",
+    "allowed_decoded_range": [
+      0,
+      255
+    ],
+    "observed_pixel_range": "NOT_READ",
+    "current_normalization": "float32/255",
+    "sar_original_radiometric_meaning": "UNKNOWN_CALIBRATION; publisher amplitude normalization0..255 then default MATLAB imadjust and8bit quantization",
+    "raw_physical_backscatter_recoverability": "NOT_ESTABLISHED",
+    "nominal_GSD_m": 1,
+    "actual_patch_GSD": "UNKNOWN",
+    "hw": [
+      256,
+      256
+    ],
+    "additional_physical_bands_verified": false,
+    "input_evidence": [
+      {
+        "url": "https://github.com/Zhshao11/LightMatch/blob/c68a3011a74978cba5d70475392f03d7fdb83ba7/src/lightmatch/data/osdataset.py",
+        "commit": "c68a3011a74978cba5d70475392f03d7fdb83ba7",
+        "path": "src/lightmatch/data/osdataset.py",
+        "lines": [
+          42,
+          56
+        ]
+      },
+      {
+        "url": "https://github.com/xym2009/OSdataset/blob/6763787332536785b79122114f122da3e0ef3be8/README.md",
+        "commit": "6763787332536785b79122114f122da3e0ef3be8",
+        "path": "README.md",
+        "lines": [
+          9,
+          12
+        ]
+      }
+    ]
+  },
+  "common_class_mapping": [
+    {
+      "optical_original_class": "building",
+      "optical_model_id": 1,
+      "sar_original_class": "nominal building",
+      "sar_nominal_code_id": 0,
+      "proposed_unified_class": "building",
+      "semantic_equivalence": "NOMINALLY_YES_WEIGHT_UNVERIFIED",
+      "approved_for_execution": false,
+      "limitation": "Head contract/multi-hot, roof-versus-ground/layover and domain not validated"
+    },
+    {
+      "optical_original_class": "water",
+      "optical_model_id": 3,
+      "sar_original_class": "nominal water",
+      "sar_nominal_code_id": 2,
+      "proposed_unified_class": "water",
+      "semantic_equivalence": "NOMINALLY_YES_WEIGHT_UNVERIFIED",
+      "approved_for_execution": false,
+      "limitation": "Head contract, temporal shorelines/shadow domain not validated"
+    },
+    {
+      "optical_original_class": "road",
+      "optical_model_id": 2,
+      "sar_original_class": "other/road+unknown",
+      "sar_nominal_code_id": 3,
+      "proposed_unified_class": null,
+      "semantic_equivalence": "NO",
+      "approved_for_execution": false,
+      "limitation": "Unknown is not road; public DeepLab末类 is not pure road"
+    },
+    {
+      "optical_original_class": "forest + agricultural",
+      "optical_model_id": [
+        5,
+        6
+      ],
+      "sar_original_class": "vegetation",
+      "sar_nominal_code_id": 1,
+      "proposed_unified_class": null,
+      "semantic_equivalence": "UNCONFIRMED",
+      "approved_for_execution": false,
+      "limitation": "Forest+agriculture not all vegetation; U-Net merges unknown; no forced semantic merge"
+    },
+    {
+      "optical_original_class": "barren",
+      "optical_model_id": 4,
+      "sar_original_class": "unknown/variable bare_land",
+      "sar_nominal_code_id": "UNVERIFIED",
+      "proposed_unified_class": null,
+      "semantic_equivalence": "NO",
+      "approved_for_execution": false,
+      "limitation": "Unknown cannot be assigned barren by variable name"
+    },
+    {
+      "optical_original_class": "background",
+      "optical_model_id": 0,
+      "sar_original_class": "other/unknown",
+      "sar_nominal_code_id": "UNVERIFIED",
+      "proposed_unified_class": null,
+      "semantic_equivalence": "NO",
+      "approved_for_execution": false,
+      "limitation": "Different background sets; NoData also distinct"
+    }
+  ],
+  "interface_assessment": {
+    "approved_common_classes": [],
+    "nominal_conservative_common_classes": [
+      "building",
+      "water"
+    ],
+    "theoretical_unordered_pair_count": 1,
+    "observed_pairs": null,
+    "suitable_for_multiclass_identity_test": false,
+    "binary_warning": "Can only check contour effect if exactly one common class-pair exists; cannot establish class identity contribution",
+    "conditional_if_clean3class_contract_confirmed": [
+      "building",
+      "water",
+      "road"
+    ],
+    "conditional_max_interface_types": 3,
+    "condition": "Verified checkpoint class table with unknown separated; not inferred from_5 filename"
+  },
+  "external_adaptation": {
+    "currently_authorized": false,
+    "extra_training_may_be_needed": true,
+    "does_not_require_new_user_annotations": true,
+    "datasets": [
+      {
+        "name": "FUSAR-Map",
+        "url": "https://shixianzheng.github.io/FUSAR-Map/",
+        "labels": "building vegetation water road unknown",
+        "access": "author Baidu/GoogleDrive dataset index; full archive not fetched",
+        "license": "UNKNOWN needs clarification",
+        "purpose": "Fallback singleSAR multiclass task training with explicitunknown policy if no clean existing head"
+      },
+      {
+        "name": "LoveDA",
+        "url": "https://zenodo.org/records/5706578",
+        "labels": "7 named classes plusNoData",
+        "access": "open record; no data fetched",
+        "license": "noncommercial author terms; inconsistent machine-readable license",
+        "purpose": "Conditional fixed grayscale optical adaptation on external labels if currenttrueRGB absent"
+      }
+    ],
+    "still_to_validate": [
+      "strict complete task weight loading",
+      "input polarization/radiometric/display/scale domain",
+      "shared classes and physical boundary definitions",
+      "independent per-modality predictions",
+      "later separately authorized fixed30 zero-update smoke without selection by geometric results"
+    ]
+  },
+  "search_scope": {
+    "order": "SAR task weights first; optical teacher after SAR vocabulary",
+    "queries": [
+      "SAR semantic segmentation pretrained weights",
+      "FUSAR Map",
+      "SAR land cover segmentation",
+      "SAR segmentation single channel checkpoint"
+    ],
+    "discovery_sources": [
+      "GitHub public repository search",
+      "HuggingFace public model index"
+    ],
+    "verified_sources": [
+      "author project/official GitHub fixed source",
+      "OpenMMLab model index",
+      "Crossref DOI",
+      "arXiv original paper pages",
+      "Zenodo metadata",
+      "Baidu public share directory metadata",
+      "HTTPHEAD task checkpoint"
+    ],
+    "screened_not_retained": [
+      "DOFA/TerraMind backbone or downstream adaptation examples do not by themselves establish current compatible task weights",
+      "WHU-OPT-SAR dataset/fusion/prediction downloads not independent SAR task checkpoint; landusecity/village not building",
+      "GeoSeg explicitly listed backbone download folder not proof of specificLoveDA task weight",
+      "binary oil/flood/road-only and unverified personal demos not multiclass candidates",
+      "DINO/SAM/clusters not directlandcover teachers"
+    ],
+    "limitations": [
+      "No exhaustive global absence claim",
+      "Some GitHub API403; resolved official refs via git ls-remote and raw code",
+      "Generic search failures/noisy snippets not used as facts",
+      "No private project paths/results/sample IDs sent to public search"
+    ],
+    "SourceMux_used": false
+  },
+  "evidence_receipts": [
+    {
+      "source_url": "https://github.com/fudanxu/FUSAR-Map/blob/dfa658b6cb9a01f5d189486555eead80dbc35bcb/README.md",
+      "bytes": 1462,
+      "sha256": "532a53de541e9c5f2b7f9be1e31ed6c41271a122f92f650796802a06d4aa7c1f",
+      "retrieved_date_Asia_Shanghai": "2026-12-08",
+      "content_type": "public documentation, source code or metadata, not weights or dataset content"
+    },
+    {
+      "source_url": "https://github.com/fudanxu/FUSAR-Map/blob/dfa658b6cb9a01f5d189486555eead80dbc35bcb/Model/FUSAR-Map/deeplab_whole.py",
+      "bytes": 8969,
+      "sha256": "fb52ad0ddbeff675ab60fb405a03df59069ec5475cba46882aa6536ae97fc09c",
+      "retrieved_date_Asia_Shanghai": "2026-12-08",
+      "content_type": "public documentation, source code or metadata, not weights or dataset content"
+    },
+    {
+      "source_url": "https://github.com/fudanxu/FUSAR-Map/blob/dfa658b6cb9a01f5d189486555eead80dbc35bcb/Model/FUSAR-Map/deeplab_256_test.py",
+      "bytes": 3811,
+      "sha256": "c319ce6c12fb67903ca13de89ea61ae6ba1a33c6cb322c38385abb49d78c226d",
+      "retrieved_date_Asia_Shanghai": "2026-12-08",
+      "content_type": "public documentation, source code or metadata, not weights or dataset content"
+    },
+    {
+      "source_url": "https://github.com/fudanxu/FUSAR-Map/blob/dfa658b6cb9a01f5d189486555eead80dbc35bcb/Model/FUSAR-Map/Unet_whole.py",
+      "bytes": 9108,
+      "sha256": "242f9c6de5784c885817aef707464a55186388ad8cf5bd521b250e652fad88d2",
+      "retrieved_date_Asia_Shanghai": "2026-12-08",
+      "content_type": "public documentation, source code or metadata, not weights or dataset content"
+    },
+    {
+      "source_url": "https://shixianzheng.github.io/FUSAR-Map/",
+      "bytes": 14452,
+      "sha256": "0206d5fa65e14913fbea51963c39b1d442032c51dfe769296d3b0518e1a51b16",
+      "retrieved_date_Asia_Shanghai": "2026-12-08",
+      "content_type": "public documentation, source code or metadata, not weights or dataset content"
+    },
+    {
+      "source_url": "https://github.com/open-mmlab/mmsegmentation/blob/b040e147adfa027bbc071b624bedf0ae84dfc922/configs/hrnet/metafile.yaml",
+      "bytes": 36768,
+      "sha256": "c626d6d985bf0901a07989caff4c08950843db9283a4e776b763622466df4292",
+      "retrieved_date_Asia_Shanghai": "2026-12-08",
+      "content_type": "public documentation, source code or metadata, not weights or dataset content"
+    },
+    {
+      "source_url": "https://github.com/open-mmlab/mmsegmentation/blob/b040e147adfa027bbc071b624bedf0ae84dfc922/mmseg/datasets/loveda.py",
+      "bytes": 1044,
+      "sha256": "7d7be8afb783c86d11db2266ee48d5b2d0ac926c28566b1ac8d6a480f7be2c0f",
+      "retrieved_date_Asia_Shanghai": "2026-12-08",
+      "content_type": "public documentation, source code or metadata, not weights or dataset content"
+    },
+    {
+      "source_url": "https://github.com/open-mmlab/mmsegmentation/blob/b040e147adfa027bbc071b624bedf0ae84dfc922/configs/_base_/models/fcn_hr18.py",
+      "bytes": 1871,
+      "sha256": "0d5a9a8377c0dab722fbdf03fe4ea226f95c0e1b56df5eae8a2c44e00f4e4237",
+      "retrieved_date_Asia_Shanghai": "2026-12-08",
+      "content_type": "public documentation, source code or metadata, not weights or dataset content"
+    },
+    {
+      "source_url": "https://github.com/open-mmlab/mmsegmentation/blob/b040e147adfa027bbc071b624bedf0ae84dfc922/configs/_base_/datasets/loveda.py",
+      "bytes": 2208,
+      "sha256": "d8a3304326720880aefe9539e23145f68ecc6da60f2385e1b3cd504ac5f2603a",
+      "retrieved_date_Asia_Shanghai": "2026-12-08",
+      "content_type": "public documentation, source code or metadata, not weights or dataset content"
+    },
+    {
+      "source_url": "https://github.com/xym2009/OSdataset/blob/6763787332536785b79122114f122da3e0ef3be8/README.md",
+      "bytes": 3111,
+      "sha256": "19f11379b29be4e68f3bd0dc13b3a7e925069abfc357438b707e9c5a758fe4fe",
+      "retrieved_date_Asia_Shanghai": "2026-12-08",
+      "content_type": "public documentation, source code or metadata, not weights or dataset content"
+    },
+    {
+      "source_url": "https://github.com/Junjue-Wang/LoveDA/blob/ef294f40c1c29f24fbc010bc794ef148742af4dd/README.md",
+      "bytes": 7410,
+      "sha256": "19918c24807368eb2445947033fbeff9844309f9aec4b0955d40c780b0247ba9",
+      "retrieved_date_Asia_Shanghai": "2026-12-08",
+      "content_type": "public documentation, source code or metadata, not weights or dataset content"
+    },
+    {
+      "source_url": "https://zenodo.org/api/records/5706578",
+      "bytes": 6962,
+      "sha256": "a73609b653500ead5355023a67fad95b985956c22ccbbcfb9a38a4b3098b32b0",
+      "retrieved_date_Asia_Shanghai": "2026-12-08",
+      "content_type": "public documentation, source code or metadata, not weights or dataset content"
+    },
+    {
+      "source_url": "https://api.crossref.org/works/10.1109/JSTARS.2021.3063797",
+      "bytes": 7585,
+      "sha256": "5ac21a42fea4d7058121b03a3f8b4f72d03e17e36d74cbe8e26e539ce5392b89",
+      "retrieved_date_Asia_Shanghai": "2026-12-08",
+      "content_type": "public documentation, source code or metadata, not weights or dataset content"
+    }
+  ],
+  "protected": {
+    "sample_manifest_sha256": "f2247fe7150050dc08dc97f0e339d3f226cb849c225405e558cf9ff6469330e9",
+    "source_algorithm_config_sample_changes": false,
+    "old_experiment_files_changed": false
+  },
+  "recommended_unique_next_step": {
+    "action": "Obtain author-confirmed FUSAR specified checkpoint-to-source-to-class contract and license before any download/training",
+    "public_questions": [
+      "which file has clean separate unknown output?",
+      "exact outputchannel order andsourcecommit?",
+      "does published multi-hotcode correspond to releasedweights?",
+      "input polarization/stretch andtasklicense?"
+    ],
+    "new_authorization": "Explicit permission needed if assistant sends an author email/issue; none sent this round",
+    "compute_GPU_hours": 0,
+    "model_download_bytes": 0,
+    "real_image_reads": 0
+  },
+  "counters": {
+    "real_image_reads": 0,
+    "teacher_inferences": 0,
+    "parameter_updates": 0,
+    "model_weight_downloads": 0,
+    "dataset_downloads": 0,
+    "model_weight_body_bytes_read": 0,
+    "dataset_content_bytes_read": 0,
+    "new_dependencies_installed": 0,
+    "external_messages_sent": 0
+  }
+}
