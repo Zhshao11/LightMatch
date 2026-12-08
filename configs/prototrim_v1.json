@@ -1,0 +1,82 @@
+{
+  "schema": "lightmatch.v1",
+  "seed": 20261204,
+  "initialization": "random_pytorch_default",
+  "backbone": {
+    "channels": [
+      24,
+      48,
+      96
+    ],
+    "separate_stems": true,
+    "share_trunk_convolutions": true,
+    "share_normalization_statistics": false,
+    "share_normalization_affine": false,
+    "directional_sar_stem": true,
+    "deploy": false
+  },
+  "context": {
+    "type": "proto_trim",
+    "dim": 64,
+    "dim_sem": 32,
+    "mamba_layers": 1,
+    "router_layers": 2,
+    "num_prototypes": 32,
+    "keep_ratio": 0.25,
+    "bg_bin": 4,
+    "heads": 4,
+    "proto_temp": 0.1
+  },
+  "coarse": {
+    "dim": 32,
+    "temperature": 0.1,
+    "threshold": 1e-05,
+    "budget": 64,
+    "dustbin_initial": 0.0
+  },
+  "fine": {
+    "window": 9,
+    "dim": 32,
+    "temperature": 0.1
+  },
+  "semantic": {
+    "enabled": true,
+    "mode": "train_only_subspace_distill",
+    "teacher_weights": "/mnt/sda/zhushihao/Semantically-guided-disambiguation-matching/external/semantic_teacher_v1/dinov2_vits14_pretrain.pth"
+  },
+  "supervision": {
+    "positive_radius_px": 6.0,
+    "ignore_radius_px": 10.0,
+    "fine_beta_px": 2.0,
+    "coarse_weight": 1.0,
+    "fine_weight": 1.0,
+    "matchability_weight": 0.3,
+    "proto_weight": 0.1,
+    "distill_weight": 0.2,
+    "distill_temp": 0.1,
+    "distill_max_anchors": 128,
+    "training_auxiliary_budget": 16,
+    "reliability": "nominal_geometry_only",
+    "fine_sigma_px": 2.0,
+    "auxiliary_strata": [
+      4,
+      4
+    ],
+    "auxiliary_sampling": "spatial_stratified_unique_source_v1"
+  },
+  "optimizer": {
+    "name": "AdamW",
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "effective_batch": 4,
+    "scheduler": "constant",
+    "precision": "FP32"
+  },
+  "execution": {
+    "allow_formal_training": false,
+    "epochs": 30
+  },
+  "protocol_sha256": "dca2457eb0fc0324eb6fc729dd6eb3286a59cf51523cc6c874c9dcd05131a259",
+  "input_mask_policy": "raster_support_only_no_reference_v1",
+  "resource_track": "module_train_partition_quick8_v3"
+}

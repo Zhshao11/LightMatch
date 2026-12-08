@@ -6,7 +6,7 @@ def sha256(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def canonical(value):return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=True).encode()).hexdigest()
 def load_config(path,root):
     cfg=json.loads(Path(path).read_text())
-    if cfg['schema']!='lightmatch.v0' or cfg['protocol_sha256']!=sha256(Path(root)/'protocols/module_v3.json'):raise ValueError('Configuration/protocol identity mismatch')
+    if cfg['schema'] not in ('lightmatch.v0', 'lightmatch.v1') or cfg['protocol_sha256']!=sha256(Path(root)/'protocols/module_v3.json'):raise ValueError('Configuration/protocol identity mismatch')
     sources=json.loads((Path(root)/'protocols/SOURCES.json').read_text())
     for source in sources:
         if 'snapshot' in source and sha256(Path(root)/source['snapshot'])!=source['sha256']:raise ValueError('Protocol/metric snapshot changed')

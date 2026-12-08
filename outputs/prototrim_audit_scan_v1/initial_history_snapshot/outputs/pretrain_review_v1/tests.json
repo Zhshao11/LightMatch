@@ -1,0 +1,40 @@
+{
+  "tests": 77,
+  "failures": 0,
+  "errors": 3,
+  "skipped": 0,
+  "seconds": 9.778560611070134,
+  "identity": {
+    "code_commit": "c68a3011a74978cba5d70475392f03d7fdb83ba7",
+    "source_tree_sha256": "27b7b9f18475c451fc5ad204aff6586a7da64a8d0d4978e180993e73d80abf59",
+    "protocol_sha256": "dca2457eb0fc0324eb6fc729dd6eb3286a59cf51523cc6c874c9dcd05131a259",
+    "config_sha256": "2109efce845b8949f7eeee05066b17e01eee53ec04c1b6778801461570162885",
+    "data_identity": "synthetic_and_manifest_metadata_only",
+    "weights_state_sha256": "0731e4faabc5bc07098a93a0af9aa10927dcf49e674743de0bdc810b5afcb17c",
+    "git_dirty": true
+  },
+  "synthetic_optimizer_steps": 5,
+  "optimizer_step_log": [
+    {
+      "test": "test_batch4.Batch4.test_10_actual_training_loop_uses_one_batch_call_and_drops_tail_before_load",
+      "index": 1
+    },
+    {
+      "test": "test_fixed_recipe.FixedRecipe.test_04_checkpoint_resume_keeps_optimizer_LR_cursor_and_RNG_exact",
+      "index": 2
+    },
+    {
+      "test": "test_fixed_recipe.FixedRecipe.test_04_checkpoint_resume_keeps_optimizer_LR_cursor_and_RNG_exact",
+      "index": 3
+    },
+    {
+      "test": "test_fixed_recipe.FixedRecipe.test_04_checkpoint_resume_keeps_optimizer_LR_cursor_and_RNG_exact",
+      "index": 4
+    },
+    {
+      "test": "test_fixed_recipe.FixedRecipe.test_04_checkpoint_resume_keeps_optimizer_LR_cursor_and_RNG_exact",
+      "index": 5
+    }
+  ],
+  "real_image_decodes": 0
+}

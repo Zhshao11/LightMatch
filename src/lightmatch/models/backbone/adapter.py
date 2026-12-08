@@ -2,6 +2,7 @@ import copy
 import torch
 from torch import nn
 from .repvgg import RepVGGBlock
+from .directional import RepDirectionBlock
 from lightmatch.geometry import grid,supported
 
 class FeatureBackbone(nn.Module):
@@ -13,6 +14,8 @@ class FeatureBackbone(nn.Module):
         a,b,c=cfg['channels']
         self.optical=nn.ModuleList([RepVGGBlock(1,a,3,2,1),RepVGGBlock(a,b,3,2,1),RepVGGBlock(b,c,3,2,1)])
         self.sar=copy.deepcopy(self.optical)
+        if cfg.get('directional_sar_stem', False):
+            self.sar[0]=RepDirectionBlock(1,a,stride=2,deploy=False)
         for left,right in zip(self.optical[1:],self.sar[1:]):
             right.rbr_dense.conv.weight=left.rbr_dense.conv.weight
             right.rbr_1x1.conv.weight=left.rbr_1x1.conv.weight

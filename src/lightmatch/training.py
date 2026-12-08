@@ -46,7 +46,7 @@ def train_presentations(model, optimizer, scheduler, dataset, epoch, cursor, *,
 
 
 def train_actual_batches(model,optimizer,scheduler,dataset,epoch,cursor,*,device='cpu',actual_batch=4,
-                         drop_last=True,seed=20261204,on_boundary=None,on_presentation=None):
+                         drop_last=True,seed=20261204,on_boundary=None,on_presentation=None,teacher=None):
     """One genuinely batched forward, one backward, and one update per batch.
 
     Old train_presentations remains a named legacy accumulation routine for its
@@ -72,7 +72,7 @@ def train_actual_batches(model,optimizer,scheduler,dataset,epoch,cursor,*,device
         output=model(**inputs)
         loss,detail=training_loss(model,output,matrices if len(group)>1 else matrices[0],
               sampling_identity=identities if len(group)>1 else identities[0],
-              supervision_support_masks=masks)
+              supervision_support_masks=masks,teacher=teacher,images=(inputs['image0'],inputs['image1']))
         if not torch.isfinite(loss):raise FloatingPointError('Nonfinite batch loss')
         loss.backward()
         if any(p.grad is not None and not torch.isfinite(p.grad).all() for p in model.parameters()):

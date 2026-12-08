@@ -1,0 +1,84 @@
+{
+  "server_head": "c68a3011a74978cba5d70475392f03d7fdb83ba7",
+  "server_branch": "codex/semantic-interface-translation-v1",
+  "local_base_commit": "b7b50bda155834d2dc28831a2d299bb2015df3b9",
+  "files": [
+    {
+      "path": "configs/prototrim_v1.json",
+      "sha256": "c5251c3bfc02d898c02ab0c753c59dc7ef682f9b11cc15fb34eab971dec5e69d",
+      "bytes": 2009
+    },
+    {
+      "path": "outputs/pretrain_review_v1/resume_equivalence.json",
+      "sha256": "24019e3b2d294f05114105d764581a750673d5b297a18b93b1b8348040f25fce",
+      "bytes": 5055
+    },
+    {
+      "path": "outputs/pretrain_review_v1/tests.json",
+      "sha256": "d420188075cb4ee4ca3b2ec2fcf3d43278d6cc9c88b45f86e516e57d962525b6",
+      "bytes": 1440
+    },
+    {
+      "path": "outputs/pretrain_review_v1/tests.log",
+      "sha256": "273aa557fd1a33d0358ca60b8f1f171dd848b4ceff393bca75b0607b873dceaf",
+      "bytes": 10636
+    },
+    {
+      "path": "scripts/profile_prototrim.py",
+      "sha256": "67b321d8d8447e59cac8f8652bd25c238cdc187c37e0126b3961973b5f8f3a04",
+      "bytes": 2307
+    },
+    {
+      "path": "src/lightmatch/identity.py",
+      "sha256": "ee1e4b65a947c2a42264ad19b3b10292e7072082eb9c20bd06737826d6464430",
+      "bytes": 4065
+    },
+    {
+      "path": "src/lightmatch/losses/proto_losses.py",
+      "sha256": "245daf8411583451be146a94ec5357c07de2d2f26194509bc8f8a122c48d765b",
+      "bytes": 4989
+    },
+    {
+      "path": "src/lightmatch/losses/supervision.py",
+      "sha256": "6313c31ce5965d03d65586ccd1de982e6075b2a6e7c5ea4d60688ec82cc9e738",
+      "bytes": 10120
+    },
+    {
+      "path": "src/lightmatch/models/backbone/adapter.py",
+      "sha256": "1e6f8b3fba299537e6d7111b27f23aba91ae82c56ace656a4ba6034ea90e8269",
+      "bytes": 2585
+    },
+    {
+      "path": "src/lightmatch/models/backbone/directional.py",
+      "sha256": "de3e8034260ae6e8433467e0612869a858d8d3282dad45a52f65009ff9b7e4fa",
+      "bytes": 2767
+    },
+    {
+      "path": "src/lightmatch/models/context/proto_trim.py",
+      "sha256": "331455d029ca69e07ae95fc9a6fb9fc411cc66a14d980284093b7d900077c86c",
+      "bytes": 19258
+    },
+    {
+      "path": "src/lightmatch/models/matcher.py",
+      "sha256": "0ac127f3daa821aeecdf808bd9df7f928fb72a479bde7a85873ac87a788139b9",
+      "bytes": 10355
+    },
+    {
+      "path": "src/lightmatch/models/semantic/distill.py",
+      "sha256": "03c1272b4f9f3da5021680b440f6013414b2549e16340c9b64d8b545784fe7e9",
+      "bytes": 4792
+    },
+    {
+      "path": "src/lightmatch/training.py",
+      "sha256": "1a9e1b21507a535af619c9ba0e71ecafa3f6390df0a2fe67b1123b80c25dacf9",
+      "bytes": 5515
+    },
+    {
+      "path": "tests/test_prototrim.py",
+      "sha256": "a3fdf28953f403221e9ff9bbb07eee19be0a4437cf369478c2f8d9f196e14ca7",
+      "bytes": 5280
+    }
+  ],
+  "server_original_worktree_untouched": true,
+  "new_local_branch": "codex/prototrim-audit-scan-v1"
+}

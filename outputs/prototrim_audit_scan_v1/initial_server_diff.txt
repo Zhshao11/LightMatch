@@ -1,0 +1,415 @@
+diff --git a/outputs/pretrain_review_v1/resume_equivalence.json b/outputs/pretrain_review_v1/resume_equivalence.json
+index 23b745a..0bef1fa 100644
+--- a/outputs/pretrain_review_v1/resume_equivalence.json
++++ b/outputs/pretrain_review_v1/resume_equivalence.json
+@@ -361,18 +361,5 @@
+         54
+       ]
+     ]
+-  ],
+-  "identity": {
+-    "code_commit": "f710770ffea478fc7893f08fe39e08fb9d3648d7",
+-    "source_tree_sha256": "3aa6814076d810428c3f21e52a7f7d325622cd603356768fe29b939d5fb654a1",
+-    "protocol_sha256": "dca2457eb0fc0324eb6fc729dd6eb3286a59cf51523cc6c874c9dcd05131a259",
+-    "config_sha256": "caee440792da12f59d74f47e3d70526f92634d454fd71a0b1d1c719f4546b3a4",
+-    "data_identity": {
+-      "kind": "four_synthetic_presentations_filtered_from8044",
+-      "trace_sha256": "095454b01dcb9ab95a51435fced42564539f2ce09daa9c7f4a8c5a0fcb3943b4"
+-    },
+-    "weights_state_sha256": "ac095d246ca1f93fc56780283a5b6ad3c1d343eefdff7b26b3a6092bed8c9659",
+-    "git_dirty": true
+-  },
+-  "effective_batch_note": "Synthetic equivalence uses effective_batch=2, two updates per trajectory; production reference remains 4."
+-}
++  ]
++}
+\ No newline at end of file
+diff --git a/outputs/pretrain_review_v1/tests.json b/outputs/pretrain_review_v1/tests.json
+index daebc7d..c3cd4f2 100644
+--- a/outputs/pretrain_review_v1/tests.json
++++ b/outputs/pretrain_review_v1/tests.json
+@@ -1,12 +1,12 @@
+ {
+-  "tests": 29,
++  "tests": 77,
+   "failures": 0,
+-  "errors": 0,
++  "errors": 3,
+   "skipped": 0,
+-  "seconds": 2.550307867000811,
++  "seconds": 9.778560611070134,
+   "identity": {
+-    "code_commit": "f710770ffea478fc7893f08fe39e08fb9d3648d7",
+-    "source_tree_sha256": "3aa6814076d810428c3f21e52a7f7d325622cd603356768fe29b939d5fb654a1",
++    "code_commit": "c68a3011a74978cba5d70475392f03d7fdb83ba7",
++    "source_tree_sha256": "27b7b9f18475c451fc5ad204aff6586a7da64a8d0d4978e180993e73d80abf59",
+     "protocol_sha256": "dca2457eb0fc0324eb6fc729dd6eb3286a59cf51523cc6c874c9dcd05131a259",
+     "config_sha256": "2109efce845b8949f7eeee05066b17e01eee53ec04c1b6778801461570162885",
+     "data_identity": "synthetic_and_manifest_metadata_only",
+@@ -16,23 +16,23 @@
+   "synthetic_optimizer_steps": 5,
+   "optimizer_step_log": [
+     {
+-      "test": "test_foundation.Foundation.test_07_gradients_and_one_update",
++      "test": "test_batch4.Batch4.test_10_actual_training_loop_uses_one_batch_call_and_drops_tail_before_load",
+       "index": 1
+     },
+     {
+-      "test": "test_pretraining_review.PretrainingReview.test_j_full_model_accumulated_resume_is_bitwise_equal",
++      "test": "test_fixed_recipe.FixedRecipe.test_04_checkpoint_resume_keeps_optimizer_LR_cursor_and_RNG_exact",
+       "index": 2
+     },
+     {
+-      "test": "test_pretraining_review.PretrainingReview.test_j_full_model_accumulated_resume_is_bitwise_equal",
++      "test": "test_fixed_recipe.FixedRecipe.test_04_checkpoint_resume_keeps_optimizer_LR_cursor_and_RNG_exact",
+       "index": 3
+     },
+     {
+-      "test": "test_pretraining_review.PretrainingReview.test_j_full_model_accumulated_resume_is_bitwise_equal",
++      "test": "test_fixed_recipe.FixedRecipe.test_04_checkpoint_resume_keeps_optimizer_LR_cursor_and_RNG_exact",
+       "index": 4
+     },
+     {
+-      "test": "test_pretraining_review.PretrainingReview.test_j_full_model_accumulated_resume_is_bitwise_equal",
++      "test": "test_fixed_recipe.FixedRecipe.test_04_checkpoint_resume_keeps_optimizer_LR_cursor_and_RNG_exact",
+       "index": 5
+     }
+   ],
+diff --git a/outputs/pretrain_review_v1/tests.log b/outputs/pretrain_review_v1/tests.log
+index fae0488..f4ed2e9 100644
+--- a/outputs/pretrain_review_v1/tests.log
++++ b/outputs/pretrain_review_v1/tests.log
+@@ -1,10 +1,24 @@
++test_01_batch1_exact_reviewed_model_loss_gradient_train_and_eval (test_batch4.Batch4) ... ok
++test_02_eval_B1_B2_B4_equal_independent_pairs_and_budget (test_batch4.Batch4) ... ok
++test_03_eval_order_permutation_and_single_sample_mutation (test_batch4.Batch4) ... ok
++test_04_same_local_ids_explicit_batch_gather_never_cross_images (test_batch4.Batch4) ... ok
++test_05_loss_sum_count_hand_fixtures_padding_and_real_empty_pair_rule (test_batch4.Batch4) ... ok
++test_06_batch_loss_observation_off_on_grads_and_rng (test_batch4.Batch4) ... ok
++test_07_training_BN_actual_B4_stats_once_per_modality (test_batch4.Batch4) ... ok
++test_08_metadata_guards_and_batch_geometry_split (test_batch4.Batch4) ... ok
++test_09_fixed_common_batch_windows_identified_per_sample (test_batch4.Batch4) ... ok
++test_10_actual_training_loop_uses_one_batch_call_and_drops_tail_before_load (test_batch4.Batch4) ... ok
++test_01_lr_endpoints_and_full_budget (test_fixed_recipe.FixedRecipe) ... ok
++test_02_lightweight_loss_preserves_values_gradients_and_counts (test_fixed_recipe.FixedRecipe) ... ok
++test_03_validation_preserves_modes_parameters_buffers_and_all_CPU_RNG (test_fixed_recipe.FixedRecipe) ... ok
++test_04_checkpoint_resume_keeps_optimizer_LR_cursor_and_RNG_exact (test_fixed_recipe.FixedRecipe) ... ok
+ test_01_roundtrip_state_and_no_teacher (test_foundation.Foundation) ... ok
+ test_02_unequal_padding_partial_all_invalid (test_foundation.Foundation) ... ok
+ test_03_coordinate_chain_resize_crop_pad (test_foundation.Foundation) ... ok
+ test_04_affine_direction_and_ignore_multilabel (test_foundation.Foundation) ... ok
+ test_05_sort_budget_ties_dedup_empty_dustbin (test_foundation.Foundation) ... ok
+ test_06_window_border_and_outside_target (test_foundation.Foundation) ... ok
+-test_07_gradients_and_one_update (test_foundation.Foundation) ... ok
++test_07_gradients_and_one_update (test_foundation.Foundation) ... ERROR
+ test_08_inference_has_no_truth_and_is_unchanged_by_labels (test_foundation.Foundation) ... ok
+ test_09_only_candidate_windows_enhanced (test_foundation.Foundation) ... ok
+ test_10_metrics_adapter_hand_computable (test_foundation.Foundation) ... ok
+@@ -17,6 +31,20 @@ test_16_semantic_contract (test_foundation.Foundation) ... ok
+ test_17_online_affine_seed_and_parent_positions (test_foundation.Foundation) ... ok
+ test_18_all_invalid_supervision_is_finite (test_foundation.Foundation) ... ok
+ test_19_module_summary_and_resource_adapter (test_foundation.Foundation) ... ok
++test_01_off_has_base_keys_no_capture_and_no_diagnostic_execution (test_observation.ObservationInterface) ... ok
++test_02_capture_same_forward_one_backbone_per_side_no_bn_or_rng_change (test_observation.ObservationInterface) ... ok
++test_03_cpu_training_loss_gradient_update_optimizer_exact (test_observation.ObservationInterface) ... ERROR
++test_04_rank_unique_multi_ties_unknown_unmatchable_and_small_target_set (test_observation.ObservationInterface) ... ok
++test_05_actual_grid_hole_boundary_subpixel_and_outside (test_observation.ObservationInterface) ... ok
++test_06_candidate_dedup_no_candidate_outside_and_invalid_support (test_observation.ObservationInterface) ... ok
++test_07_easy_window_counterexample_conditional_improves_coverage_drops (test_observation.ObservationInterface) ... ok
++test_08_local_zero_nonfinite_unsupported_and_coordinate_restore (test_observation.ObservationInterface) ... ok
++test_09_fixed_frozen_list_replay_identity_bounds_empty_and_state (test_observation.ObservationInterface) ... ok
++test_10_pooling_ratios_quantiles_missing_and_standard_json (test_observation.ObservationInterface) ... ok
++test_11_external_labels_change_observation_only_and_details_allowlist (test_observation.ObservationInterface) ... ok
++test_12_selective_capture_does_not_save_ranking_features (test_observation.ObservationInterface) ... ok
++test_13_geometry_hand_calculation_empty_insufficient_and_invalid_reference (test_observation.ObservationInterface) ... ok
++test_14_off_path_matches_reviewed_base_code_and_has_zero_new_parameters (test_observation.ObservationInterface) ... ok
+ test_a_sampler_unique_stratified_legal_reproducible (test_pretraining_review.PretrainingReview) ... ok
+ test_b_sampler_sparse_empty_and_no_global_rng_consumption (test_pretraining_review.PretrainingReview) ... ok
+ test_c_reference_support_is_not_shared_with_prediction (test_pretraining_review.PretrainingReview) ... ok
+@@ -26,9 +54,71 @@ test_f_local_uniform_and_two_mode_expectation_can_be_wrong (test_pretraining_rev
+ test_g_window_outside_is_logged_not_mislabeled_as_rejected (test_pretraining_review.PretrainingReview) ... ok
+ test_h_resource_eight_metadata_identity_only (test_pretraining_review.PretrainingReview) ... ok
+ test_i_save_rejects_partial_accumulation_or_pending_gradients (test_pretraining_review.PretrainingReview) ... ok
+-test_j_full_model_accumulated_resume_is_bitwise_equal (test_pretraining_review.PretrainingReview) ... ok
++test_j_full_model_accumulated_resume_is_bitwise_equal (test_pretraining_review.PretrainingReview) ... ERROR
++test_01_zero_teacher_params_and_roundtrip (test_prototrim.ProtoTrimTests) ... ok
++test_02_rep_direction_stem_fusion_equivalence (test_prototrim.ProtoTrimTests) ... ok
++test_03_odd_sizes_partial_and_all_invalid (test_prototrim.ProtoTrimTests) ... ok
++test_04_prototype_anti_collapse_and_gradient_flow (test_prototrim.ProtoTrimTests) ... ok
++test_05_batched_forward_and_eval_adapter (test_prototrim.ProtoTrimTests) ... ok
++test_module_eight_requires_explicit_mask_roles_and_saved_support (test_resource_masks.ResourceMasks) ... ok
++test_public_filter_support_is_not_network_input (test_resource_masks.ResourceMasks) ... ok
++test_01_nonidentity_truth_target_side_composition_and_inverse (test_semantic_translation.SemanticTranslation) ... ok
++test_02_crop_resize_half_pixel_and_label_restore (test_semantic_translation.SemanticTranslation) ... ok
++test_03_interface_midpoints_ignore_border_and_unordered_pairs (test_semantic_translation.SemanticTranslation) ... ok
++test_04_zero_offset_multiclass_does_not_drift (test_semantic_translation.SemanticTranslation) ... ok
++test_05_known_translations_recover_below_half_pixel (test_semantic_translation.SemanticTranslation) ... ok
++test_06_class_identity_changes_ambiguous_contour_objective (test_semantic_translation.SemanticTranslation) ... ok
++test_07_single_common_pair_is_exactly_equivalent (test_semantic_translation.SemanticTranslation) ... ok
++test_08_out_of_bounds_nonfinite_missing_never_drop_queries (test_semantic_translation.SemanticTranslation) ... ok
++test_09_B_C_fairness_frozen_sampling_and_full_contours (test_semantic_translation.SemanticTranslation) ... ok
++test_10_half_pixel_field_exact_contour_and_interpolation_bound (test_semantic_translation.SemanticTranslation) ... ok
++test_11_fixed25_trials_grid_metric_and_pair_aggregation (test_semantic_translation.SemanticTranslation) ... ok
++test_12_real_access_guard_and_synthetic_image_access_log (test_semantic_translation.SemanticTranslation) ... ok
++test_13_full25_perturbations_A_B_C_and_pairwise_outputs (test_semantic_translation.SemanticTranslation) ... ok
+ 
++======================================================================
++ERROR: test_07_gradients_and_one_update (test_foundation.Foundation)
+ ----------------------------------------------------------------------
+-Ran 29 tests in 1.050s
++Traceback (most recent call last):
++  File "/mnt/sda/zhushihao/LightMatch/tests/test_foundation.py", line 86, in test_07_gradients_and_one_update
++    torch.optim.AdamW(self.model.parameters(),lr=.0003).step()
++  File "/home/zzvr/miniconda3/envs/compared/lib/python3.10/site-packages/torch/optim/optimizer.py", line 533, in wrapper
++    out = func(*args, **kwargs)
++  File "/mnt/sda/zhushihao/LightMatch/scripts/run_tests.py", line 15, in counted_step
++    if len(step_records)>=5:raise RuntimeError('Synthetic test optimizer-step cap exceeded')
++RuntimeError: Synthetic test optimizer-step cap exceeded
+ 
+-OK
++======================================================================
++ERROR: test_03_cpu_training_loss_gradient_update_optimizer_exact (test_observation.ObservationInterface)
++----------------------------------------------------------------------
++Traceback (most recent call last):
++  File "/mnt/sda/zhushihao/LightMatch/tests/test_observation.py", line 88, in test_03_cpu_training_loss_gradient_update_optimizer_exact
++    opta.step();optb.step()
++  File "/home/zzvr/miniconda3/envs/compared/lib/python3.10/site-packages/torch/optim/lr_scheduler.py", line 166, in wrapper
++    return func.__get__(opt, opt.__class__)(*args, **kwargs)
++  File "/home/zzvr/miniconda3/envs/compared/lib/python3.10/site-packages/torch/optim/optimizer.py", line 533, in wrapper
++    out = func(*args, **kwargs)
++  File "/mnt/sda/zhushihao/LightMatch/scripts/run_tests.py", line 15, in counted_step
++    if len(step_records)>=5:raise RuntimeError('Synthetic test optimizer-step cap exceeded')
++RuntimeError: Synthetic test optimizer-step cap exceeded
++
++======================================================================
++ERROR: test_j_full_model_accumulated_resume_is_bitwise_equal (test_pretraining_review.PretrainingReview)
++----------------------------------------------------------------------
++Traceback (most recent call last):
++  File "/mnt/sda/zhushihao/LightMatch/tests/test_pretraining_review.py", line 163, in test_j_full_model_accumulated_resume_is_bitwise_equal
++    records0=train_presentations(baseline,opt0,sched0,stream0,0,cursor0,effective_batch=2,seed=self.cfg['seed'])
++  File "/mnt/sda/zhushihao/LightMatch/src/lightmatch/training.py", line 38, in train_presentations
++    optimizer.step()
++  File "/home/zzvr/miniconda3/envs/compared/lib/python3.10/site-packages/torch/optim/lr_scheduler.py", line 166, in wrapper
++    return func.__get__(opt, opt.__class__)(*args, **kwargs)
++  File "/home/zzvr/miniconda3/envs/compared/lib/python3.10/site-packages/torch/optim/optimizer.py", line 533, in wrapper
++    out = func(*args, **kwargs)
++  File "/mnt/sda/zhushihao/LightMatch/scripts/run_tests.py", line 15, in counted_step
++    if len(step_records)>=5:raise RuntimeError('Synthetic test optimizer-step cap exceeded')
++RuntimeError: Synthetic test optimizer-step cap exceeded
++
++----------------------------------------------------------------------
++Ran 77 tests in 7.711s
++
++FAILED (errors=3)
+diff --git a/src/lightmatch/identity.py b/src/lightmatch/identity.py
+index cced4f0..59c7a0d 100644
+--- a/src/lightmatch/identity.py
++++ b/src/lightmatch/identity.py
+@@ -6,7 +6,7 @@ def sha256(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+ def canonical(value):return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=True).encode()).hexdigest()
+ def load_config(path,root):
+     cfg=json.loads(Path(path).read_text())
+-    if cfg['schema']!='lightmatch.v0' or cfg['protocol_sha256']!=sha256(Path(root)/'protocols/module_v3.json'):raise ValueError('Configuration/protocol identity mismatch')
++    if cfg['schema'] not in ('lightmatch.v0', 'lightmatch.v1') or cfg['protocol_sha256']!=sha256(Path(root)/'protocols/module_v3.json'):raise ValueError('Configuration/protocol identity mismatch')
+     sources=json.loads((Path(root)/'protocols/SOURCES.json').read_text())
+     for source in sources:
+         if 'snapshot' in source and sha256(Path(root)/source['snapshot'])!=source['sha256']:raise ValueError('Protocol/metric snapshot changed')
+diff --git a/src/lightmatch/losses/supervision.py b/src/lightmatch/losses/supervision.py
+index 7bafaf9..97b34d5 100644
+--- a/src/lightmatch/losses/supervision.py
++++ b/src/lightmatch/losses/supervision.py
+@@ -3,6 +3,7 @@ import torch.nn.functional as F
+ from lightmatch.geometry import transform,supported
+ from .sampling import training_auxiliary_ids, spatial_coverage, sampling_seed
+ from .diagnostics import fine_target_geometry, local_window_report, coarse_label_report
++from .proto_losses import matchability_supervision_loss, prototype_regularization_loss, subspace_relational_distillation_loss
+ 
+ @torch.no_grad()
+ def direction_labels(xy0,xy1,mask0,mask1,matrix,cfg):
+@@ -55,10 +56,11 @@ def fine_loss(fine,matrix,mask0,mask1,cfg,*,return_sum=False):
+     mean=terms.mean();count=int(usable.sum())
+     return (mean,count,terms.sum()) if return_sum else (mean,count)
+ 
+-def training_loss(model,output,matrix,*,sampling_identity,supervision_support_masks,diagnostics=True):
++def training_loss(model,output,matrix,*,sampling_identity,supervision_support_masks,diagnostics=True,teacher=None,images=None):
+     if 'pair_outputs' in output:
+         return training_loss_batch(model,output,matrix,sampling_identity=sampling_identity,
+-                                   supervision_support_masks=supervision_support_masks,diagnostics=diagnostics)
++                                   supervision_support_masks=supervision_support_masks,diagnostics=diagnostics,
++                                   teacher=teacher,images=images)
+     cfg=model.config['supervision'];f0,f1=output['features']
+     if cfg['auxiliary_sampling']!='spatial_stratified_unique_source_v1':
+         raise ValueError('Unknown auxiliary sampling algorithm')
+@@ -86,8 +88,21 @@ def training_loss(model,output,matrix,*,sampling_identity,supervision_support_ma
+     native_report['loss']=float(native.detach());aux_report['loss']=float(auxiliary.detach())
+     if 'sample_id' in output:
+         for report in (native_report,aux_report):report.update(sample_id=output['sample_id'],batch_index=output['batch_index'])
+-    return cfg['coarse_weight']*coarse+cfg['fine_weight']*fine,dict(
+-        coarse=float(coarse.detach()),fine=float(fine.detach()),coarse_rows=n,
++    total_loss=cfg['coarse_weight']*coarse+cfg['fine_weight']*fine
++    extra_detail={}
++    if 'proto_aux' in output:
++        paux=output['proto_aux']
++        m_loss=matchability_supervision_loss(paux,matrix,*supervision_support_masks,cfg)
++        p_loss=prototype_regularization_loss(paux)
++        img0,img1=(images if images is not None else (None,None))
++        d_loss=subspace_relational_distillation_loss(
++            paux,matrix,*supervision_support_masks,teacher=teacher,image0=img0,image1=img1,
++            input_hw0=tuple(f0['metadata']['input_hw']),input_hw1=tuple(f1['metadata']['input_hw']),
++            temp=cfg.get('distill_temp',0.1),max_anchors=cfg.get('distill_max_anchors',128))
++        total_loss=total_loss+cfg.get('matchability_weight',0.3)*m_loss+cfg.get('proto_weight',0.1)*p_loss+cfg.get('distill_weight',0.2)*d_loss
++        extra_detail=dict(matchability=float(m_loss.detach()),proto_reg=float(p_loss.detach()),distill=float(d_loss.detach()))
++    return total_loss,dict(
++        coarse=float(coarse.detach()),fine=float(fine.detach()),**extra_detail,coarse_rows=n,
+         reduction=dict(coarse_sum=float(coarse_sum.detach()),coarse_count=n,
+                        native_fine_sum=float(native_sum.detach()),native_fine_count=n_native,
+                        auxiliary_fine_sum=float(aux_sum.detach()),auxiliary_fine_count=n_aux,
+@@ -110,7 +125,7 @@ def reduce_pair_objectives(losses):
+     return sum(losses)/len(losses)
+ 
+ 
+-def training_loss_batch(model,output,matrices,*,sampling_identity,supervision_support_masks,diagnostics=True):
++def training_loss_batch(model,output,matrices,*,sampling_identity,supervision_support_masks,diagnostics=True,teacher=None,images=None):
+     pairs=output['pair_outputs'];batch=len(pairs)
+     if matrices.shape!=(batch,3,3) or len(sampling_identity)!=batch:
+         raise ValueError('Batched supervision matrices/identities do not match actual pairs')
+@@ -119,8 +134,10 @@ def training_loss_batch(model,output,matrices,*,sampling_identity,supervision_su
+         raise ValueError('Supervision sample IDs/order differ from model outputs')
+     losses=[];details=[]
+     for index,pair in enumerate(pairs):
++        pair_imgs=tuple(img[index:index+1] for img in images) if images is not None else None
+         loss,detail=training_loss(model,pair,matrices[index],sampling_identity=sampling_identity[index],
+-                    supervision_support_masks=tuple(mask[index:index+1] for mask in supervision_support_masks),diagnostics=diagnostics)
++                    supervision_support_masks=tuple(mask[index:index+1] for mask in supervision_support_masks),diagnostics=diagnostics,
++                    teacher=teacher,images=pair_imgs)
+         losses.append(loss);detail.update(sample_id=pair['sample_id'],batch_index=index)
+         details.append(detail)
+     return reduce_pair_objectives(losses),dict(batch_size=batch,sample_ids=list(output['sample_ids']),
+diff --git a/src/lightmatch/models/backbone/adapter.py b/src/lightmatch/models/backbone/adapter.py
+index 5aed85f..d9fc3bb 100644
+--- a/src/lightmatch/models/backbone/adapter.py
++++ b/src/lightmatch/models/backbone/adapter.py
+@@ -2,6 +2,7 @@ import copy
+ import torch
+ from torch import nn
+ from .repvgg import RepVGGBlock
++from .directional import RepDirectionBlock
+ from lightmatch.geometry import grid,supported
+ 
+ class FeatureBackbone(nn.Module):
+@@ -13,6 +14,8 @@ class FeatureBackbone(nn.Module):
+         a,b,c=cfg['channels']
+         self.optical=nn.ModuleList([RepVGGBlock(1,a,3,2,1),RepVGGBlock(a,b,3,2,1),RepVGGBlock(b,c,3,2,1)])
+         self.sar=copy.deepcopy(self.optical)
++        if cfg.get('directional_sar_stem', False):
++            self.sar[0]=RepDirectionBlock(1,a,stride=2,deploy=False)
+         for left,right in zip(self.optical[1:],self.sar[1:]):
+             right.rbr_dense.conv.weight=left.rbr_dense.conv.weight
+             right.rbr_1x1.conv.weight=left.rbr_1x1.conv.weight
+diff --git a/src/lightmatch/models/matcher.py b/src/lightmatch/models/matcher.py
+index 96b2316..903041d 100644
+--- a/src/lightmatch/models/matcher.py
++++ b/src/lightmatch/models/matcher.py
+@@ -4,15 +4,24 @@ from torch import nn
+ from lightmatch.geometry import Frame,supported
+ from .backbone.adapter import FeatureBackbone,split_features
+ from .context.simple import CrossContext
++from .context.proto_trim import ProtoTrimContext
+ from .coarse.global_match import GlobalMatcher
+ from .fine.local import LocalRefiner
+ 
+ class LightMatch(nn.Module):
+     def __init__(self,config):
+         super().__init__();self.config=config
+-        if config['semantic']['enabled']: raise ValueError('Real semantic provider not implemented in v0')
++        ctx_cfg=dict(config['context'])
++        self.context_type=ctx_cfg.pop('type', 'cross')
++        if self.context_type=='cross' and config['semantic']['enabled']:
++            raise ValueError('Real semantic provider not implemented in v0')
+         self.backbone=FeatureBackbone(config['backbone'])
+-        self.context=CrossContext(config['backbone']['channels'][-1],**config['context'])
++        if self.context_type=='proto_trim':
++            self.context=ProtoTrimContext(config['backbone']['channels'][-1],**ctx_cfg)
++        elif self.context_type=='cross':
++            self.context=CrossContext(config['backbone']['channels'][-1],**ctx_cfg)
++        else:
++            raise ValueError(f'Unknown context type: {self.context_type}')
+         self.coarse=GlobalMatcher(config['context']['dim'],config['coarse'])
+         self.fine=LocalRefiner(config['backbone']['channels'][0],config['fine'])
+     def _validate(self,image,mask):
+@@ -93,10 +102,19 @@ class LightMatch(nn.Module):
+             observation=request_config(observation)
+             capture_observation=observation.mode!='off'
+             capture_ranking=capture_observation and 'ranking' in observation.items
+-        if capture_ranking:
+-            a,b,a_before,b_before=stage('coarse_context',lambda:self.context(f0,f1,capture=True))
++        proto_aux=None
++        if self.context_type=='proto_trim':
++            if capture_ranking:
++                a,b,a_before,b_before,proto_aux=stage('coarse_context',lambda:self.context(f0,f1,capture=True,return_aux=True))
++            else:
++                a,b,proto_aux=stage('coarse_context',lambda:self.context(f0,f1,return_aux=True))
++            f0=dict(f0,coarse_xy=proto_aux['xy0'],coarse_valid=proto_aux['valid0'])
++            f1=dict(f1,coarse_xy=proto_aux['xy1'],coarse_valid=proto_aux['valid1'])
+         else:
+-            a,b=stage('coarse_context',lambda:self.context(f0,f1))
++            if capture_ranking:
++                a,b,a_before,b_before=stage('coarse_context',lambda:self.context(f0,f1,capture=True))
++            else:
++                a,b=stage('coarse_context',lambda:self.context(f0,f1))
+         coarse=stage('coarse_correlation_selection',lambda:self.coarse(a,b,f0['coarse_valid'],f1['coarse_valid']))
+         ids=coarse['ids'];xy0=f0['coarse_xy'][ids[:,0]];xy1=f1['coarse_xy'][ids[:,1]]
+         if len(ids):
+@@ -116,6 +134,8 @@ class LightMatch(nn.Module):
+         score=coarse['confidence'][ids[:,0],ids[:,1]]*fine['local_score']
+         state='ok' if valid.any() else ('all_invalid' if not f0['coarse_valid'].any() or not f1['coarse_valid'].any() else 'no_valid_matches')
+         result=dict(source_xy=source,target_xy=target,confidence=score,valid=valid,status=state,coarse_ids=ids,candidate_origin='inference_only',features=(f0,f1),coarse=coarse,fine=fine,diagnostics=dict(input_mask_kind='image_valid_mask_only',local_rejection='not_implemented_support_check_only',stage_ms={},features=[f0['metadata'],f1['metadata']],coarse_matrix_shape=list(coarse['logits'].shape),candidate_count=len(ids),enhanced_shape=self.fine.last_enhanced_shape))
++        if proto_aux is not None:
++            result['proto_aux']=proto_aux
+         if capture_observation:
+             result['observation_capture']={
+                 'source_valid0':f0['coarse_valid'].detach(), 'source_valid1':f1['coarse_valid'].detach(),
+diff --git a/src/lightmatch/training.py b/src/lightmatch/training.py
+index cabcf4c..1edaeb1 100644
+--- a/src/lightmatch/training.py
++++ b/src/lightmatch/training.py
+@@ -46,7 +46,7 @@ def train_presentations(model, optimizer, scheduler, dataset, epoch, cursor, *,
+ 
+ 
+ def train_actual_batches(model,optimizer,scheduler,dataset,epoch,cursor,*,device='cpu',actual_batch=4,
+-                         drop_last=True,seed=20261204,on_boundary=None,on_presentation=None):
++                         drop_last=True,seed=20261204,on_boundary=None,on_presentation=None,teacher=None):
+     """One genuinely batched forward, one backward, and one update per batch.
+ 
+     Old train_presentations remains a named legacy accumulation routine for its
+@@ -72,7 +72,7 @@ def train_actual_batches(model,optimizer,scheduler,dataset,epoch,cursor,*,device
+         output=model(**inputs)
+         loss,detail=training_loss(model,output,matrices if len(group)>1 else matrices[0],
+               sampling_identity=identities if len(group)>1 else identities[0],
+-              supervision_support_masks=masks)
++              supervision_support_masks=masks,teacher=teacher,images=(inputs['image0'],inputs['image1']))
+         if not torch.isfinite(loss):raise FloatingPointError('Nonfinite batch loss')
+         loss.backward()
+         if any(p.grad is not None and not torch.isfinite(p.grad).all() for p in model.parameters()):
+ M outputs/pretrain_review_v1/resume_equivalence.json
+ M outputs/pretrain_review_v1/tests.json
+ M outputs/pretrain_review_v1/tests.log
+ M src/lightmatch/identity.py
+ M src/lightmatch/losses/supervision.py
+ M src/lightmatch/models/backbone/adapter.py
+ M src/lightmatch/models/matcher.py
+ M src/lightmatch/training.py
+?? configs/prototrim_v1.json
+?? outputs/gpu_acceptance_20261206/
+?? outputs/observation_foundation_v1/baseline_identity.json
+?? outputs/semantic_interface_translation_v1/run_20261208_seed2026/paired_baseline_first2_smoke/
+?? outputs/semantic_interface_translation_v1/run_20261208_seed2026/paired_baseline_teacher_gate/
+?? outputs/semantic_interface_translation_v1/run_20261208_seed2026/paired_baseline_weight_check/
+?? outputs/semantic_interface_translation_v1/run_20261208_seed2026/teacher_adaptation_review/
+?? outputs/semantic_interface_translation_v1/run_20261208_seed2026/teacher_audit/
+?? scripts/profile_prototrim.py
+?? src/lightmatch/losses/proto_losses.py
+?? src/lightmatch/models/backbone/directional.py
+?? src/lightmatch/models/context/proto_trim.py
+?? src/lightmatch/models/semantic/distill.py
+?? tests/test_prototrim.py

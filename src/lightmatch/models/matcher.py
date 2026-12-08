@@ -4,15 +4,24 @@ from torch import nn
 from lightmatch.geometry import Frame,supported
 from .backbone.adapter import FeatureBackbone,split_features
 from .context.simple import CrossContext
+from .context.proto_trim import ProtoTrimContext
 from .coarse.global_match import GlobalMatcher
 from .fine.local import LocalRefiner
 
 class LightMatch(nn.Module):
     def __init__(self,config):
         super().__init__();self.config=config
-        if config['semantic']['enabled']: raise ValueError('Real semantic provider not implemented in v0')
+        ctx_cfg=dict(config['context'])
+        self.context_type=ctx_cfg.pop('type', 'cross')
+        if self.context_type=='cross' and config['semantic']['enabled']:
+            raise ValueError('Real semantic provider not implemented in v0')
         self.backbone=FeatureBackbone(config['backbone'])
-        self.context=CrossContext(config['backbone']['channels'][-1],**config['context'])
+        if self.context_type=='proto_trim':
+            self.context=ProtoTrimContext(config['backbone']['channels'][-1],**ctx_cfg)
+        elif self.context_type=='cross':
+            self.context=CrossContext(config['backbone']['channels'][-1],**ctx_cfg)
+        else:
+            raise ValueError(f'Unknown context type: {self.context_type}')
         self.coarse=GlobalMatcher(config['context']['dim'],config['coarse'])
         self.fine=LocalRefiner(config['backbone']['channels'][0],config['fine'])
     def _validate(self,image,mask):
@@ -93,10 +102,19 @@ class LightMatch(nn.Module):
             observation=request_config(observation)
             capture_observation=observation.mode!='off'
             capture_ranking=capture_observation and 'ranking' in observation.items
-        if capture_ranking:
-            a,b,a_before,b_before=stage('coarse_context',lambda:self.context(f0,f1,capture=True))
+        proto_aux=None
+        if self.context_type=='proto_trim':
+            if capture_ranking:
+                a,b,a_before,b_before,proto_aux=stage('coarse_context',lambda:self.context(f0,f1,capture=True,return_aux=True))
+            else:
+                a,b,proto_aux=stage('coarse_context',lambda:self.context(f0,f1,return_aux=True))
+            f0=dict(f0,coarse_xy=proto_aux['xy0'],coarse_valid=proto_aux['valid0'])
+            f1=dict(f1,coarse_xy=proto_aux['xy1'],coarse_valid=proto_aux['valid1'])
         else:
-            a,b=stage('coarse_context',lambda:self.context(f0,f1))
+            if capture_ranking:
+                a,b,a_before,b_before=stage('coarse_context',lambda:self.context(f0,f1,capture=True))
+            else:
+                a,b=stage('coarse_context',lambda:self.context(f0,f1))
         coarse=stage('coarse_correlation_selection',lambda:self.coarse(a,b,f0['coarse_valid'],f1['coarse_valid']))
         ids=coarse['ids'];xy0=f0['coarse_xy'][ids[:,0]];xy1=f1['coarse_xy'][ids[:,1]]
         if len(ids):
@@ -116,6 +134,8 @@ class LightMatch(nn.Module):
         score=coarse['confidence'][ids[:,0],ids[:,1]]*fine['local_score']
         state='ok' if valid.any() else ('all_invalid' if not f0['coarse_valid'].any() or not f1['coarse_valid'].any() else 'no_valid_matches')
         result=dict(source_xy=source,target_xy=target,confidence=score,valid=valid,status=state,coarse_ids=ids,candidate_origin='inference_only',features=(f0,f1),coarse=coarse,fine=fine,diagnostics=dict(input_mask_kind='image_valid_mask_only',local_rejection='not_implemented_support_check_only',stage_ms={},features=[f0['metadata'],f1['metadata']],coarse_matrix_shape=list(coarse['logits'].shape),candidate_count=len(ids),enhanced_shape=self.fine.last_enhanced_shape))
+        if proto_aux is not None:
+            result['proto_aux']=proto_aux
         if capture_observation:
             result['observation_capture']={
                 'source_valid0':f0['coarse_valid'].detach(), 'source_valid1':f1['coarse_valid'].detach(),

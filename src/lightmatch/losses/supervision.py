@@ -3,6 +3,7 @@ import torch.nn.functional as F
 from lightmatch.geometry import transform,supported
 from .sampling import training_auxiliary_ids, spatial_coverage, sampling_seed
 from .diagnostics import fine_target_geometry, local_window_report, coarse_label_report
+from .proto_losses import matchability_supervision_loss, prototype_regularization_loss, subspace_relational_distillation_loss
 
 @torch.no_grad()
 def direction_labels(xy0,xy1,mask0,mask1,matrix,cfg):
@@ -55,10 +56,11 @@ def fine_loss(fine,matrix,mask0,mask1,cfg,*,return_sum=False):
     mean=terms.mean();count=int(usable.sum())
     return (mean,count,terms.sum()) if return_sum else (mean,count)
 
-def training_loss(model,output,matrix,*,sampling_identity,supervision_support_masks,diagnostics=True):
+def training_loss(model,output,matrix,*,sampling_identity,supervision_support_masks,diagnostics=True,teacher=None,images=None):
     if 'pair_outputs' in output:
         return training_loss_batch(model,output,matrix,sampling_identity=sampling_identity,
-                                   supervision_support_masks=supervision_support_masks,diagnostics=diagnostics)
+                                   supervision_support_masks=supervision_support_masks,diagnostics=diagnostics,
+                                   teacher=teacher,images=images)
     cfg=model.config['supervision'];f0,f1=output['features']
     if cfg['auxiliary_sampling']!='spatial_stratified_unique_source_v1':
         raise ValueError('Unknown auxiliary sampling algorithm')
@@ -86,8 +88,21 @@ def training_loss(model,output,matrix,*,sampling_identity,supervision_support_ma
     native_report['loss']=float(native.detach());aux_report['loss']=float(auxiliary.detach())
     if 'sample_id' in output:
         for report in (native_report,aux_report):report.update(sample_id=output['sample_id'],batch_index=output['batch_index'])
-    return cfg['coarse_weight']*coarse+cfg['fine_weight']*fine,dict(
-        coarse=float(coarse.detach()),fine=float(fine.detach()),coarse_rows=n,
+    total_loss=cfg['coarse_weight']*coarse+cfg['fine_weight']*fine
+    extra_detail={}
+    if 'proto_aux' in output:
+        paux=output['proto_aux']
+        m_loss=matchability_supervision_loss(paux,matrix,*supervision_support_masks,cfg)
+        p_loss=prototype_regularization_loss(paux)
+        img0,img1=(images if images is not None else (None,None))
+        d_loss=subspace_relational_distillation_loss(
+            paux,matrix,*supervision_support_masks,teacher=teacher,image0=img0,image1=img1,
+            input_hw0=tuple(f0['metadata']['input_hw']),input_hw1=tuple(f1['metadata']['input_hw']),
+            temp=cfg.get('distill_temp',0.1),max_anchors=cfg.get('distill_max_anchors',128))
+        total_loss=total_loss+cfg.get('matchability_weight',0.3)*m_loss+cfg.get('proto_weight',0.1)*p_loss+cfg.get('distill_weight',0.2)*d_loss
+        extra_detail=dict(matchability=float(m_loss.detach()),proto_reg=float(p_loss.detach()),distill=float(d_loss.detach()))
+    return total_loss,dict(
+        coarse=float(coarse.detach()),fine=float(fine.detach()),**extra_detail,coarse_rows=n,
         reduction=dict(coarse_sum=float(coarse_sum.detach()),coarse_count=n,
                        native_fine_sum=float(native_sum.detach()),native_fine_count=n_native,
                        auxiliary_fine_sum=float(aux_sum.detach()),auxiliary_fine_count=n_aux,
@@ -110,7 +125,7 @@ def reduce_pair_objectives(losses):
     return sum(losses)/len(losses)
 
 
-def training_loss_batch(model,output,matrices,*,sampling_identity,supervision_support_masks,diagnostics=True):
+def training_loss_batch(model,output,matrices,*,sampling_identity,supervision_support_masks,diagnostics=True,teacher=None,images=None):
     pairs=output['pair_outputs'];batch=len(pairs)
     if matrices.shape!=(batch,3,3) or len(sampling_identity)!=batch:
         raise ValueError('Batched supervision matrices/identities do not match actual pairs')
@@ -119,8 +134,10 @@ def training_loss_batch(model,output,matrices,*,sampling_identity,supervision_su
         raise ValueError('Supervision sample IDs/order differ from model outputs')
     losses=[];details=[]
     for index,pair in enumerate(pairs):
+        pair_imgs=tuple(img[index:index+1] for img in images) if images is not None else None
         loss,detail=training_loss(model,pair,matrices[index],sampling_identity=sampling_identity[index],
-                    supervision_support_masks=tuple(mask[index:index+1] for mask in supervision_support_masks),diagnostics=diagnostics)
+                    supervision_support_masks=tuple(mask[index:index+1] for mask in supervision_support_masks),diagnostics=diagnostics,
+                    teacher=teacher,images=pair_imgs)
         losses.append(loss);detail.update(sample_id=pair['sample_id'],batch_index=index)
         details.append(detail)
     return reduce_pair_objectives(losses),dict(batch_size=batch,sample_ids=list(output['sample_ids']),
