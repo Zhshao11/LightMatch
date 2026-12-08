@@ -1,0 +1,223 @@
+{
+  "schema": "code_paired_baseline_teacher_gate.v1",
+  "date": "2026-12-08",
+  "start_commit": "56f48f4244980c4a7f61b85fa4cb0dbfedffdbc6",
+  "branch": "codex/paired-baseline-teacher-gate-v1",
+  "decision": "可以申请下载核验",
+  "experiment_status": "BLOCKED_TEACHER",
+  "downloads_authorized": false,
+  "execution_enabled": false,
+  "mix5_investigation": "STOPPED; no further requests this stage",
+  "contract_level": "public paired source and weight entry verified; checkpoint content and strict loading NOT verified",
+  "candidates": [
+    {
+      "side": "sar",
+      "url": "https://drive.google.com/file/d/1Myd8b2KVFRuYVPyjB6EAv70OsNmjtgB9/view",
+      "drive_id": "1Myd8b2KVFRuYVPyjB6EAv70OsNmjtgB9",
+      "file": "SAR_Pesudo_u-efficientnet-b4_s0_CELoss.pth",
+      "page_bytes_unverified": 82054400,
+      "checkpoint_sha256": null,
+      "repo_commit": "672f2e8bc55a8bcdbf537ccccc429314e1d84278",
+      "entry": "test.py default pretrained_model, README direct link",
+      "in_channels_contract": 1,
+      "checkpoint_internal_structure_verified": false
+    },
+    {
+      "side": "optical",
+      "url": "https://drive.google.com/file/d/1j6Os_c4RmiJlJd6EsPTGhJizVlfLeiZv/view",
+      "drive_id": "1j6Os_c4RmiJlJd6EsPTGhJizVlfLeiZv",
+      "file": "u-efficientnet-b4_s0_CELoss_pretrained.pth",
+      "page_bytes_unverified": 82046841,
+      "checkpoint_sha256": null,
+      "entry": "official OEM_230725/OEM_demo.ipynb Cell19; weight directory exact match",
+      "notebook_drive_id": "1l-wESF82_fV5tLeTrcYgbM0JC2t2OKA8",
+      "notebook_sha256": "e495a58747aff1c7257427f46601657d7c521c16a42e8c685305edaf696b7abf",
+      "smp_version_file": "0.2.0",
+      "in_channels_contract": 3,
+      "checkpoint_internal_structure_verified": false
+    }
+  ],
+  "model_contract": {
+    "type": "segmentation_models_pytorch.Unet",
+    "encoder_name": "efficientnet-b4",
+    "classes": 9,
+    "activation": null,
+    "decoder_attention_type": "scse",
+    "encoder_depth": 5,
+    "decoder_use_batchnorm": true,
+    "decoder_channels": [
+      256,
+      128,
+      64,
+      32,
+      16
+    ],
+    "aux_params": null,
+    "public_builder_encoder_weights": "imagenet",
+    "future_full_load_encoder_weights": null,
+    "strict_load_required": true,
+    "partial_heads_allowed": false
+  },
+  "preprocess": {
+    "sar_decode": "rasterio first band -> uint8",
+    "optical_decode": "rasterio all bands in native order -> HWC uint8; expects 3",
+    "channel_reordering": null,
+    "scale": "/255 via torchvision uint8 ToTensor",
+    "mean_std_normalization": null,
+    "extra_log_or_intensity_transform": null,
+    "ordinary_image_resize": "OpenCV linear to square 2**ceil(log2(height))",
+    "ordinary_image_tta": "four flips; inverse softmax maps averaged",
+    "argmax": "all 9 channels, including 0",
+    "output_restore": "nearest to original width,height",
+    "optical_serialization": "Cell19 colors integer labels only after argmax; retain precolor ID internally",
+    "large_tiled_entry": "EXCLUDED: Cell21 zeros class0 probabilities"
+  },
+  "common_classes": [
+    {
+      "channel": 0,
+      "target_id": 0,
+      "raw_label_values": "not in 1..8",
+      "name": "background/complement",
+      "common_id": -1
+    },
+    {
+      "channel": 1,
+      "target_id": 1,
+      "raw_label_values": [
+        1
+      ],
+      "name": "Bareland",
+      "common_id": 1
+    },
+    {
+      "channel": 2,
+      "target_id": 2,
+      "raw_label_values": [
+        2
+      ],
+      "name": "Grass",
+      "common_id": 2
+    },
+    {
+      "channel": 3,
+      "target_id": 3,
+      "raw_label_values": [
+        3
+      ],
+      "name": "Pavement",
+      "common_id": 3
+    },
+    {
+      "channel": 4,
+      "target_id": 4,
+      "raw_label_values": [
+        4
+      ],
+      "name": "Road",
+      "common_id": 4
+    },
+    {
+      "channel": 5,
+      "target_id": 5,
+      "raw_label_values": [
+        5
+      ],
+      "name": "Tree",
+      "common_id": 5
+    },
+    {
+      "channel": 6,
+      "target_id": 6,
+      "raw_label_values": [
+        6
+      ],
+      "name": "Water",
+      "common_id": 6
+    },
+    {
+      "channel": 7,
+      "target_id": 7,
+      "raw_label_values": [
+        7
+      ],
+      "name": "Cropland",
+      "common_id": 7
+    },
+    {
+      "channel": 8,
+      "target_id": 8,
+      "raw_label_values": [
+        8
+      ],
+      "name": "buildings",
+      "common_id": 8
+    }
+  ],
+  "class_contract_notes": {
+    "label_subtract_one": false,
+    "zero_supervised_in_public_CE": true,
+    "drop_zero_before_argmax": false,
+    "source_transforms_byte_identical": true,
+    "source_losses_byte_identical": true,
+    "max_possible_landcover_pairs": 28,
+    "actual_shared_interfaces": "UNKNOWN"
+  },
+  "risks": [
+    "grayscale triplication permits shape compatibility check only; optical semantics not validated",
+    "SAR polarization/calibration UNKNOWN; display intensity and GSD/domain differences",
+    "precise pretrained optical training population UNKNOWN; demo training not assumed to describe pretrained file",
+    "weight licenses and actual download conditions UNKNOWN",
+    "SAR original SMP version unpinned; one explicit 0.2.0 compatibility attempt only",
+    "public source contract does not prove checkpoint content/strict loading"
+  ],
+  "next_stage": {
+    "scope": "download two weights, static structure, strict full loading only",
+    "real_image_reads": false,
+    "teacher_forward": false,
+    "dependency_installation_requires_new_authorization": true,
+    "cpu_only": true,
+    "approx_weights_bytes_from_pages": 164101241,
+    "reserved_total_storage_gb_proposal": 3,
+    "environment_proposal": {
+      "python": "3.8.x",
+      "torch": "1.10.2 CPU",
+      "torchvision": "0.11.3 CPU",
+      "numpy": "1.23.4",
+      "segmentation_models_pytorch": "0.2.0",
+      "pretrainedmodels": "0.7.4",
+      "efficientnet_pytorch": "0.6.3",
+      "timm": "0.4.12"
+    },
+    "environment_is_claimed_original_training_environment": false,
+    "failure_action": "stop current off-the-shelf route; no alternative teacher/version search"
+  },
+  "fixed_future_smoke_only": {
+    "authorized": false,
+    "manifest_sha256": "f2247fe7150050dc08dc97f0e339d3f226cb849c225405e558cf9ff6469330e9",
+    "sample_ids": [
+      "osdataset/256/train/1118",
+      "osdataset/256/train/1545"
+    ],
+    "optical_gray_strategy": "UNVALIDATED_GRAY_INPUT: repeat 3 times then /255",
+    "sar_strategy": "one uint8 grayscale /255",
+    "size": [
+      256,
+      256
+    ],
+    "coordinate_mapping": "I for unaugmented original256 and same-resolution predictions",
+    "cross_modality_or_ground_truth_input": false,
+    "parameter_updates": 0,
+    "correction": false
+  },
+  "actual_counts": {
+    "real_image_pixel_reads": 0,
+    "real_image_header_reads": 0,
+    "teacher_forwards": 0,
+    "correction_experiments": 0,
+    "parameter_updates": 0,
+    "checkpoint_downloads": 0,
+    "dataset_downloads": 0,
+    "new_tests": 0,
+    "dependency_installs": 0
+  }
+}

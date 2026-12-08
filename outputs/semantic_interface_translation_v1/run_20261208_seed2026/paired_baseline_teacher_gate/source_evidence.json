@@ -1,0 +1,398 @@
+{
+  "schema": "paired_baseline_source_evidence.v1",
+  "date": "2026-12-08",
+  "public_source_only": true,
+  "notebook_outputs_included": false,
+  "official_page": {
+    "url": "https://open-earth-map.org/code.html",
+    "sha256": "6c6327dd415214410d73b75cf6bddd4ef5e2c52271ba746d9fd7b8053b930383",
+    "optical_lines": [
+      128,
+      129
+    ],
+    "optical_direct_folder": "1hQNzryBg7Mx8JU3IBxXt82FhkCvT5ZOn",
+    "sar_direct_repo": "cliffbb/DFC2025-OEM-SAR-Baseline"
+  },
+  "optical_notebook": {
+    "url": "https://drive.google.com/file/d/1l-wESF82_fV5tLeTrcYgbM0JC2t2OKA8/view",
+    "raw_sha256": "e495a58747aff1c7257427f46601657d7c521c16a42e8c685305edaf696b7abf",
+    "versioning": "Drive mutable; snapshot SHA pinned, no Git commit asserted",
+    "selected_cells": [
+      {
+        "zero_based_cell": 0,
+        "type": "markdown",
+        "source": "# OpenEarhMap Semantinc Segmentation\n\nThis demo code demonstrates training and testing of UNet-EfficientNet-B4 for the OpenEarthMap dataset (https://open-earth-map.org/). This demo code is based on the work from the \"segmentation_models.pytorch\" repository by qubvel, available at: https://github.com/qubvel/segmentation_models.pytorch. We extend our sincere appreciation to the original author for their invaluable contributions to the field of semantic segmentation and for providing this open-source implementation.\n\n---"
+      },
+      {
+        "zero_based_cell": 3,
+        "type": "code",
+        "source": "!pip install rasterio\n!pip install pretrainedmodels\n!pip install efficientnet_pytorch\n!pip install timm"
+      },
+      {
+        "zero_based_cell": 5,
+        "type": "code",
+        "source": "import sys\nsys.path.append('/content/drive/My Drive/Colab/OEM_230725') # <= change path where you save code\nimport os\nimport time\nimport numpy as np\nimport torch\nimport torch.nn as nn\nfrom torch.utils.data import DataLoader\nimport source\nimport segmentation_models_pytorch as smp\nimport glob\nimport torchvision.transforms.functional as TF\nimport math\nimport cv2\nfrom PIL import Image\nimport time\nimport warnings\nfrom pathlib import Path\n\nwarnings.filterwarnings(\"ignore\")\nos.environ['CUDA_VISIBLE_DEVICES'] = '0'"
+      },
+      {
+        "zero_based_cell": 7,
+        "type": "code",
+        "source": "OEM_ROOT = \"/content/drive/My Drive/Colab/OEM_230725/data/OpenEarthMap_Demo/\"\nOEM_DATA_DIR = OEM_ROOT+'train_val/'\nTEST_DIR = OEM_ROOT+'test/'\nTRAIN_LIST = OEM_ROOT+\"train.txt\"\nVAL_LIST = OEM_ROOT+\"val.txt\"\nWEIGHT_DIR = \"/content/drive/My Drive/Colab/OEM_230725/weight\" # path to save weights\nOUT_DIR = \"/content/drive/My Drive/Colab/OEM_230725/result/\" # path to save prediction images\nos.makedirs(WEIGHT_DIR, exist_ok=True)\ntest_large = OEM_ROOT+'N35.675E139.725.tif'\n\nseed = 0\nlearning_rate = 0.0001\nbatch_size = 4\nn_epochs = 5\nclasses = [1, 2, 3, 4, 5, 6, 7, 8]\nn_classes = len(classes)+1\nclasses_wt = np.ones([n_classes], dtype=np.float32)\nnp.random.seed(seed)\ntorch.manual_seed(seed)\ntorch.cuda.manual_seed_all(seed)\ntorch.backends.cudnn.deterministic = True\ntorch.backends.cudnn.benchmark = False\ndevice = \"cuda\" if torch.cuda.is_available() else \"cpu\"\n\nprint(\"Number of epochs   :\", n_epochs)\nprint(\"Number of classes  :\", n_classes)\nprint(\"Batch size         :\", batch_size)\nprint(\"Device             :\", device)"
+      },
+      {
+        "zero_based_cell": 8,
+        "type": "markdown",
+        "source": "### Prepare training and validation file lists\n\nIn this demo for Google Colab, we use only two regions, i.e., Tokyo and Kyoto for training. To train with the full set, please download the OpenEarthMap dataset from https://zenodo.org/record/7223446. Note for xBD data preparation is available at https://github.com/bao18/open_earth_map."
+      },
+      {
+        "zero_based_cell": 13,
+        "type": "code",
+        "source": "network = smp.Unet(\n    classes=n_classes,\n    activation=None,\n    encoder_weights=\"imagenet\",\n    encoder_name=\"efficientnet-b4\",\n    decoder_attention_type=\"scse\",\n)\n\n# count parameters\nparams = 0\nfor p in network.parameters():\n    if p.requires_grad:\n        params += p.numel()\n\ncriterion = source.losses.CEWithLogitsLoss(weights=classes_wt)\ncriterion_name = 'CE'\nmetric = source.metrics.IoU2()\noptimizer = torch.optim.Adam(network.parameters(), lr=learning_rate)\nnetwork_fout = f\"{network.name}_s{seed}_{criterion.name}\"\nOUT_DIR += network_fout # path to save prediction images\nos.makedirs(OUT_DIR, exist_ok=True)\n\nprint(\"Model output name  :\", network_fout)\nprint(\"Number of parameters: \", params)\n\nif torch.cuda.device_count() > 1:\n    print(\"Number of GPUs :\", torch.cuda.device_count())\n    network = torch.nn.DataParallel(network)\n    optimizer = torch.optim.Adam(\n        [dict(params=network.module.parameters(), lr=learning_rate)]\n    )"
+      },
+      {
+        "zero_based_cell": 15,
+        "type": "code",
+        "source": "class_rgb = {\n    \"Bareland\": [128, 0, 0],\n    \"Grass\": [0, 255, 36],\n    \"Pavement\": [148, 148, 148],\n    \"Road\": [255, 255, 255],\n    \"Tree\": [34, 97, 38],\n    \"Water\": [0, 69, 255],\n    \"Cropland\": [75, 181, 73],\n    \"buildings\": [222, 31, 7],\n}\n\nclass_gray = {\n    \"Bareland\": 1,\n    \"Grass\": 2,\n    \"Pavement\": 3,\n    \"Road\": 4,\n    \"Tree\": 5,\n    \"Water\": 6,\n    \"Cropland\": 7,\n    \"buildings\": 8,\n}\n\ndef label2rgb(a):\n    \"\"\"\n    a: labels (HxW)\n    \"\"\"\n    out = np.zeros(shape=a.shape + (3,), dtype=\"uint8\")\n    for k, v in class_gray.items():\n        out[a == v, 0] = class_rgb[k][0]\n        out[a == v, 1] = class_rgb[k][1]\n        out[a == v, 2] = class_rgb[k][2]\n    return out"
+      },
+      {
+        "zero_based_cell": 19,
+        "type": "code",
+        "source": "start = time.time()\n\n# load network\nnetwork.load_state_dict(torch.load(os.path.join(WEIGHT_DIR, f\"{network_fout}_pretrained.pth\")))\nnetwork.to(device).eval()\n\ntest_pths = glob.glob(TEST_DIR+\"/*.tif\")\n#testset = source.dataset.Dataset(test_pths, classes=classes, train=False)\n\nfor fn_img in test_pths:\n  img = source.dataset.load_multiband(fn_img)\n  h, w = img.shape[:2]\n  power = math.ceil(np.log2(h) / np.log2(2))\n  shape = (2 ** power, 2 ** power)\n  img = cv2.resize(img, shape)\n\n  # test time augmentation\n  imgs = []\n  imgs.append(img.copy())\n  imgs.append(img[:, ::-1, :].copy())\n  imgs.append(img[::-1, :, :].copy())\n  imgs.append(img[::-1, ::-1, :].copy())\n\n  input = torch.cat([TF.to_tensor(x).unsqueeze(0) for x in imgs], dim=0).float().to(device)\n\n  pred = []\n  with torch.no_grad():\n      msk = network(input)\n      msk = torch.softmax(msk[:, :, ...], dim=1)\n      msk = msk.cpu().numpy()\n      pred = (msk[0, :, :, :] + msk[1, :, :, ::-1] + msk[2, :, ::-1, :] + msk[3, :, ::-1, ::-1])/4\n  pred = pred.argmax(axis=0).astype(\"uint8\")\n  size = pred.shape[0:]\n  y_pr = cv2.resize(pred, (w, h), interpolation=cv2.INTER_NEAREST)\n\n  # save image as png\n  filename = os.path.splitext(os.path.basename(fn_img))[0]\n  y_pr_rgb = label2rgb(y_pr)\n  Image.fromarray(y_pr_rgb).save(os.path.join(OUT_DIR, filename+'_pr.png'))\n\nend = time.time()\nprint('Processing time:',end - start)"
+      },
+      {
+        "zero_based_cell": 21,
+        "type": "code",
+        "source": "start = time.time()\n\n# load network\nnetwork.load_state_dict(torch.load(os.path.join(WEIGHT_DIR, f\"{network_fout}_pretrained.pth\")))\nnetwork.to(device).eval()\n\n# process large Geotiff image\nimg0 = source.dataset.load_multiband(test_large)\n\n# get crs and transform\ncrs, trans = source.dataset.get_crs(test_large)\n\nif img0.shape[2] > 3:\n    img0 = img0[:,:,[0,1,2]]\nheight = img0.shape[0]\nwidth = img0.shape[1]\nband = img0.shape[2]\n\npatch_size = 512\nstride = 256\nC = int(np.ceil( (width - patch_size) / stride ) + 1)\nR = int(np.ceil( (height - patch_size) / stride ) + 1)\n\n# weight matrix B for avoiding boundaries of patches\nif patch_size > stride:\n    w = patch_size\n    s1 = stride\n    s2 = w - s1\n    d = 1/(1+s2)\n    B1 = np.ones((w,w))\n    B1[:,s1::] = np.dot(np.ones((w,1)),(-np.arange(1,s2+1)*d+1).reshape(1,s2))\n    B2 = np.flip(B1)\n    B3 = B1.T\n    B4 = np.flip(B3)\n    B = B1*B2*B3*B4\nelse:\n    B = np.ones((w,w))\n\nimg1 = np.zeros((patch_size+stride*(R-1), patch_size+stride*(C-1),3))\nimg1[0:height,0:width,:] = img0.copy()\n\npred_all = np.zeros((9,patch_size+stride*(R-1), patch_size+stride*(C-1)))\nweight = np.zeros((patch_size+stride*(R-1), patch_size+stride*(C-1)))\n\nfor r in range(R):\n    for c in range(C):\n        img = img1[r*stride:r*stride+patch_size,c*stride:c*stride+patch_size,:].copy().astype(np.float32)/255\n        imgs = []\n        imgs.append(img.copy())\n        imgs.append(img[:, ::-1, :].copy())\n        imgs.append(img[::-1, :, :].copy())\n        imgs.append(img[::-1, ::-1, :].copy())\n\n        input = torch.cat([TF.to_tensor(x).unsqueeze(0) for x in imgs], dim=0).float().to(device)\n\n        pred = []\n        with torch.no_grad():\n            msk = network(input)\n            msk = torch.softmax(msk[:, :, ...], dim=1)\n            msk = msk.cpu().numpy()\n\n            pred = (msk[0, :, :, :] + msk[1, :, :, ::-1] + msk[2, :, ::-1, :] + msk[3, :, ::-1, ::-1])/4\n\n        pred_all[:,r*stride:r*stride+patch_size,c*stride:c*stride+patch_size] += pred.copy()*B\n        weight[r*stride:r*stride+patch_size,c*stride:c*stride+patch_size] += B\n\nfor b in range(9):\n    pred_all[b,:,:] = pred_all[b,:,:]/weight\n    if b == 0:\n        pred_all[b,:,:] = 0\n\npred_all = pred_all.argmax(axis=0).astype(\"uint8\")\n\nfilename = os.path.splitext(os.path.basename(test_large))[0]\npr_rgb = label2rgb(pred_all)\nImage.fromarray(pr_rgb[0:height,0:width,:]).save(os.path.join(OUT_DIR, filename+'_pr.png'))\n\n# save geotiff\npr_rgb = np.transpose(pr_rgb[0:height,0:width,:], (2,0,1))\nsource.dataset.save_img(os.path.join(OUT_DIR, filename+'_pr.tif'),pr_rgb,crs,trans)\n\nend = time.time()\nprint('Processing time:',end - start)"
+      }
+    ]
+  },
+  "source_excerpts": [
+    {
+      "name": "optical_dataset",
+      "drive_id": "1tgim5n1yvjCmCDke6pdz_3g-mE5ifLsF",
+      "url": "https://drive.google.com/file/d/1tgim5n1yvjCmCDke6pdz_3g-mE5ifLsF/view",
+      "sha256": "724f6d6bed4694f566106bcf700599ee7f9b8de0b63967c9d3290654e10af7a9",
+      "lines": [
+        {
+          "first": 8,
+          "last": 15,
+          "text": "def load_multiband(path):\n    src = rasterio.open(path, \"r\")\n    return (np.moveaxis(src.read(), 0, -1)).astype(np.uint8)\n\n\ndef load_grayscale(path):\n    src = rasterio.open(path, \"r\")\n    return (src.read(1)).astype(np.uint8)"
+        },
+        {
+          "first": 37,
+          "last": 58,
+          "text": "class Dataset(BaseDataset):\n    def __init__(self, label_list, classes=None, size=128, train=False):\n        self.fns = label_list\n        self.augm = T.train_augm3 if train else T.valid_augm\n        self.size = size\n        self.train = train\n        self.to_tensor = T.ToTensor(classes=classes)\n        self.load_multiband = load_multiband\n        self.load_grayscale = load_grayscale\n\n    def __getitem__(self, idx):\n        img = self.load_multiband(self.fns[idx].replace(\"labels\", \"images\"))\n        msk = self.load_grayscale(self.fns[idx])\n\n        if self.train:\n            data = self.augm({\"image\": img, \"mask\": msk}, self.size)\n        else:\n            #data = self.augm({\"image\": img, \"mask\": msk})\n            data = self.augm({\"image\": img, \"mask\": msk}, 1024)\n        data = self.to_tensor(data)\n\n        return {\"x\": data[\"image\"], \"y\": data[\"mask\"], \"fn\": self.fns[idx]}"
+        }
+      ]
+    },
+    {
+      "name": "optical_transforms",
+      "drive_id": "13g_Byyrfv1QqGniKjYgeg4v0dBGWxqK_",
+      "url": "https://drive.google.com/file/d/13g_Byyrfv1QqGniKjYgeg4v0dBGWxqK_/view",
+      "sha256": "2b855c80aa41c36eec7a7e7a4d33aef3512bb85b78fc57290006b71d22a90702",
+      "lines": [
+        {
+          "first": 11,
+          "last": 27,
+          "text": "class ToTensor:\n    def __init__(self, classes):\n        self.classes = classes\n\n    def __call__(self, sample):\n        msks = [(sample[\"mask\"] == v) for v in self.classes]\n        msk = np.stack(msks, axis=-1).astype(np.float32)\n        background = 1 - msk.sum(axis=-1, keepdims=True)\n        sample[\"mask\"] = TF.to_tensor(np.concatenate((background, msk), axis=-1))\n\n        for key in [k for k in sample.keys() if k != \"mask\"]:\n            sample[key] = TF.to_tensor(sample[key].astype(np.float32) / 255.0)\n        return sample\n\ndef valid_augm(sample, size=512):\n    augms = [A.Resize(height=size, width=size, p=1.0)]\n    return A.Compose(augms)(image=sample[\"image\"], mask=sample[\"mask\"])"
+        }
+      ]
+    },
+    {
+      "name": "optical_losses",
+      "drive_id": "1lQX_mpcgX4eZoo0k7vBvRWTzuBYns5C5",
+      "url": "https://drive.google.com/file/d/1lQX_mpcgX4eZoo0k7vBvRWTzuBYns5C5/view",
+      "sha256": "0a25ca0f84182af27e27ad531f7fd56f9f478ee6b7eca7f2b7e0e18a8324467a",
+      "lines": [
+        {
+          "first": 40,
+          "last": 49,
+          "text": "class CEWithLogitsLoss(nn.Module):\n    def __init__(self, weights, device=\"cuda\"):\n        super().__init__()\n        self.weight = torch.from_numpy(weights).float().to(device)\n        self.criterion = nn.CrossEntropyLoss(weight=self.weight)\n        self.name = \"CELoss\"\n\n    def forward(self, input, target):\n        loss = self.criterion(input, target.argmax(dim=1))\n        return loss"
+        }
+      ]
+    },
+    {
+      "name": "optical_smp_version",
+      "drive_id": "14G7WEaKZ4HxlgIqrOGiiWjUJADFKZiBm",
+      "url": "https://drive.google.com/file/d/14G7WEaKZ4HxlgIqrOGiiWjUJADFKZiBm/view",
+      "sha256": "eb8a339bc2ce8dff6eee93e938cbe4aef0f2c0226ebbfad9c17f34f200426510",
+      "lines": [
+        {
+          "first": 1,
+          "last": 3,
+          "text": "VERSION = (0, 2, 0)\n\n__version__ = '.'.join(map(str, VERSION))"
+        }
+      ]
+    },
+    {
+      "name": "optical_smp_unet_model",
+      "drive_id": "1ygm64ytOWOAwmhPSpW8CWRGVNAQkb7wZ",
+      "url": "https://drive.google.com/file/d/1ygm64ytOWOAwmhPSpW8CWRGVNAQkb7wZ/view",
+      "sha256": "b56a71b2b09d6fd4d71ccf67d16d86f725307ba9423f83a5c67d204943a86bdd",
+      "lines": [
+        {
+          "first": 50,
+          "last": 96,
+          "text": "    def __init__(\n        self,\n        encoder_name: str = \"resnet34\",\n        encoder_depth: int = 5,\n        encoder_weights: Optional[str] = \"imagenet\",\n        decoder_use_batchnorm: bool = True,\n        decoder_channels: List[int] = (256, 128, 64, 32, 16),\n        decoder_attention_type: Optional[str] = None,\n        in_channels: int = 3,\n        classes: int = 1,\n        activation: Optional[Union[str, callable]] = None,\n        aux_params: Optional[dict] = None,\n    ):\n        super().__init__()\n\n        self.encoder = get_encoder(\n            encoder_name,\n            in_channels=in_channels,\n            depth=encoder_depth,\n            weights=encoder_weights,\n        )\n\n        self.decoder = UnetDecoder(\n            encoder_channels=self.encoder.out_channels,\n            decoder_channels=decoder_channels,\n            n_blocks=encoder_depth,\n            use_batchnorm=decoder_use_batchnorm,\n            center=True if encoder_name.startswith(\"vgg\") else False,\n            attention_type=decoder_attention_type,\n        )\n\n        self.segmentation_head = SegmentationHead(\n            in_channels=decoder_channels[-1],\n            out_channels=classes,\n            activation=activation,\n            kernel_size=3,\n        )\n\n        if aux_params is not None:\n            self.classification_head = ClassificationHead(\n                in_channels=self.encoder.out_channels[-1], **aux_params\n            )\n        else:\n            self.classification_head = None\n\n        self.name = \"u-{}\".format(encoder_name)\n        self.initialize()"
+        }
+      ]
+    },
+    {
+      "name": "sar_README.md",
+      "url": "https://github.com/cliffbb/DFC2025-OEM-SAR-Baseline/blob/672f2e8bc55a8bcdbf537ccccc429314e1d84278/README.md",
+      "commit": "672f2e8bc55a8bcdbf537ccccc429314e1d84278",
+      "sha256": "5849a5c32a7e9c293fe88701cdf7781b5e6333a13e6c390a35cf4095be554d70",
+      "lines": [
+        {
+          "first": 45,
+          "last": 60,
+          "text": "The UNet architecture with EfficientNet-B4 encoder from the [Segmentation Models Pytorch](https://github.com/qubvel/segmentation_models.pytorch?tab=readme-ov-file) GitHub repository is adopted as a baseline network.\nThe network was pretrained using the *train set* of the OpenEarthMap-SAR dataset. Download the pretrained weights from [here](https://drive.google.com/file/d/1Myd8b2KVFRuYVPyjB6EAv70OsNmjtgB9/view?usp=sharing).\n\n## Usage\n<div align=\"justify\">\n\nThe repository structure consists of `dataset/train` and `dataset/test` for training and test data; a `pretrained/` directory for pretrained weights; and all source codes in the `source/`. The training and testing scripts, `train.py` and `test.py`, respectively, are at the root of the repo. The `docs` directory contains only GitHub page files.\n\nTo use the baseline code, first, clone the repository and change your directory into the `DFC2025-OEM-SAR-Baseline` folder. Then follow the steps below:</br>\n1. Install all the requirements. `Python 3.8` was used in our experiments. Install the list of packages in the `requirements.txt` file using `pip install -r requirements.txt`.\n2. Download the dataset from [here](https://zenodo.org/records/14622048) into the respective directories: `dataset/train` and `dataset/test`\n3. Download the pretrained weights from [here](https://drive.google.com/file/d/1Myd8b2KVFRuYVPyjB6EAv70OsNmjtgB9/view?usp=sharing) into the `pretrained` directory\n\nTest the model with the pretrained weights by running the script `test.py` as:\n```bash\npython test.py"
+        }
+      ]
+    },
+    {
+      "name": "sar_test.py",
+      "url": "https://github.com/cliffbb/DFC2025-OEM-SAR-Baseline/blob/672f2e8bc55a8bcdbf537ccccc429314e1d84278/test.py",
+      "commit": "672f2e8bc55a8bcdbf537ccccc429314e1d84278",
+      "sha256": "3fc1def576c327185d2e76ef25b2843e125c1ba6b26faeaff1c03dcf36e3c24c",
+      "lines": [
+        {
+          "first": 31,
+          "last": 41,
+          "text": "# class labels\nclass_gray = {\n    \"Bareland\": 1,\n    \"Grass\": 2,\n    \"Pavement\": 3,\n    \"Road\": 4,\n    \"Tree\": 5,\n    \"Water\": 6,\n    \"Cropland\": 7,\n    \"buildings\": 8,\n}"
+        },
+        {
+          "first": 61,
+          "last": 87,
+          "text": "    test_fns = [f for f in Path(args.data_root).rglob(\"*.tif\") if \"/sar_images/\" in str(f)]\n    \n    for fn_img in test_fns:\n        img = source.dataset.load_grayscale(fn_img)\n        h, w = img.shape[:2]\n        power = math.ceil(np.log2(h) / np.log2(2))\n        shape = (2 ** power, 2 ** power)\n        img = cv2.resize(img, shape)\n\n        # test time augmentation\n        imgs = []\n        imgs.append(img.copy())\n        imgs.append(img[:, ::-1].copy())\n        imgs.append(img[::-1, :].copy())\n        imgs.append(img[::-1, ::-1].copy())\n\n        input_ = torch.cat([TF.to_tensor(x).unsqueeze(0) for x in imgs], dim=0).float().to(device)\n        pred = []\n        with torch.no_grad():\n            msk = model(input_)\n            msk = torch.softmax(msk[:, :, ...], dim=1)\n            msk = msk.cpu().numpy()\n            pred = (msk[0, :, :, :] + msk[1, :, :, ::-1] + msk[2, :, ::-1, :] + msk[3, :, ::-1, ::-1])/4\n        pred = pred.argmax(axis=0).astype(\"uint8\")\n\n        y_pr = cv2.resize(pred, (w, h), interpolation=cv2.INTER_NEAREST)\n        # save image as png"
+        },
+        {
+          "first": 105,
+          "last": 126,
+          "text": "    n_classes = len(args.classes)+1\n    model = smp.Unet(\n        classes=n_classes,\n        in_channels = 1,\n        activation=None,\n        encoder_weights=\"imagenet\",\n        encoder_name=\"efficientnet-b4\",\n        decoder_attention_type=\"scse\",\n    )\n    model.load_state_dict(torch.load(args.pretrained_model))\n    model.to(device).eval()\n    \n    # test model\n    test_model(args, model, device)\n    \n\nif __name__ == \"__main__\":\n    parser = argparse.ArgumentParser(description='Model Training')\n    parser.add_argument('--seed', default=0)\n    parser.add_argument('--classes', default=[1, 2, 3, 4, 5, 6, 7, 8])\n    parser.add_argument('--data_root', default=\"dataset/test\")\n    parser.add_argument('--pretrained_model', default=\"pretrained/SAR_Pesudo_u-efficientnet-b4_s0_CELoss.pth\") "
+        }
+      ]
+    },
+    {
+      "name": "sar_source/dataset.py",
+      "url": "https://github.com/cliffbb/DFC2025-OEM-SAR-Baseline/blob/672f2e8bc55a8bcdbf537ccccc429314e1d84278/source/dataset.py",
+      "commit": "672f2e8bc55a8bcdbf537ccccc429314e1d84278",
+      "sha256": "e1797d5495b077d1c301ba1543465fe532f499369fae70ced9b14316bcded094",
+      "lines": [
+        {
+          "first": 8,
+          "last": 15,
+          "text": "def load_multiband(path):\n    src = rasterio.open(path, \"r\")\n    return (np.moveaxis(src.read(), 0, -1)).astype(np.uint8)\n\n\ndef load_grayscale(path):\n    src = rasterio.open(path, \"r\")\n    return (src.read(1)).astype(np.uint8)"
+        },
+        {
+          "first": 46,
+          "last": 57,
+          "text": "    def __getitem__(self, idx):\n        img = self.load_grayscale(self.fns[idx].replace(\"labels\", \"sar_images\"))\n        msk = self.load_grayscale(self.fns[idx])\n\n        if self.train:\n            data = self.augm({\"image\": img, \"mask\": msk}, self.size)\n        else:\n            #data = self.augm({\"image\": img, \"mask\": msk})\n            data = self.augm({\"image\": img, \"mask\": msk}, 1024)\n        data = self.to_tensor(data)\n\n        return {\"x\": data[\"image\"], \"y\": data[\"mask\"], \"fn\": self.fns[idx]}"
+        }
+      ]
+    },
+    {
+      "name": "sar_source/transforms.py",
+      "url": "https://github.com/cliffbb/DFC2025-OEM-SAR-Baseline/blob/672f2e8bc55a8bcdbf537ccccc429314e1d84278/source/transforms.py",
+      "commit": "672f2e8bc55a8bcdbf537ccccc429314e1d84278",
+      "sha256": "2b855c80aa41c36eec7a7e7a4d33aef3512bb85b78fc57290006b71d22a90702",
+      "lines": [
+        {
+          "first": 11,
+          "last": 27,
+          "text": "class ToTensor:\n    def __init__(self, classes):\n        self.classes = classes\n\n    def __call__(self, sample):\n        msks = [(sample[\"mask\"] == v) for v in self.classes]\n        msk = np.stack(msks, axis=-1).astype(np.float32)\n        background = 1 - msk.sum(axis=-1, keepdims=True)\n        sample[\"mask\"] = TF.to_tensor(np.concatenate((background, msk), axis=-1))\n\n        for key in [k for k in sample.keys() if k != \"mask\"]:\n            sample[key] = TF.to_tensor(sample[key].astype(np.float32) / 255.0)\n        return sample\n\ndef valid_augm(sample, size=512):\n    augms = [A.Resize(height=size, width=size, p=1.0)]\n    return A.Compose(augms)(image=sample[\"image\"], mask=sample[\"mask\"])"
+        }
+      ]
+    },
+    {
+      "name": "sar_source/losses.py",
+      "url": "https://github.com/cliffbb/DFC2025-OEM-SAR-Baseline/blob/672f2e8bc55a8bcdbf537ccccc429314e1d84278/source/losses.py",
+      "commit": "672f2e8bc55a8bcdbf537ccccc429314e1d84278",
+      "sha256": "0a25ca0f84182af27e27ad531f7fd56f9f478ee6b7eca7f2b7e0e18a8324467a",
+      "lines": [
+        {
+          "first": 40,
+          "last": 49,
+          "text": "class CEWithLogitsLoss(nn.Module):\n    def __init__(self, weights, device=\"cuda\"):\n        super().__init__()\n        self.weight = torch.from_numpy(weights).float().to(device)\n        self.criterion = nn.CrossEntropyLoss(weight=self.weight)\n        self.name = \"CELoss\"\n\n    def forward(self, input, target):\n        loss = self.criterion(input, target.argmax(dim=1))\n        return loss"
+        }
+      ]
+    }
+  ],
+  "fetch_records": [
+    {
+      "key": "optical_official_folder",
+      "url": "https://drive.google.com/drive/folders/1hQNzryBg7Mx8JU3IBxXt82FhkCvT5ZOn?usp=sharing",
+      "status": 200,
+      "bytes": 364934,
+      "sha256": "8ddaef246be24aa2dc84fa5674f70fe140eab4b887b8d58755028ad4d54bab4a"
+    },
+    {
+      "key": "sar_baseline_page",
+      "url": "https://drive.google.com/file/d/1Myd8b2KVFRuYVPyjB6EAv70OsNmjtgB9/view",
+      "status": 200,
+      "bytes": 83251,
+      "sha256": "a536e331fc3913222cb1c652033734deaa2b782a9a92e05e0b86cca391471dd4"
+    },
+    {
+      "key": "optical_starter_readme",
+      "url": "https://raw.githubusercontent.com/bao18/open_earth_map/main/README.md",
+      "status": 200,
+      "bytes": 4445,
+      "sha256": "d8aae5a23b20b2c4b51a2a27f22122789fd82c66bc678ce5dcce4228dd44e80c"
+    },
+    {
+      "key": "optical_notebook",
+      "url": "https://drive.google.com/uc?export=download&id=1l-wESF82_fV5tLeTrcYgbM0JC2t2OKA8",
+      "final_url": "https://drive.usercontent.google.com/download?id=1l-wESF82_fV5tLeTrcYgbM0JC2t2OKA8&export=download",
+      "mime": "application/octet-stream",
+      "status": 200,
+      "bytes": 28064,
+      "sha256": "e495a58747aff1c7257427f46601657d7c521c16a42e8c685305edaf696b7abf"
+    },
+    {
+      "key": "optical_sources",
+      "url": "https://drive.google.com/drive/folders/1yidhPRRAYIBRWoUx59o9mclBzdYzY8r1",
+      "final_url": "https://drive.google.com/drive/folders/1yidhPRRAYIBRWoUx59o9mclBzdYzY8r1",
+      "mime": "text/html; charset=utf-8",
+      "status": 200,
+      "bytes": 441958,
+      "sha256": "0c9e23a0f7b92dff110bb739eb21a2dfada8fe70f0ee9adf25548f7b4600aa3c"
+    },
+    {
+      "key": "optical_weights_metadata",
+      "url": "https://drive.google.com/drive/folders/12qHN4foTk2A2jEFKhirwRwF9seykNe6o",
+      "final_url": "https://drive.google.com/drive/folders/12qHN4foTk2A2jEFKhirwRwF9seykNe6o",
+      "mime": "text/html; charset=utf-8",
+      "status": 200,
+      "bytes": 328182,
+      "sha256": "e456182301ffe35a012578de6394a9c2b024fdd1abd1c57736074a79e1e8fdd6"
+    },
+    {
+      "key": "optical_smp_metadata",
+      "url": "https://drive.google.com/drive/folders/1BRgdxK-ggsQEkhesr6hoF0w2FRpJ9cVL",
+      "final_url": "https://drive.google.com/drive/folders/1BRgdxK-ggsQEkhesr6hoF0w2FRpJ9cVL",
+      "mime": "text/html; charset=utf-8",
+      "status": 200,
+      "bytes": 452452,
+      "sha256": "934b0e05199052f2c854c864334c3bdeeed195e62690b13e124427bfe68edbf4"
+    },
+    {
+      "key": "optical_dataset",
+      "url": "https://drive.google.com/uc?export=download&id=1tgim5n1yvjCmCDke6pdz_3g-mE5ifLsF",
+      "status": 200,
+      "mime": "text/html; charset=utf-8",
+      "bytes": 2458,
+      "sha256": "87f8272833581d984222321ce93cd890a30db02b6b8cd00beb0eb4fc982bec67"
+    },
+    {
+      "key": "optical_transforms",
+      "url": "https://drive.google.com/uc?export=download&id=13g_Byyrfv1QqGniKjYgeg4v0dBGWxqK_",
+      "status": 200,
+      "mime": "text/html; charset=utf-8",
+      "bytes": 2461,
+      "sha256": "41ffe2d6e38094ced257158150059a4c33e62c3030652b29be3b933366e3b9ac"
+    },
+    {
+      "key": "optical_losses",
+      "url": "https://drive.google.com/uc?export=download&id=1lQX_mpcgX4eZoo0k7vBvRWTzuBYns5C5",
+      "status": 200,
+      "mime": "text/html; charset=utf-8",
+      "bytes": 2457,
+      "sha256": "f9ba87773c5a21d316bf95b9b104961910e3ecea4b8eea89b625be21430a0957"
+    },
+    {
+      "key": "optical_smp_version",
+      "url": "https://drive.google.com/uc?export=download&id=14G7WEaKZ4HxlgIqrOGiiWjUJADFKZiBm",
+      "status": 200,
+      "mime": "text/html; charset=utf-8",
+      "bytes": 2460,
+      "sha256": "e63c8be935f0623ebcf2181157c6ea0ea91dca135fe8d52d81a8aa4d41af3785"
+    },
+    {
+      "key": "optical_smp_unet_metadata",
+      "url": "https://drive.google.com/drive/folders/10jmD219J9qMgC7rngqYK7YcLn1-i6bIx",
+      "status": 200,
+      "mime": "text/html; charset=utf-8",
+      "bytes": 347111,
+      "sha256": "6e6249c29538629dabf994afa034781a3da8570c599845c7400ad65497b6c544"
+    },
+    {
+      "key": "optical_pretrained_page",
+      "url": "https://drive.google.com/file/d/1j6Os_c4RmiJlJd6EsPTGhJizVlfLeiZv/view",
+      "status": 200,
+      "mime": "text/html; charset=utf-8",
+      "bytes": 83271,
+      "sha256": "375970a052c914cd2f27b7a191edc8451d9e7784c088e7ec185db321d63c1bc1"
+    },
+    {
+      "key": "optical_dataset",
+      "drive_id": "1tgim5n1yvjCmCDke6pdz_3g-mE5ifLsF",
+      "public_code_only": true,
+      "bytes": 3655,
+      "sha256": "724f6d6bed4694f566106bcf700599ee7f9b8de0b63967c9d3290654e10af7a9"
+    },
+    {
+      "key": "optical_transforms",
+      "drive_id": "13g_Byyrfv1QqGniKjYgeg4v0dBGWxqK_",
+      "public_code_only": true,
+      "bytes": 4001,
+      "sha256": "2b855c80aa41c36eec7a7e7a4d33aef3512bb85b78fc57290006b71d22a90702"
+    },
+    {
+      "key": "optical_losses",
+      "drive_id": "1lQX_mpcgX4eZoo0k7vBvRWTzuBYns5C5",
+      "public_code_only": true,
+      "bytes": 1569,
+      "sha256": "0a25ca0f84182af27e27ad531f7fd56f9f478ee6b7eca7f2b7e0e18a8324467a"
+    },
+    {
+      "key": "optical_smp_version",
+      "drive_id": "14G7WEaKZ4HxlgIqrOGiiWjUJADFKZiBm",
+      "public_code_only": true,
+      "bytes": 63,
+      "sha256": "eb8a339bc2ce8dff6eee93e938cbe4aef0f2c0226ebbfad9c17f34f200426510"
+    },
+    {
+      "key": "optical_smp_unet_model",
+      "drive_id": "1ygm64ytOWOAwmhPSpW8CWRGVNAQkb7wZ",
+      "public_code_only": true,
+      "bytes": 4638,
+      "sha256": "b56a71b2b09d6fd4d71ccf67d16d86f725307ba9423f83a5c67d204943a86bdd"
+    },
+    {
+      "key": "sar_source_dataset.py",
+      "url": "https://raw.githubusercontent.com/cliffbb/DFC2025-OEM-SAR-Baseline/672f2e8bc55a8bcdbf537ccccc429314e1d84278/source/dataset.py",
+      "bytes": 1720,
+      "sha256": "e1797d5495b077d1c301ba1543465fe532f499369fae70ced9b14316bcded094",
+      "equals_prior_aggregate_source": true
+    },
+    {
+      "key": "sar_source_transforms.py",
+      "url": "https://raw.githubusercontent.com/cliffbb/DFC2025-OEM-SAR-Baseline/672f2e8bc55a8bcdbf537ccccc429314e1d84278/source/transforms.py",
+      "bytes": 4001,
+      "sha256": "2b855c80aa41c36eec7a7e7a4d33aef3512bb85b78fc57290006b71d22a90702",
+      "equals_prior_aggregate_source": true
+    },
+    {
+      "key": "sar_source_losses.py",
+      "url": "https://raw.githubusercontent.com/cliffbb/DFC2025-OEM-SAR-Baseline/672f2e8bc55a8bcdbf537ccccc429314e1d84278/source/losses.py",
+      "bytes": 1569,
+      "sha256": "0a25ca0f84182af27e27ad531f7fd56f9f478ee6b7eca7f2b7e0e18a8324467a",
+      "equals_prior_aggregate_source": true
+    },
+    {
+      "key": "sar_requirements.txt",
+      "url": "https://raw.githubusercontent.com/cliffbb/DFC2025-OEM-SAR-Baseline/672f2e8bc55a8bcdbf537ccccc429314e1d84278/requirements.txt",
+      "bytes": 219,
+      "sha256": "25d819caf089f025277f4d2b2dae925cba0e8d9078f79bf2b8768d9cf85c90b8",
+      "equals_prior_aggregate_source": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/qubvel-org/segmentation_models.pytorch/v0.2.0/requirements.txt",
+      "bytes": 84,
+      "sha256": "6d88631e24f296003a07b53e563abeca7d43787be9a3482c713238c5858dad12",
+      "text": "torchvision>=0.5.0\npretrainedmodels==0.7.4\nefficientnet-pytorch==0.6.3\ntimm==0.4.12\n"
+    }
+  ],
+  "code_vs_weights_download": "Only public notebook and Python text obtained; only view/folder metadata requested for checkpoints. No weight body requested.",
+  "no_notebook_cells_executed": true
+}

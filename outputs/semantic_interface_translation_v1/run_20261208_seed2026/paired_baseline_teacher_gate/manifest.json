@@ -1,0 +1,51 @@
+{
+  "schema": "paired_baseline_gate_manifest.v1",
+  "files": [
+    {
+      "name": "DECISION.md",
+      "sha256": "332dc4be290a94f507c3a4b98ca66f50e9c03b7c65bc88d423a60a64fe5c1454",
+      "bytes": 6853
+    },
+    {
+      "name": "DOWNLOAD_VERIFICATION_PLAN.md",
+      "sha256": "51ba504440a3f7a678f9d0abd1204fae403b28ed52f4d145b08a118bd629e1e0",
+      "bytes": 4941
+    },
+    {
+      "name": "pair_contract.json",
+      "sha256": "dd56f886281dbab8c8ae3efe92795c763f07c1142db6dfaf2d1e2cc86c2422cc",
+      "bytes": 6986
+    },
+    {
+      "name": "source_evidence.json",
+      "sha256": "5b41da6ed56ae6c81428d707aa2c60cabb5d3abf3369b8205357cbba5467b45e",
+      "bytes": 31549
+    }
+  ],
+  "self_included": false,
+  "protected_existing_artifact_sha256": {
+    "sample_manifest.json": "f2247fe7150050dc08dc97f0e339d3f226cb849c225405e558cf9ff6469330e9",
+    "status.json": "2ec5323e2eeb09f60dcef7f725f4d79d9fba52ff18657f42e803ed778c1bcc9d",
+    "config.yaml": "627efbc2a660f8170d27b6ee189f6d6c9397c8723cc678238b1590c8c5ad7a4f",
+    "REPORT.md": "a6a5f2d7b3cfde43107c112497aa75b136a40ff8f0b8c3285fb0e0a843218a65",
+    "manifest.json": "5accb55b8090f7bcddea56068e6e939cdf857554d2a9a350f5a9a2ee885bab33",
+    "coordinate_audit.md": "80745221b6fbfe52e943bddac3571f3154bd1f0bb4885c4e85a26081c2661e39",
+    "teacher_adaptation_review/optical_png_headers_unbuffered.json": "cd091ef0bf94a92ee581a0543ad5f66cb8f35c91038faa12a85f0e0afc01a711",
+    "openearthmap_sar_teacher_audit/manifest.json": "de8a90dcd44422c3c7b1fa1c9824d0e91118a41868cfe4804d7a1d215136597f"
+  },
+  "metadata_validation": "PASS: JSON, paired paths/class IDs, unchanged frozen manifest and prior evidence; no model/synthetic test",
+  "prior_tracked_files_worktree_diff": [],
+  "source_start_commit": "56f48f4244980c4a7f61b85fa4cb0dbfedffdbc6",
+  "delivery_commit": "see branch Git HEAD; not self-referenced",
+  "actual_counts": {
+    "real_image_pixel_reads": 0,
+    "real_image_header_reads": 0,
+    "teacher_forwards": 0,
+    "correction_experiments": 0,
+    "parameter_updates": 0,
+    "checkpoint_downloads": 0,
+    "dataset_downloads": 0,
+    "new_tests": 0,
+    "dependency_installs": 0
+  }
+}
