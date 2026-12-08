@@ -1,0 +1,23 @@
+{
+  "schema": "lightmatch.semantic_teacher_weight_static.manifest.v1",
+  "weight_sha256": "395f3a7dafabff83c79ba472cb42eb5df5c4a6656ce8c3d970bbfa9cc57ea152",
+  "weight_committed_to_git": false,
+  "files": {
+    "REPORT.md": {
+      "bytes": 5460,
+      "sha256": "ceebef0ed36f22e40a85c513a953cd86d1ae36c0eff1e8da54ce7b5c12350077"
+    },
+    "hdf5_inventory.json": {
+      "bytes": 458781,
+      "sha256": "d6c967799b703862b7d7dd4d2a747f3d4d93592ba44b1c077f175e3e39506baa"
+    },
+    "inspect_hdf5.py": {
+      "bytes": 4576,
+      "sha256": "6f7cf08b5c74bc2825cba1737b36ea63f033a7225deb816b4e4282f1fa924389"
+    },
+    "receipt.json": {
+      "bytes": 2920,
+      "sha256": "a0a409347fefe12c1fc9b266ee0cc59047525eb57142a6eabf9d1075b6bc2e50"
+    }
+  }
+}
