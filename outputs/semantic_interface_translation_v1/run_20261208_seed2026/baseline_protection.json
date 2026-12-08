@@ -1,0 +1,21 @@
+{
+  "base_commit": "69e7f047541de7fd6f8512d68aff8946c278ac3a",
+  "execution_commit": "96107383a218768d5b30941ae7d88bc0d5cb499e",
+  "protected_paths": [
+    "src/lightmatch/models",
+    "src/lightmatch/losses",
+    "src/lightmatch/data",
+    "src/lightmatch/evaluation",
+    "src/lightmatch/geometry.py",
+    "configs/foundation_v0.json",
+    "configs/foundation_train30_seed2026.json",
+    "protocols"
+  ],
+  "protected_diff_empty": true,
+  "historical_training_files_checked": 97,
+  "historical_training_files_unchanged": true,
+  "actual_image_access_log_bytes": 0,
+  "parameter_updates": 0,
+  "old_training_scripts_invoked": false,
+  "original_tests_with_parameter_updates_not_invoked": true
+}

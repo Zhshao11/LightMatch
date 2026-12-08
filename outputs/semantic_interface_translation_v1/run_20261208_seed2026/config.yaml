@@ -1,0 +1,76 @@
+schema: semantic_interface_translation.v1
+seed: 2026
+sample_count: 30
+sample_selection: lexical_pair_id_then_numpy_PCG64_choice_without_replacement
+experiment_hw: [256, 256]
+geometry:
+  truth: optical_experiment_xy_to_augmented_sar_experiment_xy
+  nominal_geometry_only: true
+  diagnostic_affine_token: 0
+  initial: Trans(delta) @ T_gt
+  corrected: Trans(u) @ Trans(delta) @ T_gt
+  resize_pixel_centers: align_corners_false_half_pixel
+  label_restore: nearest_pixel_center_half_ties_up
+  grid_hw: [20, 20]
+  grid_support: frozen_GT_projected_inside_raster
+  grid_error: mean_Euclidean_pixel_distance_not_RMSE_not_SR
+perturbations:
+  magnitudes_px: [0, 2, 5, 10]
+  nonzero_angles_deg: [0, 45, 90, 135, 180, 225, 270, 315]
+  zero_once: true
+  per_pair: 25
+interfaces:
+  ignore: -1
+  connectivity: 4
+  coordinates: adjacent_pixel_center_midpoints
+  identity: unordered_common_landcover_class_pair
+  exclude_ignore_border_padding: true
+  comparison_set: intersection_of_pairs_present_on_both_sides
+  query_budget_per_side: 512
+  sampling_strata: [8, 8]
+  sampling: seeded_cell_round_robin_without_replacement_frozen_for_B_C_all_iterations
+  weights: uniform_one_per_query
+  confidence_threshold: null
+distance:
+  raster_spacing_px: 0.5
+  contour_rasterization_error_px: 0.0
+  interpolation: bilinear
+  field_representation: Euclidean_distance_to_full_frozen_midpoint_set
+  interpolation_error_upper_bound_px: 0.3535533905932738
+  outside_penalty: raster_diagonal_plus_distance_to_raster_domain
+  nonfinite_penalty: two_raster_diagonals_plus_40px
+  fixed_query_denominators: true
+  loss: symmetric_half_mean_standard_Huber
+  huber_scale_px: 3.0
+solver:
+  method: scipy.optimize.minimize_Powell
+  initial_correction: [0.0, 0.0]
+  bounds_per_axis_px: [-20.0, 20.0]
+  maxfev: 300
+  xtol: 0.001
+  ftol: 0.000001
+  restarts: 0
+evaluation:
+  change_tolerance_px: 0.1
+  aggregation: directions_within_pair_then_equal_pair_mean
+  multiple_common_pair_stratum: true
+  interval: null
+  strict_SR: false
+  AUC: false
+visualization:
+  fixed_manifest_prefix_count: 3
+  fixed_perturbation: {magnitude_px: 10, angle_deg: 0}
+  extrema_rule: pair_mean_C_minus_A_at_10px_min_and_max_lexical_ID_tie
+  real_visualizations_require_independent_vetted_teacher: true
+teacher:
+  status: BLOCKED_TEACHER
+  optical: null
+  sar: null
+  common_landcover_mapping: null
+  external_model_services: false
+  download_weights: false
+execution:
+  real_image_reads_enabled: false
+  parameter_updates: false
+  matcher_loading: false
+  validation_or_test_images: false

@@ -1,0 +1,1 @@
+真实图像可视化未生成：BLOCKED_TEACHER，实际图像访问为0。synthetic_engineering.png仅展示预设合成fixture，不属于固定30对，不用于方法有效性判断。真实首3样本及最大改善/恶化展示规则已在config.yaml预登记，但本轮没有可用真实预测。

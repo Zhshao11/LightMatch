@@ -1,0 +1,18 @@
+test_01_nonidentity_truth_target_side_composition_and_inverse (test_semantic_translation.SemanticTranslation) ... ok
+test_02_crop_resize_half_pixel_and_label_restore (test_semantic_translation.SemanticTranslation) ... ok
+test_03_interface_midpoints_ignore_border_and_unordered_pairs (test_semantic_translation.SemanticTranslation) ... ok
+test_04_zero_offset_multiclass_does_not_drift (test_semantic_translation.SemanticTranslation) ... ok
+test_05_known_translations_recover_below_half_pixel (test_semantic_translation.SemanticTranslation) ... ok
+test_06_class_identity_changes_ambiguous_contour_objective (test_semantic_translation.SemanticTranslation) ... ok
+test_07_single_common_pair_is_exactly_equivalent (test_semantic_translation.SemanticTranslation) ... ok
+test_08_out_of_bounds_nonfinite_missing_never_drop_queries (test_semantic_translation.SemanticTranslation) ... ok
+test_09_B_C_fairness_frozen_sampling_and_full_contours (test_semantic_translation.SemanticTranslation) ... ok
+test_10_half_pixel_field_exact_contour_and_interpolation_bound (test_semantic_translation.SemanticTranslation) ... ok
+test_11_fixed25_trials_grid_metric_and_pair_aggregation (test_semantic_translation.SemanticTranslation) ... ok
+test_12_real_access_guard_and_synthetic_image_access_log (test_semantic_translation.SemanticTranslation) ... ok
+test_13_full25_perturbations_A_B_C_and_pairwise_outputs (test_semantic_translation.SemanticTranslation) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 2.062s
+
+OK

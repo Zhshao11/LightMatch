@@ -1,0 +1,10 @@
+{
+  "status": "BLOCKED_TEACHER",
+  "planned_pairs": 30,
+  "evaluated_real_pairs": 0,
+  "common_interface_coverage": null,
+  "multiple_common_pair_count": null,
+  "real_method_comparison": null,
+  "real_figures": null,
+  "synthetic_results_are_not_real_evidence": true
+}

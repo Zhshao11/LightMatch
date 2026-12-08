@@ -1,0 +1,10 @@
+{
+  "tests": 13,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "tests_source_sha256": "1893e7f213df336573253b1695cbfe86c32b1ca6e8784188818857d26143084e",
+  "real_image_reads": 0,
+  "torch_imported": false,
+  "parameter_updates": 0
+}

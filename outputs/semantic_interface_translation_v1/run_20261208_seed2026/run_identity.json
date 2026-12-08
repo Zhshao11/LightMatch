@@ -1,0 +1,24 @@
+{
+  "execution_commit": "96107383a218768d5b30941ae7d88bc0d5cb499e",
+  "worktree_status": "?? outputs/gpu_acceptance_20261206/\n?? outputs/observation_foundation_v1/baseline_identity.json\n?? outputs/semantic_interface_translation_v1/\n",
+  "files_sha256": {
+    "configs/semantic_interface_translation_v1.yaml": "627efbc2a660f8170d27b6ee189f6d6c9397c8723cc678238b1590c8c5ad7a4f",
+    "docs/semantic_interface_translation_v1/teacher_evidence.json": "32a6a607801090acf0b73d5b307fb45cb4352da0d9c1c66900329fa1f919741f",
+    "protocols/subsets/subset_plan.json": "bf4e348286402c65069c89b878c81aec7e9d6342304b2013589cbf12c2ac8b16",
+    "scripts/semantic_interface_translation.py": "9e1bd9673fbc8d94e53f51c71e8c3aedc6117428346ec59b8dc4f5e5eb8a0a65",
+    "src/lightmatch/experiments/semantic_translation.py": "9074a182a332da0d886a2f716d3128ff4e3d8682af696473118bc1c8e492c88d",
+    "src/lightmatch/experiments/semantic_access.py": "fccfa60da9d344b50f23eff526120a8eb668cde61686e14de030a6806a874581",
+    "tests/test_semantic_translation.py": "1893e7f213df336573253b1695cbfe86c32b1ca6e8784188818857d26143084e"
+  },
+  "sample_manifest_sha256": "f2247fe7150050dc08dc97f0e339d3f226cb849c225405e558cf9ff6469330e9",
+  "python": "3.10.20 (main, Mar 11 2026, 17:46:40) [GCC 14.3.0]",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "yaml": "6.0.3",
+  "CPU_only": true,
+  "GPU_contexts": 0,
+  "teacher_forwards": 0,
+  "matcher_forwards": 0,
+  "parameter_updates": 0,
+  "real_images_read": 0
+}

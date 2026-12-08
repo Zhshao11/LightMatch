@@ -1,0 +1,11 @@
+{
+  "status": "BLOCKED_TEACHER",
+  "engineering_tests": "PASSED",
+  "synthetic_tests": 13,
+  "real_images_read": 0,
+  "validation_test_images_read": 0,
+  "teacher_forwards": 0,
+  "parameter_updates": 0,
+  "research_feasibility": "NOT_EVALUATED",
+  "stop_reason": "No audited independent optical/SAR land-cover segmentation teacher pair"
+}

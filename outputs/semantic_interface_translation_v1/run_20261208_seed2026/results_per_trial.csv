@@ -1,0 +1,1 @@
+sample_id,trial,method,magnitude,angle_deg,delta,correction,initial_error_px,final_error_px,objective,nfev,success,solver_status,message,seconds,query_counts,common_pair_count,optical_queries,sar_queries,change

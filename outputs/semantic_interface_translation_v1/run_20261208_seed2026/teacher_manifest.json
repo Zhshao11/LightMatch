@@ -1,0 +1,110 @@
+{
+  "status": "BLOCKED_TEACHER",
+  "selected_optical": null,
+  "selected_sar": null,
+  "common_class_mapping": null,
+  "scope": "LightMatch project, adjacent existing DINO teacher provenance/weight and three official repository READMEs; not a claim that no suitable model exists anywhere",
+  "candidates": [
+    {
+      "name": "existing_LightMatch",
+      "availability": "matcher_only",
+      "qualified": false,
+      "reason": "No semantic segmentation head or land-cover class vocabulary; semantic.enabled=false"
+    },
+    {
+      "name": "existing_DINOv2_ViTS14",
+      "availability": "local_backbone_weight",
+      "qualified": false,
+      "source": "https://github.com/facebookresearch/dinov2",
+      "revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+      "weights_path": "/mnt/sda/zhushihao/Semantically-guided-disambiguation-matching/external/semantic_teacher_v1/dinov2_vits14_pretrain.pth",
+      "weights_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+      "weights_bytes": 88283115,
+      "training_data": "142M unlabeled images, self-supervised backbone; existing32 prototypes are unnamed latent clusters",
+      "preprocessing": "Existing wrapper repeats grayscale into RGB, ImageNet normalization, resize252; not demonstrated SAR adaptation",
+      "license": "Apache-2.0 (DINOv2 code and original backbone weights)",
+      "reason": "Exact local weight is backbone-only, lacks land-cover segmentation head/common named classes; grayscale repetition does not establish SAR compatibility"
+    },
+    {
+      "name": "official_DOFA",
+      "availability": "official documentation only, no weights downloaded",
+      "qualified": false,
+      "source": "https://github.com/zhu-xlab/DOFA",
+      "weight_sha256": null,
+      "license": null,
+      "reason": "Foundation model with dynamic channel support; official SAR example uses VH/VV and downstream segmentation is a fine-tuning example. No audited task checkpoint, common land-cover vocabulary or mapping from current uint8 single-channel SAR preprocessing."
+    },
+    {
+      "name": "official_TerraMind",
+      "availability": "official documentation only, no weights downloaded",
+      "qualified": false,
+      "source": "https://github.com/IBM/terramind",
+      "weight_sha256": null,
+      "license": null,
+      "reason": "Official README refers to downstream task configurations/checkpoints, including Sen1Floods11; no audited pair of land-cover segmenters with current optical/SAR channel preprocessing and a common class mapping established in this check."
+    }
+  ],
+  "official_evidence": [
+    {
+      "url": "https://raw.githubusercontent.com/facebookresearch/dinov2/main/README.md",
+      "sha256": "d1bc2e9686522bbd66ed6123dc81eb36b3a98e8ea9a2ca97778f54a1c641c9e1",
+      "retrieved_utc": "2026-12-08T03:03:54.152370+00:00",
+      "bytes": 32799,
+      "snippets": [
+        "DINOv2 models produce high-performance visual features that can be directly employed with classifiers as simple as linear layers on a variety of computer vision tasks; these visual features are robust and perform well across domains without any requirement for fine-tuning. The models were pretrained on a dataset of 142 M images without using any labels or annotations.",
+        "      <td><a href=\"https://dl.fbaipublicfiles.com/dinov2/dinov2_vits14/dinov2_vits14_pretrain.pth\">backbone only</a></td>",
+        "      <td><a href=\"https://dl.fbaipublicfiles.com/dinov2/dinov2_vits14/dinov2_vits14_reg4_pretrain.pth\">backbone only</a></td>",
+        "      <td><a href=\"https://dl.fbaipublicfiles.com/dinov2/dinov2_vitb14/dinov2_vitb14_pretrain.pth\">backbone only</a></td>",
+        "      <td><a href=\"https://dl.fbaipublicfiles.com/dinov2/dinov2_vitb14/dinov2_vitb14_reg4_pretrain.pth\">backbone only</a></td>",
+        "      <td><a href=\"https://dl.fbaipublicfiles.com/dinov2/dinov2_vitl14/dinov2_vitl14_pretrain.pth\">backbone only</a></td>",
+        "      <td><a href=\"https://dl.fbaipublicfiles.com/dinov2/dinov2_vitl14/dinov2_vitl14_reg4_pretrain.pth\">backbone only</a></td>",
+        "      <td><a href=\"https://dl.fbaipublicfiles.com/dinov2/dinov2_vitg14/dinov2_vitg14_pretrain.pth\">backbone only</a></td>",
+        "      <td><a href=\"https://dl.fbaipublicfiles.com/dinov2/dinov2_vitg14/dinov2_vitg14_reg4_pretrain.pth\">backbone only</a></td>",
+        "**License**",
+        "Model weights are released under the FAIR Noncommercial Research License. See LICENSE_XRAY_DINO_MODEL for additional details.",
+        "        <a href=\"https://dl.fbaipublicfiles.com/dinov2/thirdparty/LICENSE\">vocabulary license</a>",
+        "## License",
+        "DINOv2 code and model weights are released under the Apache License 2.0. See [LICENSE](LICENSE) for additional details.",
+        " ## Licenses",
+        " Code is released under the CC BY NC License. See [LICENSE_CELL_DINO_CODE](LICENSE_CELL_DINO_CODE) for additional details.",
+        " Model weights are released under the FAIR Noncommercial Research License. See [LICENSE_CELL_DINO_CODE_WEIGHTS](LICENSE_CELL_DINO_CODE_WEIGHTS) for additional details."
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/zhu-xlab/DOFA/master/README.md",
+      "sha256": "4799d981e18f302d47f169e9b0978754d2ece59bb7f12e2ac7c42b17c07f792b",
+      "retrieved_utc": "2026-12-08T03:03:55.412620+00:00",
+      "bytes": 11109,
+      "snippets": [
+        "- `downstream_tasks/geobench_segmentation` shows how to fine-tune DOFA for semantic segmentation with a UPerNet head.",
+        "# vh,vv",
+        "### Load Sentinel-1 data with 2 channels",
+        "def preprocess_s1(vh_path, vv_path):",
+        "    s1_img = np.concatenate((vh,vv),0).astype('float32')",
+        "s1_img = preprocess_s1(image1,image2)"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/IBM/terramind/main/README.md",
+      "sha256": "089aae5d14f5f69997eab2673d12646511767f98225f7b53479790d9687d3a68",
+      "retrieved_utc": "2026-12-08T03:03:56.580254+00:00",
+      "bytes": 8775,
+      "snippets": [
+        "We provide some config examples for [Sen1Floods11](https://github.com/cloudtostreet/Sen1Floods11), [HLS Burn Scars](https://huggingface.co/datasets/ibm-nasa-geospatial/hls_burn_scars), and [Multitemporal Crop](https://huggingface.co/datasets/ibm-nasa-geospatial/multi-temporal-crop-classification):",
+        "- [terramind_v1_base_sen1floods11.yaml](configs%2Fterramind_v1_base_sen1floods11.yaml)",
+        "We use the `GenericMultiModalDataModule` in the Sen1Floods11 example and the standard `GenericNonGeoSegmentationDataModule` for the single-modal Burn Scars dataset.",
+        "- [terramind_v1_small_sen1floods11.ipynb](notebooks%2Fterramind_v1_small_sen1floods11.ipynb)",
+        "  ([Open in Colab](https://colab.research.google.com/github/IBM/terramind/blob/main/notebooks/terramind_v1_small_sen1floods11.ipynb))",
+        "We share an example config for TiM fine-tuning here: [terramind_v1_base_tim_lulc_sen1floods11.yaml](configs%2Fterramind_v1_base_tim_lulc_sen1floods11.yaml). "
+      ]
+    }
+  ],
+  "public_search_note": "GitHub API rate-limited403; used official raw GitHub READMEs directly; no SourceMux, external image upload, dependency install or weight download",
+  "missing": [
+    "Pixel-level land-cover segmentation weights for both modalities",
+    "Documented compatibility with existing256 uint8 single-channel optical and SAR rasters",
+    "Common physically meaningful category mapping frozen independently of correction results",
+    "Task weight origin/version/hash, training-data and license audit"
+  ],
+  "permitted_next_action": "Complete generic implementation and synthetic tests, freeze train30 metadata, do not run real experiment"
+}

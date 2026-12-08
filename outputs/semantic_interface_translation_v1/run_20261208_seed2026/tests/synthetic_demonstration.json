@@ -1,0 +1,5230 @@
+{
+  "population": "SYNTHETIC_ONLY",
+  "truth": [
+    [
+      0.0,
+      -1.0,
+      63.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "label_hashes": [
+    "c6e7f7d7d2821e5bfebf7c42a86504d1a5fe8a1418de1543cd3cf0bd330a219e",
+    "e822b66b76ce43c3d8424760e3d22f841714985215f2ef6f08c27ed18be8da38"
+  ],
+  "rows": [
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 0,
+      "method": "A",
+      "magnitude": 0.0,
+      "angle_deg": null,
+      "delta": [
+        0.0,
+        0.0
+      ],
+      "correction": [
+        0.0,
+        0.0
+      ],
+      "objective": null,
+      "nfev": 0,
+      "success": true,
+      "solver_status": 0,
+      "message": "NO_CORRECTION",
+      "seconds": 0.0,
+      "query_counts": null,
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 0.0,
+      "final_error_px": 0.0,
+      "change": "unchanged",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "bed811f066a49da9942bdcea81d84a7b51a58ad15a64889cc9c617d616bc6f70",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 0,
+      "method": "B",
+      "magnitude": 0.0,
+      "angle_deg": null,
+      "delta": [
+        0.0,
+        0.0
+      ],
+      "correction": [
+        -2.6645352591003757e-15,
+        -2.6645352591003757e-15
+      ],
+      "objective": 3.3180953539193075e-30,
+      "nfev": 13,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.003295521019026637,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.0
+        ],
+        [
+          1.0,
+          0.0,
+          -2.6645352591003757e-15
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 0.0,
+      "final_error_px": 1.5543122344752192e-15,
+      "change": "unchanged",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "bed811f066a49da9942bdcea81d84a7b51a58ad15a64889cc9c617d616bc6f70",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 0,
+      "method": "C",
+      "magnitude": 0.0,
+      "angle_deg": null,
+      "delta": [
+        0.0,
+        0.0
+      ],
+      "correction": [
+        -2.6645352591003757e-15,
+        -8.881784197001252e-16
+      ],
+      "objective": 0.0,
+      "nfev": 13,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.005738071980886161,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.0
+        ],
+        [
+          1.0,
+          0.0,
+          -8.881784197001252e-16
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 0.0,
+      "final_error_px": 2.220446049250313e-16,
+      "change": "unchanged",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "bed811f066a49da9942bdcea81d84a7b51a58ad15a64889cc9c617d616bc6f70",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 1,
+      "method": "A",
+      "magnitude": 2.0,
+      "angle_deg": 0,
+      "delta": [
+        2.0,
+        0.0
+      ],
+      "correction": [
+        0.0,
+        0.0
+      ],
+      "objective": null,
+      "nfev": 0,
+      "success": true,
+      "solver_status": 0,
+      "message": "NO_CORRECTION",
+      "seconds": 0.0,
+      "query_counts": null,
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          65.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 2.0,
+      "final_error_px": 2.0,
+      "change": "unchanged",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "7483ec5081e4dc3a423f8b8fd683314442f2161a066621c45cfd6dd928cbc2f1",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 1,
+      "method": "B",
+      "magnitude": 2.0,
+      "angle_deg": 0,
+      "delta": [
+        2.0,
+        0.0
+      ],
+      "correction": [
+        -1.999999999999999,
+        -1.7763568394002505e-15
+      ],
+      "objective": 3.009057061152313e-31,
+      "nfev": 34,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.00730779895093292,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.0
+        ],
+        [
+          1.0,
+          0.0,
+          -1.7763568394002505e-15
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 2.0,
+      "final_error_px": 7.993605777301127e-16,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "7483ec5081e4dc3a423f8b8fd683314442f2161a066621c45cfd6dd928cbc2f1",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 1,
+      "method": "C",
+      "magnitude": 2.0,
+      "angle_deg": 0,
+      "delta": [
+        2.0,
+        0.0
+      ],
+      "correction": [
+        -1.9999999999999991,
+        -1.7763568394002513e-15
+      ],
+      "objective": 2.4153782355736133e-30,
+      "nfev": 56,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.023165475926361978,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.0
+        ],
+        [
+          1.0,
+          0.0,
+          -1.7763568394002513e-15
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 2.0,
+      "final_error_px": 1.3322676295501878e-15,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "7483ec5081e4dc3a423f8b8fd683314442f2161a066621c45cfd6dd928cbc2f1",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 2,
+      "method": "A",
+      "magnitude": 2.0,
+      "angle_deg": 45,
+      "delta": [
+        1.4142135623730951,
+        1.414213562373095
+      ],
+      "correction": [
+        0.0,
+        0.0
+      ],
+      "objective": null,
+      "nfev": 0,
+      "success": true,
+      "solver_status": 0,
+      "message": "NO_CORRECTION",
+      "seconds": 0.0,
+      "query_counts": null,
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          64.41421356237309
+        ],
+        [
+          1.0,
+          0.0,
+          1.414213562373095
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 1.9999999999999973,
+      "final_error_px": 1.9999999999999973,
+      "change": "unchanged",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "cceb24347e49ddb26fab6f579929cf9e6568eed73429439eef5a2b3c36072b17",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 2,
+      "method": "B",
+      "magnitude": 2.0,
+      "angle_deg": 45,
+      "delta": [
+        1.4142135623730951,
+        1.414213562373095
+      ],
+      "correction": [
+        -1.4142135624648102,
+        -1.414213562374757
+      ],
+      "objective": 4.359867969124692e-21,
+      "nfev": 137,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.027567722951062024,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          62.99999999990828
+        ],
+        [
+          1.0,
+          0.0,
+          -1.6620038678638593e-12
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 1.9999999999999973,
+      "final_error_px": 9.17319235650209e-11,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "cceb24347e49ddb26fab6f579929cf9e6568eed73429439eef5a2b3c36072b17",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 2,
+      "method": "C",
+      "magnitude": 2.0,
+      "angle_deg": 45,
+      "delta": [
+        1.4142135623730951,
+        1.414213562373095
+      ],
+      "correction": [
+        -1.4142135623733976,
+        -1.4142135623731666
+      ],
+      "objective": 7.090912904849577e-26,
+      "nfev": 107,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.04449242795817554,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          62.999999999999694
+        ],
+        [
+          1.0,
+          0.0,
+          -7.172040739078511e-14
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 1.9999999999999973,
+      "final_error_px": 3.1336914822837913e-13,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "cceb24347e49ddb26fab6f579929cf9e6568eed73429439eef5a2b3c36072b17",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 3,
+      "method": "A",
+      "magnitude": 2.0,
+      "angle_deg": 90,
+      "delta": [
+        1.2246467991473532e-16,
+        2.0
+      ],
+      "correction": [
+        0.0,
+        0.0
+      ],
+      "objective": null,
+      "nfev": 0,
+      "success": true,
+      "solver_status": 0,
+      "message": "NO_CORRECTION",
+      "seconds": 0.0,
+      "query_counts": null,
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.0
+        ],
+        [
+          1.0,
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 2.0,
+      "final_error_px": 2.0,
+      "change": "unchanged",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "f79ccfdc9d093e13b5fc7bed121c8f43684a60f5b2b07e53d7df3b48413773a4",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 3,
+      "method": "B",
+      "magnitude": 2.0,
+      "angle_deg": 90,
+      "delta": [
+        1.2246467991473532e-16,
+        2.0
+      ],
+      "correction": [
+        -8.052111652571495e-14,
+        -2.0000000000004454
+      ],
+      "objective": 1.3743206947516047e-25,
+      "nfev": 107,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.0159312360920012,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          62.99999999999992
+        ],
+        [
+          1.0,
+          0.0,
+          -4.454214774796128e-13
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 2.0,
+      "final_error_px": 4.5298309017264456e-13,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "f79ccfdc9d093e13b5fc7bed121c8f43684a60f5b2b07e53d7df3b48413773a4",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 3,
+      "method": "C",
+      "magnitude": 2.0,
+      "angle_deg": 90,
+      "delta": [
+        1.2246467991473532e-16,
+        2.0
+      ],
+      "correction": [
+        -1.7763568394002505e-15,
+        -2.0
+      ],
+      "objective": 0.0,
+      "nfev": 41,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.011785689042881131,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 2.0,
+      "final_error_px": 0.0,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "f79ccfdc9d093e13b5fc7bed121c8f43684a60f5b2b07e53d7df3b48413773a4",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 4,
+      "method": "A",
+      "magnitude": 2.0,
+      "angle_deg": 135,
+      "delta": [
+        -1.414213562373095,
+        1.4142135623730951
+      ],
+      "correction": [
+        0.0,
+        0.0
+      ],
+      "objective": null,
+      "nfev": 0,
+      "success": true,
+      "solver_status": 0,
+      "message": "NO_CORRECTION",
+      "seconds": 0.0,
+      "query_counts": null,
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          61.58578643762691
+        ],
+        [
+          1.0,
+          0.0,
+          1.4142135623730951
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 1.9999999999999973,
+      "final_error_px": 1.9999999999999973,
+      "change": "unchanged",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "b5fb49d3cbf378229762a1df6985909fbf76049f290d1746c9535113ed3b4da2",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 4,
+      "method": "B",
+      "magnitude": 2.0,
+      "angle_deg": 135,
+      "delta": [
+        -1.414213562373095,
+        1.4142135623730951
+      ],
+      "correction": [
+        1.4142135623728802,
+        -1.4142135623733696
+      ],
+      "objective": 1.1927206040986687e-25,
+      "nfev": 110,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.015265623107552528,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          62.99999999999979
+        ],
+        [
+          1.0,
+          0.0,
+          -2.744471316873387e-13
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 1.9999999999999973,
+      "final_error_px": 3.483837186365685e-13,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "b5fb49d3cbf378229762a1df6985909fbf76049f290d1746c9535113ed3b4da2",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 4,
+      "method": "C",
+      "magnitude": 2.0,
+      "angle_deg": 135,
+      "delta": [
+        -1.414213562373095,
+        1.4142135623730951
+      ],
+      "correction": [
+        1.4142135623733953,
+        -1.4142135623731666
+      ],
+      "objective": 7.090912904849578e-26,
+      "nfev": 107,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.03040128806605935,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.000000000000306
+        ],
+        [
+          1.0,
+          0.0,
+          -7.149836278586008e-14
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 1.9999999999999973,
+      "final_error_px": 3.1404851288162123e-13,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "b5fb49d3cbf378229762a1df6985909fbf76049f290d1746c9535113ed3b4da2",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 5,
+      "method": "A",
+      "magnitude": 2.0,
+      "angle_deg": 180,
+      "delta": [
+        -2.0,
+        2.4492935982947064e-16
+      ],
+      "correction": [
+        0.0,
+        0.0
+      ],
+      "objective": null,
+      "nfev": 0,
+      "success": true,
+      "solver_status": 0,
+      "message": "NO_CORRECTION",
+      "seconds": 0.0,
+      "query_counts": null,
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          61.0
+        ],
+        [
+          1.0,
+          0.0,
+          2.4492935982947064e-16
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 2.0,
+      "final_error_px": 2.0,
+      "change": "unchanged",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "fa9b135de14a63e0708a9e535bcddc1078d8fae8b8dfd6614efa8da8faa47396",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 5,
+      "method": "B",
+      "magnitude": 2.0,
+      "angle_deg": 180,
+      "delta": [
+        -2.0,
+        2.4492935982947064e-16
+      ],
+      "correction": [
+        1.9999999999999982,
+        -1.7763568394002505e-15
+      ],
+      "objective": 3.009057061152313e-31,
+      "nfev": 34,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.0050249670166522264,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.0
+        ],
+        [
+          1.0,
+          0.0,
+          -1.5314274795707798e-15
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 2.0,
+      "final_error_px": 4.3298697960381104e-16,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "fa9b135de14a63e0708a9e535bcddc1078d8fae8b8dfd6614efa8da8faa47396",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 5,
+      "method": "C",
+      "magnitude": 2.0,
+      "angle_deg": 180,
+      "delta": [
+        -2.0,
+        2.4492935982947064e-16
+      ],
+      "correction": [
+        1.9999999999999996,
+        -1.7763568394002505e-15
+      ],
+      "objective": 3.009057061152313e-31,
+      "nfev": 32,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.009253921918570995,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.0
+        ],
+        [
+          1.0,
+          0.0,
+          -1.5314274795707798e-15
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 2.0,
+      "final_error_px": 4.3298697960381104e-16,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "fa9b135de14a63e0708a9e535bcddc1078d8fae8b8dfd6614efa8da8faa47396",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 6,
+      "method": "A",
+      "magnitude": 2.0,
+      "angle_deg": 225,
+      "delta": [
+        -1.4142135623730954,
+        -1.414213562373095
+      ],
+      "correction": [
+        0.0,
+        0.0
+      ],
+      "objective": null,
+      "nfev": 0,
+      "success": true,
+      "solver_status": 0,
+      "message": "NO_CORRECTION",
+      "seconds": 0.0,
+      "query_counts": null,
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          61.58578643762691
+        ],
+        [
+          1.0,
+          0.0,
+          -1.414213562373095
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 1.9999999999999973,
+      "final_error_px": 1.9999999999999973,
+      "change": "unchanged",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "c10428453dda0ca25028a77a0693ca0df51764334ed133c07c2ef0d2629dff01",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 6,
+      "method": "B",
+      "magnitude": 2.0,
+      "angle_deg": 225,
+      "delta": [
+        -1.4142135623730954,
+        -1.414213562373095
+      ],
+      "correction": [
+        1.414213562464813,
+        1.4142135623747565
+      ],
+      "objective": 4.360499857680634e-21,
+      "nfev": 137,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.01892695401329547,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.000000000091724
+        ],
+        [
+          1.0,
+          0.0,
+          1.6615597786540093e-12
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 1.9999999999999973,
+      "final_error_px": 9.173937941848124e-11,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "c10428453dda0ca25028a77a0693ca0df51764334ed133c07c2ef0d2629dff01",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 6,
+      "method": "C",
+      "magnitude": 2.0,
+      "angle_deg": 225,
+      "delta": [
+        -1.4142135623730954,
+        -1.414213562373095
+      ],
+      "correction": [
+        1.4142135623733965,
+        1.4142135623731655
+      ],
+      "objective": 7.090912904849578e-26,
+      "nfev": 107,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.030523355002515018,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.000000000000306
+        ],
+        [
+          1.0,
+          0.0,
+          7.061018436615996e-14
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 1.9999999999999973,
+      "final_error_px": 3.1401836646786173e-13,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "c10428453dda0ca25028a77a0693ca0df51764334ed133c07c2ef0d2629dff01",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 7,
+      "method": "A",
+      "magnitude": 2.0,
+      "angle_deg": 270,
+      "delta": [
+        -3.6739403974420594e-16,
+        -2.0
+      ],
+      "correction": [
+        0.0,
+        0.0
+      ],
+      "objective": null,
+      "nfev": 0,
+      "success": true,
+      "solver_status": 0,
+      "message": "NO_CORRECTION",
+      "seconds": 0.0,
+      "query_counts": null,
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.0
+        ],
+        [
+          1.0,
+          0.0,
+          -2.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 2.0,
+      "final_error_px": 2.0,
+      "change": "unchanged",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "56ed7f5c8e71305ecab18cadcc982704f71195f081031ceaad979e563739d719",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 7,
+      "method": "B",
+      "magnitude": 2.0,
+      "angle_deg": 270,
+      "delta": [
+        -3.6739403974420594e-16,
+        -2.0
+      ],
+      "correction": [
+        7.718405534791071e-14,
+        2.0000000000004468
+      ],
+      "objective": 1.3823367414366462e-25,
+      "nfev": 107,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.015071206958964467,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.00000000000008
+        ],
+        [
+          1.0,
+          0.0,
+          4.46753745109163e-13
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 2.0,
+      "final_error_px": 4.542646542820977e-13,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "56ed7f5c8e71305ecab18cadcc982704f71195f081031ceaad979e563739d719",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 7,
+      "method": "C",
+      "magnitude": 2.0,
+      "angle_deg": 270,
+      "delta": [
+        -3.6739403974420594e-16,
+        -2.0
+      ],
+      "correction": [
+        -1.7763568394002505e-15,
+        1.9999999999999991
+      ],
+      "objective": 0.0,
+      "nfev": 41,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.011795177008025348,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.0
+        ],
+        [
+          1.0,
+          0.0,
+          -8.881784197001252e-16
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 2.0,
+      "final_error_px": 2.220446049250313e-16,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "56ed7f5c8e71305ecab18cadcc982704f71195f081031ceaad979e563739d719",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 8,
+      "method": "A",
+      "magnitude": 2.0,
+      "angle_deg": 315,
+      "delta": [
+        1.4142135623730947,
+        -1.4142135623730954
+      ],
+      "correction": [
+        0.0,
+        0.0
+      ],
+      "objective": null,
+      "nfev": 0,
+      "success": true,
+      "solver_status": 0,
+      "message": "NO_CORRECTION",
+      "seconds": 0.0,
+      "query_counts": null,
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          64.41421356237309
+        ],
+        [
+          1.0,
+          0.0,
+          -1.4142135623730954
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 1.9999999999999978,
+      "final_error_px": 1.9999999999999978,
+      "change": "unchanged",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "9e4103d8b06ffc11dd3e96a3b88ecf3ea27e5543cf85ee8ac6ba845cfd0c88ef",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 8,
+      "method": "B",
+      "magnitude": 2.0,
+      "angle_deg": 315,
+      "delta": [
+        1.4142135623730947,
+        -1.4142135623730954
+      ],
+      "correction": [
+        -1.414213562373012,
+        1.414213562373367
+      ],
+      "objective": 6.072801701243457e-26,
+      "nfev": 108,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.015080042066983879,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.00000000000008
+        ],
+        [
+          1.0,
+          0.0,
+          2.715605518233133e-13
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 1.9999999999999978,
+      "final_error_px": 2.81618320229487e-13,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "9e4103d8b06ffc11dd3e96a3b88ecf3ea27e5543cf85ee8ac6ba845cfd0c88ef",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 8,
+      "method": "C",
+      "magnitude": 2.0,
+      "angle_deg": 315,
+      "delta": [
+        1.4142135623730947,
+        -1.4142135623730954
+      ],
+      "correction": [
+        -1.4142135623733978,
+        1.4142135623731662
+      ],
+      "objective": 7.090912904849577e-26,
+      "nfev": 107,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.030402365024201572,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          62.999999999999694
+        ],
+        [
+          1.0,
+          0.0,
+          7.083222897108499e-14
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 1.9999999999999978,
+      "final_error_px": 3.133387859477145e-13,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "9e4103d8b06ffc11dd3e96a3b88ecf3ea27e5543cf85ee8ac6ba845cfd0c88ef",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 9,
+      "method": "A",
+      "magnitude": 5.0,
+      "angle_deg": 0,
+      "delta": [
+        5.0,
+        0.0
+      ],
+      "correction": [
+        0.0,
+        0.0
+      ],
+      "objective": null,
+      "nfev": 0,
+      "success": true,
+      "solver_status": 0,
+      "message": "NO_CORRECTION",
+      "seconds": 0.0,
+      "query_counts": null,
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          68.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 5.0,
+      "final_error_px": 5.0,
+      "change": "unchanged",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "397e598a5a4a64dbf61884c7efc9e95df5f618a08ad43b146861644bc17b0322",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 9,
+      "method": "B",
+      "magnitude": 5.0,
+      "angle_deg": 0,
+      "delta": [
+        5.0,
+        0.0
+      ],
+      "correction": [
+        -5.000000000000002,
+        -3.552713678800513e-15
+      ],
+      "objective": 1.5289262905314457e-29,
+      "nfev": 52,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.007496071979403496,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.0
+        ],
+        [
+          1.0,
+          0.0,
+          -3.552713678800513e-15
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 5.0,
+      "final_error_px": 5.329070518200751e-15,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "397e598a5a4a64dbf61884c7efc9e95df5f618a08ad43b146861644bc17b0322",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 9,
+      "method": "C",
+      "magnitude": 5.0,
+      "angle_deg": 0,
+      "delta": [
+        5.0,
+        0.0
+      ],
+      "correction": [
+        -4.999999999999999,
+        -1.7763568394002505e-15
+      ],
+      "objective": 3.009057061152313e-31,
+      "nfev": 30,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.008745779050514102,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.0
+        ],
+        [
+          1.0,
+          0.0,
+          -1.7763568394002505e-15
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 5.0,
+      "final_error_px": 7.993605777301127e-16,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "397e598a5a4a64dbf61884c7efc9e95df5f618a08ad43b146861644bc17b0322",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 10,
+      "method": "A",
+      "magnitude": 5.0,
+      "angle_deg": 45,
+      "delta": [
+        3.5355339059327378,
+        3.5355339059327373
+      ],
+      "correction": [
+        0.0,
+        0.0
+      ],
+      "objective": null,
+      "nfev": 0,
+      "success": true,
+      "solver_status": 0,
+      "message": "NO_CORRECTION",
+      "seconds": 0.0,
+      "query_counts": null,
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          66.53553390593274
+        ],
+        [
+          1.0,
+          0.0,
+          3.5355339059327373
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 5.0,
+      "final_error_px": 5.0,
+      "change": "unchanged",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "f9cedb31e98e5270bc8ec14f963c83786f8f0f9be469ddb14c33db6e5f45a724",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 10,
+      "method": "B",
+      "magnitude": 5.0,
+      "angle_deg": 45,
+      "delta": [
+        3.5355339059327378,
+        3.5355339059327373
+      ],
+      "correction": [
+        -3.535533905933915,
+        -3.5355339059326156
+      ],
+      "objective": 8.45381211358048e-25,
+      "nfev": 107,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.014760464080609381,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          62.99999999999882
+        ],
+        [
+          1.0,
+          0.0,
+          1.2168044349891716e-13
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 5.0,
+      "final_error_px": 1.1856926913149072e-12,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "f9cedb31e98e5270bc8ec14f963c83786f8f0f9be469ddb14c33db6e5f45a724",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 10,
+      "method": "C",
+      "magnitude": 5.0,
+      "angle_deg": 45,
+      "delta": [
+        3.5355339059327378,
+        3.5355339059327373
+      ],
+      "correction": [
+        -3.535533905932738,
+        -3.535533905932737
+      ],
+      "objective": 0.0,
+      "nfev": 111,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.031269346945919096,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.0
+        ],
+        [
+          1.0,
+          0.0,
+          4.440892098500626e-16
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 5.0,
+      "final_error_px": 6.661338147750939e-17,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "f9cedb31e98e5270bc8ec14f963c83786f8f0f9be469ddb14c33db6e5f45a724",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 11,
+      "method": "A",
+      "magnitude": 5.0,
+      "angle_deg": 90,
+      "delta": [
+        3.061616997868383e-16,
+        5.0
+      ],
+      "correction": [
+        0.0,
+        0.0
+      ],
+      "objective": null,
+      "nfev": 0,
+      "success": true,
+      "solver_status": 0,
+      "message": "NO_CORRECTION",
+      "seconds": 0.0,
+      "query_counts": null,
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.0
+        ],
+        [
+          1.0,
+          0.0,
+          5.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 5.0,
+      "final_error_px": 5.0,
+      "change": "unchanged",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "b27a4514a18e99fd0744823503f5c6777afb7016aec812396bc3576e0931fd61",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 11,
+      "method": "B",
+      "magnitude": 5.0,
+      "angle_deg": 90,
+      "delta": [
+        3.061616997868383e-16,
+        5.0
+      ],
+      "correction": [
+        -1.4583906998710816e-13,
+        -5.000000000000012
+      ],
+      "objective": 1.3298771659361768e-26,
+      "nfev": 78,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.011079799965955317,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          62.99999999999985
+        ],
+        [
+          1.0,
+          0.0,
+          -1.2434497875801753e-14
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 5.0,
+      "final_error_px": 1.494665333219021e-13,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "b27a4514a18e99fd0744823503f5c6777afb7016aec812396bc3576e0931fd61",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 11,
+      "method": "C",
+      "magnitude": 5.0,
+      "angle_deg": 90,
+      "delta": [
+        3.061616997868383e-16,
+        5.0
+      ],
+      "correction": [
+        -1.7763568394002505e-15,
+        -5.0
+      ],
+      "objective": 0.0,
+      "nfev": 37,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.010648022987879813,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 5.0,
+      "final_error_px": 0.0,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "b27a4514a18e99fd0744823503f5c6777afb7016aec812396bc3576e0931fd61",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 12,
+      "method": "A",
+      "magnitude": 5.0,
+      "angle_deg": 135,
+      "delta": [
+        -3.5355339059327373,
+        3.5355339059327378
+      ],
+      "correction": [
+        0.0,
+        0.0
+      ],
+      "objective": null,
+      "nfev": 0,
+      "success": true,
+      "solver_status": 0,
+      "message": "NO_CORRECTION",
+      "seconds": 0.0,
+      "query_counts": null,
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          59.46446609406726
+        ],
+        [
+          1.0,
+          0.0,
+          3.5355339059327378
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 5.0,
+      "final_error_px": 5.0,
+      "change": "unchanged",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "8cca534d79d905df484178c9eff83bfa6f25bf0750490d5a5bad8ae449d3e66b",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 12,
+      "method": "B",
+      "magnitude": 5.0,
+      "angle_deg": 135,
+      "delta": [
+        -3.5355339059327373,
+        3.5355339059327378
+      ],
+      "correction": [
+        3.535533905932645,
+        -3.5355339059327173
+      ],
+      "objective": 6.46234853557024e-27,
+      "nfev": 133,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.018223591963760555,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          62.99999999999991
+        ],
+        [
+          1.0,
+          0.0,
+          2.042810365310288e-14
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 5.0,
+      "final_error_px": 9.440537263186865e-14,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "8cca534d79d905df484178c9eff83bfa6f25bf0750490d5a5bad8ae449d3e66b",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 12,
+      "method": "C",
+      "magnitude": 5.0,
+      "angle_deg": 135,
+      "delta": [
+        -3.5355339059327373,
+        3.5355339059327378
+      ],
+      "correction": [
+        3.535533905932739,
+        -3.5355339059327386
+      ],
+      "objective": 0.0,
+      "nfev": 111,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.0312020150013268,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.0
+        ],
+        [
+          1.0,
+          0.0,
+          -8.881784197001252e-16
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 5.0,
+      "final_error_px": 2.220446049250313e-16,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "8cca534d79d905df484178c9eff83bfa6f25bf0750490d5a5bad8ae449d3e66b",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 13,
+      "method": "A",
+      "magnitude": 5.0,
+      "angle_deg": 180,
+      "delta": [
+        -5.0,
+        6.123233995736766e-16
+      ],
+      "correction": [
+        0.0,
+        0.0
+      ],
+      "objective": null,
+      "nfev": 0,
+      "success": true,
+      "solver_status": 0,
+      "message": "NO_CORRECTION",
+      "seconds": 0.0,
+      "query_counts": null,
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          58.0
+        ],
+        [
+          1.0,
+          0.0,
+          6.123233995736766e-16
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 5.0,
+      "final_error_px": 5.0,
+      "change": "unchanged",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "2628e8826c78ffb8fafde84524cff40a70dde8b2213a3def98dd80527a85cb9d",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 13,
+      "method": "B",
+      "magnitude": 5.0,
+      "angle_deg": 180,
+      "delta": [
+        -5.0,
+        6.123233995736766e-16
+      ],
+      "correction": [
+        5.0000000000000036,
+        -1.7763568394002935e-15
+      ],
+      "objective": 3.009057061152313e-31,
+      "nfev": 83,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.011608631000854075,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.0
+        ],
+        [
+          1.0,
+          0.0,
+          -1.164033439826617e-15
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 5.0,
+      "final_error_px": 3.219646771412954e-16,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "2628e8826c78ffb8fafde84524cff40a70dde8b2213a3def98dd80527a85cb9d",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 13,
+      "method": "C",
+      "magnitude": 5.0,
+      "angle_deg": 180,
+      "delta": [
+        -5.0,
+        6.123233995736766e-16
+      ],
+      "correction": [
+        5.0,
+        -2.6645352591003757e-15
+      ],
+      "objective": 2.4153782355736133e-30,
+      "nfev": 30,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.008691797032952309,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.0
+        ],
+        [
+          1.0,
+          0.0,
+          -2.052211859526699e-15
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 5.0,
+      "final_error_px": 1.3433698597964394e-15,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "2628e8826c78ffb8fafde84524cff40a70dde8b2213a3def98dd80527a85cb9d",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 14,
+      "method": "A",
+      "magnitude": 5.0,
+      "angle_deg": 225,
+      "delta": [
+        -3.5355339059327386,
+        -3.5355339059327373
+      ],
+      "correction": [
+        0.0,
+        0.0
+      ],
+      "objective": null,
+      "nfev": 0,
+      "success": true,
+      "solver_status": 0,
+      "message": "NO_CORRECTION",
+      "seconds": 0.0,
+      "query_counts": null,
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          59.46446609406726
+        ],
+        [
+          1.0,
+          0.0,
+          -3.5355339059327373
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 5.0,
+      "final_error_px": 5.0,
+      "change": "unchanged",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "d041c68e4ceacbfad6745c77dbc31e5c74d94b1a1091b911adaa439ea0c9f341",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 14,
+      "method": "B",
+      "magnitude": 5.0,
+      "angle_deg": 225,
+      "delta": [
+        -3.5355339059327386,
+        -3.5355339059327373
+      ],
+      "correction": [
+        3.5355339059339155,
+        3.5355339059326147
+      ],
+      "objective": 8.458220382175063e-25,
+      "nfev": 107,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.014649151009507477,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.00000000000118
+        ],
+        [
+          1.0,
+          0.0,
+          -1.2256862191861728e-13
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 5.0,
+      "final_error_px": 1.1857522469492456e-12,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "d041c68e4ceacbfad6745c77dbc31e5c74d94b1a1091b911adaa439ea0c9f341",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 14,
+      "method": "C",
+      "magnitude": 5.0,
+      "angle_deg": 225,
+      "delta": [
+        -3.5355339059327386,
+        -3.5355339059327373
+      ],
+      "correction": [
+        3.5355339059327364,
+        3.5355339059327364
+      ],
+      "objective": 0.0,
+      "nfev": 111,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.031216580071486533,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.0
+        ],
+        [
+          1.0,
+          0.0,
+          -8.881784197001252e-16
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 5.0,
+      "final_error_px": 2.220446049250313e-16,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "d041c68e4ceacbfad6745c77dbc31e5c74d94b1a1091b911adaa439ea0c9f341",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 15,
+      "method": "A",
+      "magnitude": 5.0,
+      "angle_deg": 270,
+      "delta": [
+        -9.184850993605148e-16,
+        -5.0
+      ],
+      "correction": [
+        0.0,
+        0.0
+      ],
+      "objective": null,
+      "nfev": 0,
+      "success": true,
+      "solver_status": 0,
+      "message": "NO_CORRECTION",
+      "seconds": 0.0,
+      "query_counts": null,
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.0
+        ],
+        [
+          1.0,
+          0.0,
+          -5.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 5.0,
+      "final_error_px": 5.0,
+      "change": "unchanged",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "6670fbdfc28527bf2b737ad4d004b7c5dec7c5b2b637b22e7971d36067c85a83",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 15,
+      "method": "B",
+      "magnitude": 5.0,
+      "angle_deg": 270,
+      "delta": [
+        -9.184850993605148e-16,
+        -5.0
+      ],
+      "correction": [
+        1.3940541429557918e-13,
+        5.000000000000007
+      ],
+      "objective": 1.1132405094478728e-26,
+      "nfev": 78,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.011098669958300889,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.00000000000014
+        ],
+        [
+          1.0,
+          0.0,
+          7.105427357601002e-15
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 5.0,
+      "final_error_px": 1.4228607195221903e-13,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "6670fbdfc28527bf2b737ad4d004b7c5dec7c5b2b637b22e7971d36067c85a83",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 15,
+      "method": "C",
+      "magnitude": 5.0,
+      "angle_deg": 270,
+      "delta": [
+        -9.184850993605148e-16,
+        -5.0
+      ],
+      "correction": [
+        -1.7763568394002505e-15,
+        5.000000000000001
+      ],
+      "objective": 0.0,
+      "nfev": 37,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.010666415910236537,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.0
+        ],
+        [
+          1.0,
+          0.0,
+          8.881784197001252e-16
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 5.0,
+      "final_error_px": 2.220446049250313e-16,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "6670fbdfc28527bf2b737ad4d004b7c5dec7c5b2b637b22e7971d36067c85a83",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 16,
+      "method": "A",
+      "magnitude": 5.0,
+      "angle_deg": 315,
+      "delta": [
+        3.535533905932737,
+        -3.5355339059327386
+      ],
+      "correction": [
+        0.0,
+        0.0
+      ],
+      "objective": null,
+      "nfev": 0,
+      "success": true,
+      "solver_status": 0,
+      "message": "NO_CORRECTION",
+      "seconds": 0.0,
+      "query_counts": null,
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          66.53553390593274
+        ],
+        [
+          1.0,
+          0.0,
+          -3.5355339059327386
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 5.0,
+      "final_error_px": 5.0,
+      "change": "unchanged",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "adf648ff904d255fec0f4d862bb66921574d97da82f138b3e93a45e21f4d95bd",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 16,
+      "method": "B",
+      "magnitude": 5.0,
+      "angle_deg": 315,
+      "delta": [
+        3.535533905932737,
+        -3.5355339059327386
+      ],
+      "correction": [
+        -3.535533905932647,
+        3.5355339059327195
+      ],
+      "objective": 6.2909217415377516e-27,
+      "nfev": 133,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.01817011507228017,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.00000000000009
+        ],
+        [
+          1.0,
+          0.0,
+          -1.9095836023552692e-14
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 5.0,
+      "final_error_px": 9.485401712606925e-14,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "adf648ff904d255fec0f4d862bb66921574d97da82f138b3e93a45e21f4d95bd",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 16,
+      "method": "C",
+      "magnitude": 5.0,
+      "angle_deg": 315,
+      "delta": [
+        3.535533905932737,
+        -3.5355339059327386
+      ],
+      "correction": [
+        -3.5355339059327373,
+        3.5355339059327395
+      ],
+      "objective": 0.0,
+      "nfev": 111,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.031183804967440665,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.0
+        ],
+        [
+          1.0,
+          0.0,
+          8.881784197001252e-16
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 5.0,
+      "final_error_px": 2.220446049250313e-16,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "adf648ff904d255fec0f4d862bb66921574d97da82f138b3e93a45e21f4d95bd",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 17,
+      "method": "A",
+      "magnitude": 10.0,
+      "angle_deg": 0,
+      "delta": [
+        10.0,
+        0.0
+      ],
+      "correction": [
+        0.0,
+        0.0
+      ],
+      "objective": null,
+      "nfev": 0,
+      "success": true,
+      "solver_status": 0,
+      "message": "NO_CORRECTION",
+      "seconds": 0.0,
+      "query_counts": null,
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          73.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 10.0,
+      "final_error_px": 10.0,
+      "change": "unchanged",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "7e70e8f208d37bcf8e615b89c98c9af5a6f3f976cce89244ac7752fe4ba07023",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 17,
+      "method": "B",
+      "magnitude": 10.0,
+      "angle_deg": 0,
+      "delta": [
+        10.0,
+        0.0
+      ],
+      "correction": [
+        -9.999999999999998,
+        -1.7763568394002505e-15
+      ],
+      "objective": 3.009057061152313e-31,
+      "nfev": 34,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.005164481000974774,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.0
+        ],
+        [
+          1.0,
+          0.0,
+          -1.7763568394002505e-15
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 10.0,
+      "final_error_px": 7.993605777301127e-16,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "7e70e8f208d37bcf8e615b89c98c9af5a6f3f976cce89244ac7752fe4ba07023",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 17,
+      "method": "C",
+      "magnitude": 10.0,
+      "angle_deg": 0,
+      "delta": [
+        10.0,
+        0.0
+      ],
+      "correction": [
+        -10.000000000000002,
+        -1.7763568394002505e-15
+      ],
+      "objective": 3.009057061152313e-31,
+      "nfev": 34,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.009955647983588278,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.0
+        ],
+        [
+          1.0,
+          0.0,
+          -1.7763568394002505e-15
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 10.0,
+      "final_error_px": 7.993605777301127e-16,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "7e70e8f208d37bcf8e615b89c98c9af5a6f3f976cce89244ac7752fe4ba07023",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 18,
+      "method": "A",
+      "magnitude": 10.0,
+      "angle_deg": 45,
+      "delta": [
+        7.0710678118654755,
+        7.071067811865475
+      ],
+      "correction": [
+        0.0,
+        0.0
+      ],
+      "objective": null,
+      "nfev": 0,
+      "success": true,
+      "solver_status": 0,
+      "message": "NO_CORRECTION",
+      "seconds": 0.0,
+      "query_counts": null,
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          70.07106781186548
+        ],
+        [
+          1.0,
+          0.0,
+          7.071067811865475
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 10.0,
+      "final_error_px": 10.0,
+      "change": "unchanged",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "337309e1c7952730afa20377b70ade9b810a8e81ee57199de5c2b6514ffb20f5",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 18,
+      "method": "B",
+      "magnitude": 10.0,
+      "angle_deg": 45,
+      "delta": [
+        7.0710678118654755,
+        7.071067811865475
+      ],
+      "correction": [
+        -7.071067810333812,
+        -7.071067811867859
+      ],
+      "objective": 1.176648086015422e-18,
+      "nfev": 237,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.03237423102837056,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.00000000153166
+        ],
+        [
+          1.0,
+          0.0,
+          -2.3847590568948362e-12
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 10.0,
+      "final_error_px": 1.5316619902949805e-09,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "337309e1c7952730afa20377b70ade9b810a8e81ee57199de5c2b6514ffb20f5",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 18,
+      "method": "C",
+      "magnitude": 10.0,
+      "angle_deg": 45,
+      "delta": [
+        7.0710678118654755,
+        7.071067811865475
+      ],
+      "correction": [
+        -7.071067811864768,
+        -7.071067811865538
+      ],
+      "objective": 2.999186052777416e-25,
+      "nfev": 101,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.02882067591417581,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.00000000000071
+        ],
+        [
+          1.0,
+          0.0,
+          -6.306066779870889e-14
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 10.0,
+      "final_error_px": 7.133949184012248e-13,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "337309e1c7952730afa20377b70ade9b810a8e81ee57199de5c2b6514ffb20f5",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 19,
+      "method": "A",
+      "magnitude": 10.0,
+      "angle_deg": 90,
+      "delta": [
+        6.123233995736766e-16,
+        10.0
+      ],
+      "correction": [
+        0.0,
+        0.0
+      ],
+      "objective": null,
+      "nfev": 0,
+      "success": true,
+      "solver_status": 0,
+      "message": "NO_CORRECTION",
+      "seconds": 0.0,
+      "query_counts": null,
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.0
+        ],
+        [
+          1.0,
+          0.0,
+          10.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 10.0,
+      "final_error_px": 10.0,
+      "change": "unchanged",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "b69db8556ba780c86b7792dde7766fb771d1e37b71ef5604c4abdbf3ee151432",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 19,
+      "method": "B",
+      "magnitude": 10.0,
+      "angle_deg": 90,
+      "delta": [
+        6.123233995736766e-16,
+        10.0
+      ],
+      "correction": [
+        8.599353449528391e-16,
+        -9.999999999999996
+      ],
+      "objective": 3.3180953539193075e-30,
+      "nfev": 122,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.01740685710683465,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.0
+        ],
+        [
+          1.0,
+          0.0,
+          3.552713678800501e-15
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 10.0,
+      "final_error_px": 3.197442310920451e-15,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "b69db8556ba780c86b7792dde7766fb771d1e37b71ef5604c4abdbf3ee151432",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 19,
+      "method": "C",
+      "magnitude": 10.0,
+      "angle_deg": 90,
+      "delta": [
+        6.123233995736766e-16,
+        10.0
+      ],
+      "correction": [
+        0.0,
+        -10.000000000000004
+      ],
+      "objective": 3.3180953539193075e-30,
+      "nfev": 39,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.011701861978508532,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.0
+        ],
+        [
+          1.0,
+          0.0,
+          -3.552713678800501e-15
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 10.0,
+      "final_error_px": 3.197442310920451e-15,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "b69db8556ba780c86b7792dde7766fb771d1e37b71ef5604c4abdbf3ee151432",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 20,
+      "method": "A",
+      "magnitude": 10.0,
+      "angle_deg": 135,
+      "delta": [
+        -7.071067811865475,
+        7.0710678118654755
+      ],
+      "correction": [
+        0.0,
+        0.0
+      ],
+      "objective": null,
+      "nfev": 0,
+      "success": true,
+      "solver_status": 0,
+      "message": "NO_CORRECTION",
+      "seconds": 0.0,
+      "query_counts": null,
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          55.928932188134524
+        ],
+        [
+          1.0,
+          0.0,
+          7.0710678118654755
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 10.0,
+      "final_error_px": 10.0,
+      "change": "unchanged",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "5ca1322e4de85f4098f8b616351035c025f8a39565e184eb97e4d382e0292096",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 20,
+      "method": "B",
+      "magnitude": 10.0,
+      "angle_deg": 135,
+      "delta": [
+        -7.071067811865475,
+        7.0710678118654755
+      ],
+      "correction": [
+        7.071067811894144,
+        -7.071067811871054
+      ],
+      "objective": 5.864682270155568e-22,
+      "nfev": 113,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.015720300027169287,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.00000000002867
+        ],
+        [
+          1.0,
+          0.0,
+          -5.5786486541364866e-12
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 10.0,
+      "final_error_px": 2.920832179739529e-11,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "5ca1322e4de85f4098f8b616351035c025f8a39565e184eb97e4d382e0292096",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 20,
+      "method": "C",
+      "magnitude": 10.0,
+      "angle_deg": 135,
+      "delta": [
+        -7.071067811865475,
+        7.0710678118654755
+      ],
+      "correction": [
+        7.071067811864769,
+        -7.07106781186554
+      ],
+      "objective": 2.9444075515188777e-25,
+      "nfev": 101,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.028823753003962338,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          62.9999999999993
+        ],
+        [
+          1.0,
+          0.0,
+          -6.483702463810914e-14
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 10.0,
+      "final_error_px": 7.060046321183747e-13,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "5ca1322e4de85f4098f8b616351035c025f8a39565e184eb97e4d382e0292096",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 21,
+      "method": "A",
+      "magnitude": 10.0,
+      "angle_deg": 180,
+      "delta": [
+        -10.0,
+        1.2246467991473533e-15
+      ],
+      "correction": [
+        0.0,
+        0.0
+      ],
+      "objective": null,
+      "nfev": 0,
+      "success": true,
+      "solver_status": 0,
+      "message": "NO_CORRECTION",
+      "seconds": 0.0,
+      "query_counts": null,
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          53.0
+        ],
+        [
+          1.0,
+          0.0,
+          1.2246467991473533e-15
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 10.0,
+      "final_error_px": 10.0,
+      "change": "unchanged",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "56a2cc7a5a7724de4a64133cc7a2749828582d7f91937ae83d0551b725647752",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 21,
+      "method": "B",
+      "magnitude": 10.0,
+      "angle_deg": 180,
+      "delta": [
+        -10.0,
+        1.2246467991473533e-15
+      ],
+      "correction": [
+        10.000000000000002,
+        -1.7763568394002505e-15
+      ],
+      "objective": 0.0,
+      "nfev": 34,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.005077293026261032,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.0
+        ],
+        [
+          1.0,
+          0.0,
+          -5.517100402528972e-16
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 10.0,
+      "final_error_px": 1.1102230246251565e-16,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "56a2cc7a5a7724de4a64133cc7a2749828582d7f91937ae83d0551b725647752",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 21,
+      "method": "C",
+      "magnitude": 10.0,
+      "angle_deg": 180,
+      "delta": [
+        -10.0,
+        1.2246467991473533e-15
+      ],
+      "correction": [
+        10.0,
+        -2.6645352591003757e-15
+      ],
+      "objective": 3.009057061152313e-31,
+      "nfev": 34,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.009992231032811105,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.0
+        ],
+        [
+          1.0,
+          0.0,
+          -1.4398884599530224e-15
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 10.0,
+      "final_error_px": 4.2188474935755947e-16,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "56a2cc7a5a7724de4a64133cc7a2749828582d7f91937ae83d0551b725647752",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 22,
+      "method": "A",
+      "magnitude": 10.0,
+      "angle_deg": 225,
+      "delta": [
+        -7.071067811865477,
+        -7.071067811865475
+      ],
+      "correction": [
+        0.0,
+        0.0
+      ],
+      "objective": null,
+      "nfev": 0,
+      "success": true,
+      "solver_status": 0,
+      "message": "NO_CORRECTION",
+      "seconds": 0.0,
+      "query_counts": null,
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          55.928932188134524
+        ],
+        [
+          1.0,
+          0.0,
+          -7.071067811865475
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 10.0,
+      "final_error_px": 10.0,
+      "change": "unchanged",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "cff89224faa3bf224c9eaa3f44f848e13e4762622066b88ff722c16d133dc88a",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 22,
+      "method": "B",
+      "magnitude": 10.0,
+      "angle_deg": 225,
+      "delta": [
+        -7.071067811865477,
+        -7.071067811865475
+      ],
+      "correction": [
+        7.071067810332277,
+        7.071067811866496
+      ],
+      "objective": 1.1769120477833925e-18,
+      "nfev": 241,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.0329781329492107,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          62.999999998466805
+        ],
+        [
+          1.0,
+          0.0,
+          1.021405182655144e-12
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 10.0,
+      "final_error_px": 1.5331952452470127e-09,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "cff89224faa3bf224c9eaa3f44f848e13e4762622066b88ff722c16d133dc88a",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 22,
+      "method": "C",
+      "magnitude": 10.0,
+      "angle_deg": 225,
+      "delta": [
+        -7.071067811865477,
+        -7.071067811865475
+      ],
+      "correction": [
+        7.0710678118647685,
+        7.071067811865539
+      ],
+      "objective": 2.999186052777416e-25,
+      "nfev": 101,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.028742133057676256,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          62.99999999999929
+        ],
+        [
+          1.0,
+          0.0,
+          6.394884621840902e-14
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 10.0,
+      "final_error_px": 7.134146299832329e-13,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "cff89224faa3bf224c9eaa3f44f848e13e4762622066b88ff722c16d133dc88a",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 23,
+      "method": "A",
+      "magnitude": 10.0,
+      "angle_deg": 270,
+      "delta": [
+        -1.8369701987210296e-15,
+        -10.0
+      ],
+      "correction": [
+        0.0,
+        0.0
+      ],
+      "objective": null,
+      "nfev": 0,
+      "success": true,
+      "solver_status": 0,
+      "message": "NO_CORRECTION",
+      "seconds": 0.0,
+      "query_counts": null,
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.0
+        ],
+        [
+          1.0,
+          0.0,
+          -10.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 10.0,
+      "final_error_px": 10.0,
+      "change": "unchanged",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "e6d53d2e92710560114dfe2475cfcee8b129591172792597d3038a510bc4c835",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 23,
+      "method": "B",
+      "magnitude": 10.0,
+      "angle_deg": 270,
+      "delta": [
+        -1.8369701987210296e-15,
+        -10.0
+      ],
+      "correction": [
+        -1.371745917885248e-15,
+        9.999999999999996
+      ],
+      "objective": 3.3180953539193075e-30,
+      "nfev": 122,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.01740389794576913,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.0
+        ],
+        [
+          1.0,
+          0.0,
+          -3.552713678800501e-15
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 10.0,
+      "final_error_px": 3.197442310920451e-15,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "e6d53d2e92710560114dfe2475cfcee8b129591172792597d3038a510bc4c835",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 23,
+      "method": "C",
+      "magnitude": 10.0,
+      "angle_deg": 270,
+      "delta": [
+        -1.8369701987210296e-15,
+        -10.0
+      ],
+      "correction": [
+        0.0,
+        10.000000000000002
+      ],
+      "objective": 3.009057061152313e-31,
+      "nfev": 39,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.011629228014498949,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.0
+        ],
+        [
+          1.0,
+          0.0,
+          1.7763568394002505e-15
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 10.0,
+      "final_error_px": 7.993605777301127e-16,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "e6d53d2e92710560114dfe2475cfcee8b129591172792597d3038a510bc4c835",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 24,
+      "method": "A",
+      "magnitude": 10.0,
+      "angle_deg": 315,
+      "delta": [
+        7.071067811865474,
+        -7.071067811865477
+      ],
+      "correction": [
+        0.0,
+        0.0
+      ],
+      "objective": null,
+      "nfev": 0,
+      "success": true,
+      "solver_status": 0,
+      "message": "NO_CORRECTION",
+      "seconds": 0.0,
+      "query_counts": null,
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          70.07106781186548
+        ],
+        [
+          1.0,
+          0.0,
+          -7.071067811865477
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 10.0,
+      "final_error_px": 10.0,
+      "change": "unchanged",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "9c0590941a31f5992e10defe3eee4c547ad9d8ac4b225ce77a71c6b48ead5e8f",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 24,
+      "method": "B",
+      "magnitude": 10.0,
+      "angle_deg": 315,
+      "delta": [
+        7.071067811865474,
+        -7.071067811865477
+      ],
+      "correction": [
+        -7.071067811894144,
+        7.071067811871056
+      ],
+      "objective": 5.864682270155569e-22,
+      "nfev": 113,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.0157111109001562,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          62.99999999997133
+        ],
+        [
+          1.0,
+          0.0,
+          5.5786486541364866e-12
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 10.0,
+      "final_error_px": 2.9207624332221907e-11,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "9c0590941a31f5992e10defe3eee4c547ad9d8ac4b225ce77a71c6b48ead5e8f",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "trial": 24,
+      "method": "C",
+      "magnitude": 10.0,
+      "angle_deg": 315,
+      "delta": [
+        7.071067811865474,
+        -7.071067811865477
+      ],
+      "correction": [
+        -7.071067811864772,
+        7.071067811865542
+      ],
+      "objective": 2.9444075515188777e-25,
+      "nfev": 101,
+      "success": true,
+      "solver_status": 0,
+      "message": "Optimization terminated successfully.",
+      "seconds": 0.02878063009120524,
+      "query_counts": {
+        "optical_to_sar": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        },
+        "sar_to_optical": {
+          "out_of_bounds": 0,
+          "nonfinite": 0,
+          "total": 194
+        }
+      },
+      "matrix": [
+        [
+          0.0,
+          -1.0,
+          63.0000000000007
+        ],
+        [
+          1.0,
+          0.0,
+          6.483702463810914e-14
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "solver": {
+        "bounds": [
+          -20.0,
+          20.0
+        ],
+        "maxfev": 300,
+        "xtol": 0.001,
+        "ftol": 1e-06,
+        "huber_px": 3.0
+      },
+      "initial_error_px": 10.0,
+      "final_error_px": 7.067122361758327e-13,
+      "change": "improved",
+      "common_pair_count": 4,
+      "optical_queries": 194,
+      "sar_queries": 194,
+      "fixed_grid_points": 400,
+      "fairness_sha256": "9c0590941a31f5992e10defe3eee4c547ad9d8ac4b225ce77a71c6b48ead5e8f",
+      "pair_identity": "f0a2195380aa57096ec63736401f0b608335be8a0d0f61d8f3bb10429fa45d1d"
+    }
+  ],
+  "pair_rows": [
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "magnitude": 0.0,
+      "method": "A",
+      "directions": 1,
+      "mean_error_px": 0.0,
+      "mean_initial_error_px": 0.0,
+      "improved_fraction": 0.0,
+      "worsened_fraction": 0.0,
+      "unchanged_fraction": 1.0,
+      "common_pair_count": 4
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "magnitude": 0.0,
+      "method": "B",
+      "directions": 1,
+      "mean_error_px": 1.5543122344752192e-15,
+      "mean_initial_error_px": 0.0,
+      "improved_fraction": 0.0,
+      "worsened_fraction": 0.0,
+      "unchanged_fraction": 1.0,
+      "common_pair_count": 4
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "magnitude": 0.0,
+      "method": "C",
+      "directions": 1,
+      "mean_error_px": 2.220446049250313e-16,
+      "mean_initial_error_px": 0.0,
+      "improved_fraction": 0.0,
+      "worsened_fraction": 0.0,
+      "unchanged_fraction": 1.0,
+      "common_pair_count": 4
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "magnitude": 2.0,
+      "method": "A",
+      "directions": 8,
+      "mean_error_px": 1.9999999999999987,
+      "mean_initial_error_px": 1.9999999999999987,
+      "improved_fraction": 0.0,
+      "worsened_fraction": 0.0,
+      "unchanged_fraction": 1.0,
+      "common_pair_count": 4
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "magnitude": 2.0,
+      "method": "B",
+      "directions": 8,
+      "mean_error_px": 2.3126223139297534e-11,
+      "mean_initial_error_px": 1.9999999999999987,
+      "improved_fraction": 1.0,
+      "worsened_fraction": 0.0,
+      "unchanged_fraction": 0.0,
+      "common_pair_count": 4
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "magnitude": 2.0,
+      "method": "C",
+      "directions": 8,
+      "mean_error_px": 1.5709526409245695e-13,
+      "mean_initial_error_px": 1.9999999999999987,
+      "improved_fraction": 1.0,
+      "worsened_fraction": 0.0,
+      "unchanged_fraction": 0.0,
+      "common_pair_count": 4
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "magnitude": 5.0,
+      "method": "A",
+      "directions": 8,
+      "mean_error_px": 5.0,
+      "mean_initial_error_px": 5.0,
+      "improved_fraction": 0.0,
+      "worsened_fraction": 0.0,
+      "unchanged_fraction": 1.0,
+      "common_pair_count": 4
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "magnitude": 5.0,
+      "method": "B",
+      "directions": 8,
+      "mean_error_px": 3.572634960614442e-13,
+      "mean_initial_error_px": 5.0,
+      "improved_fraction": 1.0,
+      "worsened_fraction": 0.0,
+      "unchanged_fraction": 0.0,
+      "common_pair_count": 4
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "magnitude": 5.0,
+      "method": "C",
+      "directions": 8,
+      "mean_error_px": 3.8719027983802337e-16,
+      "mean_initial_error_px": 5.0,
+      "improved_fraction": 1.0,
+      "worsened_fraction": 0.0,
+      "unchanged_fraction": 0.0,
+      "common_pair_count": 4
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "magnitude": 10.0,
+      "method": "A",
+      "directions": 8,
+      "mean_error_px": 10.0,
+      "mean_initial_error_px": 10.0,
+      "improved_fraction": 0.0,
+      "worsened_fraction": 0.0,
+      "unchanged_fraction": 1.0,
+      "common_pair_count": 4
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "magnitude": 10.0,
+      "method": "B",
+      "directions": 8,
+      "mean_error_px": 3.9041006086738904e-10,
+      "mean_initial_error_px": 10.0,
+      "improved_fraction": 1.0,
+      "worsened_fraction": 0.0,
+      "unchanged_fraction": 0.0,
+      "common_pair_count": 4
+    },
+    {
+      "sample_id": "SYNTHETIC_DEMONSTRATION",
+      "magnitude": 10.0,
+      "method": "C",
+      "directions": 8,
+      "mean_error_px": 3.555930581118004e-13,
+      "mean_initial_error_px": 10.0,
+      "improved_fraction": 1.0,
+      "worsened_fraction": 0.0,
+      "unchanged_fraction": 0.0,
+      "common_pair_count": 4
+    }
+  ],
+  "summary": [
+    {
+      "magnitude": 0.0,
+      "evaluable_pairs": 1,
+      "planned_pairs": 1,
+      "mean_error_px": {
+        "A": 0.0,
+        "B": 1.5543122344752192e-15,
+        "C": 2.220446049250313e-16
+      },
+      "paired_C_minus_B_px": -1.3322676295501878e-15,
+      "multiple_common_pairs": 1,
+      "change_fractions": {
+        "A": {
+          "improved": 0.0,
+          "worsened": 0.0,
+          "unchanged": 1.0
+        },
+        "B": {
+          "improved": 0.0,
+          "worsened": 0.0,
+          "unchanged": 1.0
+        },
+        "C": {
+          "improved": 0.0,
+          "worsened": 0.0,
+          "unchanged": 1.0
+        }
+      },
+      "strata": {
+        "single_common_pair": {
+          "pairs": 0,
+          "paired_C_minus_B_px": null
+        },
+        "multiple_common_pairs": {
+          "pairs": 1,
+          "paired_C_minus_B_px": -1.3322676295501878e-15
+        }
+      }
+    },
+    {
+      "magnitude": 2.0,
+      "evaluable_pairs": 1,
+      "planned_pairs": 1,
+      "mean_error_px": {
+        "A": 1.9999999999999987,
+        "B": 2.3126223139297534e-11,
+        "C": 1.5709526409245695e-13
+      },
+      "paired_C_minus_B_px": -2.2969127875205077e-11,
+      "multiple_common_pairs": 1,
+      "change_fractions": {
+        "A": {
+          "improved": 0.0,
+          "worsened": 0.0,
+          "unchanged": 1.0
+        },
+        "B": {
+          "improved": 1.0,
+          "worsened": 0.0,
+          "unchanged": 0.0
+        },
+        "C": {
+          "improved": 1.0,
+          "worsened": 0.0,
+          "unchanged": 0.0
+        }
+      },
+      "strata": {
+        "single_common_pair": {
+          "pairs": 0,
+          "paired_C_minus_B_px": null
+        },
+        "multiple_common_pairs": {
+          "pairs": 1,
+          "paired_C_minus_B_px": -2.2969127875205077e-11
+        }
+      }
+    },
+    {
+      "magnitude": 5.0,
+      "evaluable_pairs": 1,
+      "planned_pairs": 1,
+      "mean_error_px": {
+        "A": 5.0,
+        "B": 3.572634960614442e-13,
+        "C": 3.8719027983802337e-16
+      },
+      "paired_C_minus_B_px": -3.568763057816062e-13,
+      "multiple_common_pairs": 1,
+      "change_fractions": {
+        "A": {
+          "improved": 0.0,
+          "worsened": 0.0,
+          "unchanged": 1.0
+        },
+        "B": {
+          "improved": 1.0,
+          "worsened": 0.0,
+          "unchanged": 0.0
+        },
+        "C": {
+          "improved": 1.0,
+          "worsened": 0.0,
+          "unchanged": 0.0
+        }
+      },
+      "strata": {
+        "single_common_pair": {
+          "pairs": 0,
+          "paired_C_minus_B_px": null
+        },
+        "multiple_common_pairs": {
+          "pairs": 1,
+          "paired_C_minus_B_px": -3.568763057816062e-13
+        }
+      }
+    },
+    {
+      "magnitude": 10.0,
+      "evaluable_pairs": 1,
+      "planned_pairs": 1,
+      "mean_error_px": {
+        "A": 10.0,
+        "B": 3.9041006086738904e-10,
+        "C": 3.555930581118004e-13
+      },
+      "paired_C_minus_B_px": -3.9005446780927726e-10,
+      "multiple_common_pairs": 1,
+      "change_fractions": {
+        "A": {
+          "improved": 0.0,
+          "worsened": 0.0,
+          "unchanged": 1.0
+        },
+        "B": {
+          "improved": 1.0,
+          "worsened": 0.0,
+          "unchanged": 0.0
+        },
+        "C": {
+          "improved": 1.0,
+          "worsened": 0.0,
+          "unchanged": 0.0
+        }
+      },
+      "strata": {
+        "single_common_pair": {
+          "pairs": 0,
+          "paired_C_minus_B_px": null
+        },
+        "multiple_common_pairs": {
+          "pairs": 1,
+          "paired_C_minus_B_px": -3.9005446780927726e-10
+        }
+      }
+    }
+  ]
+}
