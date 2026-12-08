@@ -42,12 +42,15 @@ class ProtoTrimAudit(unittest.TestCase):
   f=torch.randn(1,8,4,4);xy=grid((4,4),8,'cpu');v=torch.ones(1,16,dtype=torch.bool)
   out=c(f,xy,v);self.assertEqual(out['top_idx'].tolist(),[[0,1,2,3]])
   # Two valid contributors whose average coordinate is invalid.
-  m=LightMatch(self.cfg).eval();valid=torch.zeros(16,dtype=torch.bool);valid[[0,3,12,15]]=True
+  m=LightMatch(self.cfg).eval();valid=torch.zeros(16,dtype=torch.bool);valid[[0,1,2,3,12,13,14,15]]=True
   # Separate synthetic raster support hole at the centroid; preserve contributing centers.
   mask=torch.zeros(1,32,32,dtype=torch.bool)
   for x,y in xy[valid].long():mask[0,y,x]=True
   feature=dict(coarse=torch.zeros(1,96,4,4),fine=torch.zeros(1,24,16,16),coarse_xy=xy,coarse_valid=valid,mask=mask)
+  for param in m.context.compressor.predictor.parameters():param.data.zero_()
   with torch.no_grad():comp,_=m.context._encode_side(feature)
+  self.assertTrue(torch.equal(comp['xy'][0,-1],torch.tensor([12.,24.])))
+  self.assertFalse(bool(comp['valid'][0,-1]))
   self.assertTrue(torch.equal(comp['valid'][0],comp['valid'][0]&supported(mask,comp['xy'][0])))
  def test_04_background_reaches_matching_and_fine(self):
   m=LightMatch(self.cfg).eval();data,_=synthetic(size=64)
@@ -91,7 +94,7 @@ class ProtoTrimAudit(unittest.TestCase):
  def test_08_all_empty_and_supervision_support(self):
   xy=grid((3,3),8,'cpu');zero=torch.zeros(1,24,24,dtype=torch.bool);one=~zero
   aux=dict(full_xy0=xy,full_xy1=xy,full_valid0=torch.ones(9,dtype=torch.bool),full_valid1=torch.ones(9,dtype=torch.bool),matchability_logits0=torch.zeros(9,requires_grad=True),matchability_logits1=torch.zeros(9,requires_grad=True),edge_var0=torch.zeros(9),edge_var1=torch.zeros(9))
-  l=matchability_supervision_loss(aux,torch.eye(3),zero,zero,self.cfg['supervision']);self.assertEqual(float(l),0.)
+  l=matchability_supervision_loss(aux,torch.eye(3),zero,zero,self.cfg['supervision']);self.assertEqual(float(l.detach()),0.)
   m=LightMatch(self.cfg).eval();data,H=synthetic(size=32);data['image_valid_mask0'].zero_();data['image_valid_mask1'].zero_();out=m(**data)
   loss,_=training_loss(m,out,H,sampling_identity=dict(seed=1,pair_id='s',presentation_token=0),supervision_support_masks=(data['image_valid_mask0'],data['image_valid_mask1']),teacher=SyntheticSemanticTeacher(16),images=(data['image0'],data['image1']),diagnostics=False)
   self.assertTrue(torch.isfinite(loss));loss.backward()
