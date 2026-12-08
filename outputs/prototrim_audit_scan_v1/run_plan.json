@@ -1,0 +1,68 @@
+{
+  "schema": "prototrim.audit_scan.v1",
+  "date": "2026-12-09",
+  "original_implementation_commit": "d787a0f",
+  "execution_commit": "record actual Git HEAD in outputs",
+  "correctness_first": true,
+  "tests": "18 targeted tests (5 original + 13 audit); zero optimizer steps; real image file access rejected",
+  "v0_regression": "original c68a checkout vs corrected v0 outputs/state/loss/grad exact comparison on synthetic64",
+  "benchmark": {
+    "device": "CPU only; GPU blocked all8 occupied",
+    "sizes": [
+      256,
+      512
+    ],
+    "batch": 1,
+    "threads": 1,
+    "FP32": true,
+    "seed": 2026,
+    "v1_common_weights": "identical surviving tensors copied from same generated v1_on state",
+    "input_seed": "20261209+size independent of model construction",
+    "variants": [
+      "v0 preserved",
+      "v1_on",
+      "v1_off (mamba_layers only)"
+    ],
+    "mamba_layers": [
+      1,
+      0
+    ],
+    "keep_ratio": 0.25,
+    "num_prototypes": 32,
+    "router_layers": 2,
+    "coarse_budget": 64,
+    "fine_window": 9,
+    "pure_diagnostics": false,
+    "separate_diagnostics_pass": true,
+    "warmup_per_path": 10,
+    "samples_per_path_per_block": 100,
+    "blocks_with_reversed_order": 2,
+    "latency_stats": [
+      "median",
+      "p90",
+      "p95",
+      "raw samples"
+    ],
+    "memory": "fresh CPU worker RSS MiB including runtime; GPU VRAM unmeasured",
+    "fusion": [
+      false,
+      true
+    ],
+    "fusion_equivalence": "logits atol/rtol5e-5, IDs exact, output coordinates/conf atol/rtol1e-4",
+    "fixed64_fine_microbenchmark": "separate from unchanged pipeline candidates, never added to E2E total"
+  },
+  "boundaries": {
+    "real_image_reads": 0,
+    "validation_test_access": 0,
+    "training": 0,
+    "optimizer_steps": 0,
+    "hyperparameter_search": false,
+    "new_modules": false
+  },
+  "paths": {
+    "server_original": "/mnt/sda/zhushihao/LightMatch",
+    "server_isolated_worktree": "/mnt/sda/zhushihao/LightMatch/.local/prototrim_audit_scan_v1/worktree",
+    "local_worktree": "/Users/shihao/.codex/worktrees/prototrim-audit/LightMatch"
+  },
+  "review_semantics": "prototype balance only penalizes marginal monopoly; uniform-token degeneracy explicitly retained as limitation, no new loss preference"
+}
