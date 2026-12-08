@@ -1,0 +1,82 @@
+{
+  "schema": "paired_baseline_weight_check_run_plan.v1",
+  "authorization": "User: 可以下载, in reply to authorization for two weights, necessary isolated environment, structure and strict=True complete loading; no images/forward",
+  "source_base_commit": "5e9a755e5666e14561db53727ac47d5e31c1e865",
+  "execution_source_commit": "recorded by each executed receipt after source commit",
+  "branch": "codex/paired-baseline-weight-check-v1",
+  "server_checkout_head_before_run": "c68a3011a74978cba5d70475392f03d7fdb83ba7",
+  "source_delivery": "committed scripts transferred to isolated new output directory, server checkout unchanged",
+  "pair_contract_sha256": "dd56f886281dbab8c8ae3efe92795c763f07c1142db6dfaf2d1e2cc86c2422cc",
+  "sample_manifest_sha256": "f2247fe7150050dc08dc97f0e339d3f226cb849c225405e558cf9ff6469330e9",
+  "old_optical_header_evidence_sha256": "cd091ef0bf94a92ee581a0543ad5f66cb8f35c91038faa12a85f0e0afc01a711",
+  "code_sha256": {
+    "fetch_checkpoints.py": "ed67207d0020f6763b5eae8c430f7bd00b9dbb9e4b6a7e34d9521e3479096877",
+    "verify_checkpoints.py": "c79ecea447ee19fa266c0e261cef96cc3cf3e8314b5c850c06e4add4bd7a191a"
+  },
+  "device": "CPU only; CUDA_VISIBLE_DEVICES empty; torch threads=1",
+  "inspector_runtime": "existing compared env Python3.10.20 torch2.11.0+cu128 numpy2.2.6; CPU weights_only=True, no environment mutation",
+  "load_runtime_proposal": {
+    "python": "3.8.20 from existing xoftr interpreter into NEW venv, no system site packages",
+    "torch": "1.10.2+cpu",
+    "torchvision": "0.11.3+cpu",
+    "numpy": "1.23.4",
+    "segmentation-models-pytorch": "0.2.0",
+    "pretrainedmodels": "0.7.4",
+    "efficientnet-pytorch": "0.6.3",
+    "timm": "0.4.12"
+  },
+  "restricted_loading_bridge": "modern restricted torch.load -> all tensor inventory/hash -> neutral NPZ -> old numpy.load(allow_pickle=False) -> tensor SHA match -> strict=True; no unsafe original torch.load in legacy runtime",
+  "model": {
+    "type": "SMP Unet",
+    "encoder_name": "efficientnet-b4",
+    "encoder_weights": null,
+    "encoder_depth": 5,
+    "decoder_channels": [
+      256,
+      128,
+      64,
+      32,
+      16
+    ],
+    "decoder_use_batchnorm": true,
+    "decoder_attention_type": "scse",
+    "classes": 9,
+    "activation": null,
+    "aux_params": null,
+    "sar_in_channels": 1,
+    "optical_in_channels": 3
+  },
+  "downloads": {
+    "checkpoint_ids": [
+      "1Myd8b2KVFRuYVPyjB6EAv70OsNmjtgB9",
+      "1j6Os_c4RmiJlJd6EsPTGhJizVlfLeiZv"
+    ],
+    "local_weights": ".local/paired_baseline_weights_v1",
+    "server_weights": ".local/paired_baseline_weight_check_v1/weights",
+    "extra_pretrained_weights": false,
+    "datasets": false
+  },
+  "forbidden": {
+    "real_image_reads": true,
+    "real_image_header_reads": true,
+    "teacher_forward": true,
+    "optimizer_or_backward": true,
+    "correction": true,
+    "GPU": true,
+    "silent_version_or_model_fallback": true
+  },
+  "stop_conditions": [
+    "download identity/access/size mismatch",
+    "restricted unpickle cannot load plain tensor state_dict",
+    "any nonfinite tensor",
+    "dependency conflict/unavailable frozen environment",
+    "stem/head/scSE mismatch",
+    "missing/unexpected keys or any loaded tensor mismatch"
+  ],
+  "storage_preflight": {
+    "local_available": "43GiB",
+    "server_available": "1.9TiB",
+    "planned_reserve_gb": 3
+  },
+  "experiment_status": "BLOCKED_TEACHER"
+}
