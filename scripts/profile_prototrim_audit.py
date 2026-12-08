@@ -44,9 +44,31 @@ def worker(a):
   with torch.inference_mode():
    x=original(**data);y=m(**data)
   fusion={'coarse_logit_max_error':float((x['coarse']['logits']-y['coarse']['logits']).abs().max()),'candidate_ids_equal':torch.equal(x['coarse_ids'],y['coarse_ids'])}
-  torch.testing.assert_close(x['coarse']['logits'],y['coarse']['logits'],atol=5e-5,rtol=5e-5)
-  if not fusion['candidate_ids_equal']:raise RuntimeError('Fusion changed discrete candidate IDs')
-  for key in ['source_xy','target_xy','confidence']:torch.testing.assert_close(x[key],y[key],atol=1e-4,rtol=1e-4)
+  try:
+   torch.testing.assert_close(x['coarse']['logits'],y['coarse']['logits'],atol=5e-5,rtol=5e-5)
+   if not fusion['candidate_ids_equal']:raise RuntimeError('Fusion changed discrete candidate IDs')
+   for key in ['source_xy','target_xy','confidence']:torch.testing.assert_close(x[key],y[key],atol=1e-4,rtol=1e-4)
+  except (AssertionError,RuntimeError) as err:
+   # Preserve failed equivalence; never widen tolerance or time this failed deployment.
+   fusion['error']=str(err)
+   with torch.inference_mode():
+    mask=torch.ones(1,a.size,a.size,dtype=torch.bool)
+    errors={}
+    for side,image in zip(('optical','sar'),imgs):
+     before=original.backbone(image,mask,side);after=m.backbone(image,mask,side)
+     errors[side]=float((before['coarse']-after['coarse']).abs().max())
+    fusion['backbone_coarse_max_errors']=errors
+   if a.variant.startswith('v1'):
+    for side in (0,1):
+     u=x['proto_aux'];v=y['proto_aux'];k=u['keep_count0']
+     xy_key='xy'+str(side)
+     fusion['keep_order_coordinate_mismatches_side'+str(side)]=int((u[xy_key][:k]!=v[xy_key][:k]).any(-1).sum())
+     left={tuple(t)for t in u[xy_key][:k].tolist()};right={tuple(t)for t in v[xy_key][:k].tolist()}
+     fusion['keep_membership_symmetric_difference_side'+str(side)]=len(left^right)
+   Path(a.out).write_text(json.dumps(dict(status='FUSION_NOT_EQUIVALENT_NOT_TIMED',variant=a.variant,size=a.size,fused=True,round=a.round,order=a.order,
+      source_commit=os.popen('git rev-parse HEAD').read().strip(),input_sha256=input_hash,unfused_state_sha256=unfused_hash,fusion_equivalence=fusion,
+      real_image_reads=0,optimizer_steps=0,tolerance_unchanged=True),indent=2)+'\n')
+   print('FUSION_NOT_EQUIVALENT_NOT_TIMED',a.variant,a.size);return
   del x,y,original;gc.collect()
  start_state=state_hash(m)
  # Pure forward: diagnostics=False, no hooks, same warmup call path as timed calls.
@@ -101,6 +123,7 @@ def worker(a):
 
 def run(a):
  out=Path(a.out);out.mkdir(parents=True,exist_ok=False)
+ prior=Path(a.prior)if a.prior else None
  # Identical CPU input and common v1 state. Reverse entire config order in second block.
  orders=[['v0','v1_on','v1_off'],['v1_off','v1_on','v0']]
  jobs=[]
@@ -109,6 +132,10 @@ def run(a):
    for fused in (False,True):
     for variant in orders[round]:
      target=out/('%s_%s_%s_round%s.json'%(variant,size,'fused'if fused else'unfused',round))
+     if prior is not None and (prior/target.name).exists():
+      prior_record=json.loads((prior/target.name).read_text())
+      if 'pure' in prior_record:
+       jobs.append(str((prior/target.name).resolve()));print('PRESERVED_COMPLETED',target.name,flush=True);continue
      cmd=[sys.executable,__file__,'worker','--variant',variant,'--size',str(size),'--iters',str(a.iters),'--warmup',str(a.warmup),'--round',str(round),'--order',','.join(orders[round]),'--out',str(target)]
      if fused:cmd.append('--fused')
      p=subprocess.run(cmd,cwd=ROOT,capture_output=True,text=True)
@@ -118,6 +145,6 @@ def run(a):
  (out/'index.json').write_text(json.dumps(dict(jobs=jobs,iters=a.iters,warmup=a.warmup,orders=orders,device='CPU',GPU_status='BLOCKED_ALL_GPUS_HAVE_OTHER_COMPUTE_PROCESSES',claim='synthetic model timings only; no registration accuracy/system speedup'),indent=2)+'\n')
 if __name__=='__main__':
  p=argparse.ArgumentParser();s=p.add_subparsers(dest='command',required=True)
- a=s.add_parser('run');a.add_argument('--out',required=True);a.add_argument('--iters',type=int,default=100);a.add_argument('--warmup',type=int,default=10)
+ a=s.add_parser('run');a.add_argument('--out',required=True);a.add_argument('--iters',type=int,default=100);a.add_argument('--warmup',type=int,default=10);a.add_argument('--prior')
  b=s.add_parser('worker');b.add_argument('--out',required=True);b.add_argument('--iters',type=int,default=100);b.add_argument('--warmup',type=int,default=10);b.add_argument('--variant',choices=['v0','v1_on','v1_off']);b.add_argument('--size',type=int);b.add_argument('--fused',action='store_true');b.add_argument('--round',type=int);b.add_argument('--order')
  a=p.parse_args();(run if a.command=='run'else worker)(a)
