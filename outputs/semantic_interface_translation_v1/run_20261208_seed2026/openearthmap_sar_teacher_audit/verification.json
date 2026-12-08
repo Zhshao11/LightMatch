@@ -1,0 +1,48 @@
+{
+  "schema": "openearthmap_sar_audit_verification.v1",
+  "date": "2026-12-08",
+  "verification_kind": "document and metadata checks only; no synthetic/model test",
+  "start_head": "2b916374791a3c2cc9f0c1a204bf39d7b097d566",
+  "branch": "codex/openearthmap-sar-teacher-audit-v1",
+  "required_files_present": true,
+  "json_and_contract_consistency": "PASS",
+  "fixed_first_two_and_manifest_identity": "PASS",
+  "old_optical_header_evidence_identity": "PASS",
+  "tracked_existing_files_worktree_diff_before_staging": [],
+  "protected_previous_artifact_sha256": {
+    "sample_manifest.json": "f2247fe7150050dc08dc97f0e339d3f226cb849c225405e558cf9ff6469330e9",
+    "status.json": "2ec5323e2eeb09f60dcef7f725f4d79d9fba52ff18657f42e803ed778c1bcc9d",
+    "config.yaml": "627efbc2a660f8170d27b6ee189f6d6c9397c8723cc678238b1590c8c5ad7a4f",
+    "coordinate_audit.md": "80745221b6fbfe52e943bddac3571f3154bd1f0bb4885c4e85a26081c2661e39",
+    "REPORT.md": "a6a5f2d7b3cfde43107c112497aa75b136a40ff8f0b8c3285fb0e0a843218a65",
+    "REPRODUCE_zh.md": "cf7d5818afb50a054473fba585ede12f6f46d5dd6e4d2c4479f8de89167fa52e",
+    "teacher_manifest.json": "32a6a607801090acf0b73d5b307fb45cb4352da0d9c1c66900329fa1f919741f",
+    "manifest.json": "5accb55b8090f7bcddea56068e6e939cdf857554d2a9a350f5a9a2ee885bab33",
+    "results_per_pair.csv": "e6ffe4bf0b785d3b9b1591f9d91d6ed6e2cf5236de51890b741b3bd998eb5dbc",
+    "results_per_trial.csv": "583f9a5d317ff8764ab366de864fbdf9f9097ac3fa73435976aa86d484dca9f3",
+    "access_log.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "teacher_adaptation_review/optical_png_headers_unbuffered.json": "cd091ef0bf94a92ee581a0543ad5f66cb8f35c91038faa12a85f0e0afc01a711"
+  },
+  "protected_source_git_tree_sha256": "ac92b64295ff20b622e58dcd7b26cc50bd81a8aa58059eab984e3d207c5b0563",
+  "preserved_untracked_paths": [
+    "outputs/gpu_acceptance_20261206/",
+    "outputs/observation_foundation_v1/baseline_identity.json"
+  ],
+  "untracked_preservation_scope": "paths retained, never targeted by mutations; no claim of pre/post complete hash audit",
+  "upstream_read_text_only": true,
+  "actual_counts": {
+    "real_image_pixel_reads": 0,
+    "real_image_header_reads": 0,
+    "real_teacher_forwards": 0,
+    "correction_experiments": 0,
+    "parameter_updates": 0,
+    "checkpoint_downloads": 0,
+    "dataset_downloads": 0,
+    "dependency_installs_or_upgrades": 0,
+    "gpu_use": 0,
+    "project_data_uploads": 0
+  },
+  "full_training_or_model_test_suite_executed": false,
+  "new_installs": false,
+  "delivery_commit_reference": "Git branch HEAD after committing this directory; no self-referential hash"
+}

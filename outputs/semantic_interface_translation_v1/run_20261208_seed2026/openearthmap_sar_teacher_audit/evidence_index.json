@@ -1,0 +1,353 @@
+{
+  "schema": "openearthmap_sar_public_evidence.v1",
+  "audit_date": "2026-12-08",
+  "timezone": "Asia/Shanghai",
+  "upstream_commit": "e1c99716e4d53f12795e978a9c4407d37053ec3a",
+  "public_only": true,
+  "weight_downloads": 0,
+  "sources": [
+    {
+      "path": "src/Semantic_Segemtation/README.md",
+      "bytes": 1439,
+      "sha256": "fe765f26430ebb52ea1f1beda69d6a6c69fc7356f8fb6362d90d58b10111e550",
+      "lines": 28,
+      "url": "https://github.com/cliffbb/OpenEarthMap-SAR/blob/e1c99716e4d53f12795e978a9c4407d37053ec3a/src/Semantic_Segemtation/README.md",
+      "commit": "e1c99716e4d53f12795e978a9c4407d37053ec3a",
+      "kind": "public_source_text"
+    },
+    {
+      "path": "src/Semantic_Segemtation/requirements.txt",
+      "bytes": 219,
+      "sha256": "25d819caf089f025277f4d2b2dae925cba0e8d9078f79bf2b8768d9cf85c90b8",
+      "lines": 12,
+      "url": "https://github.com/cliffbb/OpenEarthMap-SAR/blob/e1c99716e4d53f12795e978a9c4407d37053ec3a/src/Semantic_Segemtation/requirements.txt",
+      "commit": "e1c99716e4d53f12795e978a9c4407d37053ec3a",
+      "kind": "public_source_text"
+    },
+    {
+      "path": "src/Semantic_Segemtation/source/__init__.py",
+      "bytes": 150,
+      "sha256": "dbb97c4d69eb97afeb517ce3977a5fd202624e9fac13b008cb0ca7b27af50eac",
+      "lines": 7,
+      "url": "https://github.com/cliffbb/OpenEarthMap-SAR/blob/e1c99716e4d53f12795e978a9c4407d37053ec3a/src/Semantic_Segemtation/source/__init__.py",
+      "commit": "e1c99716e4d53f12795e978a9c4407d37053ec3a",
+      "kind": "public_source_text"
+    },
+    {
+      "path": "src/Semantic_Segemtation/source/dataset.py",
+      "bytes": 1720,
+      "sha256": "e1797d5495b077d1c301ba1543465fe532f499369fae70ced9b14316bcded094",
+      "lines": 61,
+      "url": "https://github.com/cliffbb/OpenEarthMap-SAR/blob/e1c99716e4d53f12795e978a9c4407d37053ec3a/src/Semantic_Segemtation/source/dataset.py",
+      "commit": "e1c99716e4d53f12795e978a9c4407d37053ec3a",
+      "kind": "public_source_text"
+    },
+    {
+      "path": "src/Semantic_Segemtation/source/losses.py",
+      "bytes": 1569,
+      "sha256": "0a25ca0f84182af27e27ad531f7fd56f9f478ee6b7eca7f2b7e0e18a8324467a",
+      "lines": 49,
+      "url": "https://github.com/cliffbb/OpenEarthMap-SAR/blob/e1c99716e4d53f12795e978a9c4407d37053ec3a/src/Semantic_Segemtation/source/losses.py",
+      "commit": "e1c99716e4d53f12795e978a9c4407d37053ec3a",
+      "kind": "public_source_text"
+    },
+    {
+      "path": "src/Semantic_Segemtation/source/metrics.py",
+      "bytes": 3785,
+      "sha256": "18691cf032742ef1f4016b66390701497de2e5924d9b64d702f451e218926e24",
+      "lines": 115,
+      "url": "https://github.com/cliffbb/OpenEarthMap-SAR/blob/e1c99716e4d53f12795e978a9c4407d37053ec3a/src/Semantic_Segemtation/source/metrics.py",
+      "commit": "e1c99716e4d53f12795e978a9c4407d37053ec3a",
+      "kind": "public_source_text"
+    },
+    {
+      "path": "src/Semantic_Segemtation/source/runner.py",
+      "bytes": 4233,
+      "sha256": "4412fd005732304bd3aeb92172f8d3d8f7a3ee14f7c6c3488dcdd60da9df322d",
+      "lines": 165,
+      "url": "https://github.com/cliffbb/OpenEarthMap-SAR/blob/e1c99716e4d53f12795e978a9c4407d37053ec3a/src/Semantic_Segemtation/source/runner.py",
+      "commit": "e1c99716e4d53f12795e978a9c4407d37053ec3a",
+      "kind": "public_source_text"
+    },
+    {
+      "path": "src/Semantic_Segemtation/source/test_crop_function.py",
+      "bytes": 6621,
+      "sha256": "45ac92863508cf455e2b38a3e818d6cc3455c59724a22385eb29ee5d1e32ec62",
+      "lines": 135,
+      "url": "https://github.com/cliffbb/OpenEarthMap-SAR/blob/e1c99716e4d53f12795e978a9c4407d37053ec3a/src/Semantic_Segemtation/source/test_crop_function.py",
+      "commit": "e1c99716e4d53f12795e978a9c4407d37053ec3a",
+      "kind": "public_source_text"
+    },
+    {
+      "path": "src/Semantic_Segemtation/source/transforms.py",
+      "bytes": 4001,
+      "sha256": "2b855c80aa41c36eec7a7e7a4d33aef3512bb85b78fc57290006b71d22a90702",
+      "lines": 122,
+      "url": "https://github.com/cliffbb/OpenEarthMap-SAR/blob/e1c99716e4d53f12795e978a9c4407d37053ec3a/src/Semantic_Segemtation/source/transforms.py",
+      "commit": "e1c99716e4d53f12795e978a9c4407d37053ec3a",
+      "kind": "public_source_text"
+    },
+    {
+      "path": "src/Semantic_Segemtation/source/unet.py",
+      "bytes": 4819,
+      "sha256": "8737a41427c830b6a0c3f99b75c9e26f4d700815bd891887fc716b96926f8129",
+      "lines": 141,
+      "url": "https://github.com/cliffbb/OpenEarthMap-SAR/blob/e1c99716e4d53f12795e978a9c4407d37053ec3a/src/Semantic_Segemtation/source/unet.py",
+      "commit": "e1c99716e4d53f12795e978a9c4407d37053ec3a",
+      "kind": "public_source_text"
+    },
+    {
+      "path": "src/Semantic_Segemtation/source/utils.py",
+      "bytes": 1881,
+      "sha256": "6695771f152cc286b29917638b0b78798bfe39433ffcf24ddf81f60406b44931",
+      "lines": 60,
+      "url": "https://github.com/cliffbb/OpenEarthMap-SAR/blob/e1c99716e4d53f12795e978a9c4407d37053ec3a/src/Semantic_Segemtation/source/utils.py",
+      "commit": "e1c99716e4d53f12795e978a9c4407d37053ec3a",
+      "kind": "public_source_text"
+    },
+    {
+      "path": "src/Semantic_Segemtation/test.py",
+      "bytes": 3838,
+      "sha256": "3fc1def576c327185d2e76ef25b2843e125c1ba6b26faeaff1c03dcf36e3c24c",
+      "lines": 134,
+      "url": "https://github.com/cliffbb/OpenEarthMap-SAR/blob/e1c99716e4d53f12795e978a9c4407d37053ec3a/src/Semantic_Segemtation/test.py",
+      "commit": "e1c99716e4d53f12795e978a9c4407d37053ec3a",
+      "kind": "public_source_text"
+    },
+    {
+      "path": "src/Semantic_Segemtation/train.py",
+      "bytes": 5147,
+      "sha256": "f560821075fc8b8ce4c77bc29b0d147d0a86c1f58fe1bdb3b6b2cfdaf34fe54e",
+      "lines": 148,
+      "url": "https://github.com/cliffbb/OpenEarthMap-SAR/blob/e1c99716e4d53f12795e978a9c4407d37053ec3a/src/Semantic_Segemtation/train.py",
+      "commit": "e1c99716e4d53f12795e978a9c4407d37053ec3a",
+      "kind": "public_source_text"
+    },
+    {
+      "path": "README.md",
+      "url": "https://github.com/cliffbb/OpenEarthMap-SAR/blob/e1c99716e4d53f12795e978a9c4407d37053ec3a/README.md",
+      "sha256": "67c30017fde5100e78fde383301465b4cc7f098c57f03a17e39128d889373402",
+      "bytes": 14335,
+      "kind": "public_text_only"
+    },
+    {
+      "path": "LICENSE",
+      "url": "https://github.com/cliffbb/OpenEarthMap-SAR/blob/e1c99716e4d53f12795e978a9c4407d37053ec3a/LICENSE",
+      "sha256": "97125004186c5ae432dc73a1bc9f6a8c789cb25aa77f41ba0835085775643b46",
+      "bytes": 1071,
+      "kind": "public_text_only"
+    },
+    {
+      "path": "paper_html.html",
+      "url": "https://arxiv.org/html/2501.10891v2",
+      "sha256": "b72aec3f1cab857849fb6007f46922db9454a7a6931113b28ed7328e13430424",
+      "bytes": 134712,
+      "kind": "public_text_only"
+    },
+    {
+      "path": "paper.txt",
+      "url": "https://arxiv.org/abs/2501.10891v2",
+      "sha256": "b74441cf3b62ec7e60850d2ddfb9429401c752be13ad5c58be7233ea0833fc90",
+      "bytes": 43681,
+      "kind": "public_text_only"
+    },
+    {
+      "path": "SAR_weight_page.txt",
+      "url": "https://drive.google.com/file/d/1BSe2ywsFbAcf0CS_7j9_fvWTe5Z89TlC/view",
+      "sha256": "aa96ee0056e695198264c4a17a794e69fffaf63152d443fa20b26e000e1191df",
+      "bytes": 83156,
+      "kind": "public_text_only"
+    },
+    {
+      "path": "optical_weight_page.txt",
+      "url": "https://drive.google.com/file/d/1hyHlC6stjt4OQ9BWXIv4OP87YkOLpQHr/view",
+      "sha256": "7677d3169723216a6f8fa05da256886f1d735d7317757a62c1fbaaad31c7904a",
+      "bytes": 83263,
+      "kind": "public_text_only"
+    },
+    {
+      "path": "oem_code.txt",
+      "url": "https://open-earth-map.org/code.html",
+      "sha256": "6c6327dd415214410d73b75cf6bddd4ef5e2c52271ba746d9fd7b8053b930383",
+      "bytes": 7176,
+      "kind": "public_text_only"
+    },
+    {
+      "path": "oem_news.txt",
+      "url": "https://open-earth-map.org/news.html",
+      "sha256": "11cce5ff0dae16f6da24e0a36ca3e085e214b6cfcf6cfe83781af60d0b7316d8",
+      "bytes": 13275,
+      "kind": "public_text_only"
+    },
+    {
+      "path": "dfc_fixed_readme.txt",
+      "url": "https://github.com/cliffbb/DFC2025-OEM-SAR-Baseline/blob/672f2e8bc55a8bcdbf537ccccc429314e1d84278/README.md",
+      "sha256": "5849a5c32a7e9c293fe88701cdf7781b5e6333a13e6c390a35cf4095be554d70",
+      "bytes": 5837,
+      "kind": "public_text_only"
+    },
+    {
+      "path": "dfc_fixed_test.txt",
+      "url": "https://github.com/cliffbb/DFC2025-OEM-SAR-Baseline/blob/672f2e8bc55a8bcdbf537ccccc429314e1d84278/test.py",
+      "sha256": "3fc1def576c327185d2e76ef25b2843e125c1ba6b26faeaff1c03dcf36e3c24c",
+      "bytes": 3838,
+      "kind": "public_text_only"
+    },
+    {
+      "path": "smp025_unet.txt",
+      "url": "https://github.com/qubvel-org/segmentation_models.pytorch/blob/a288d337821716ad67125127b5dd96a1cd833391/segmentation_models_pytorch/unet/model.py",
+      "sha256": "b56a71b2b09d6fd4d71ccf67d16d86f725307ba9423f83a5c67d204943a86bdd",
+      "bytes": 4638,
+      "kind": "public_text_only"
+    },
+    {
+      "path": "smp025_base.txt",
+      "url": "https://github.com/qubvel-org/segmentation_models.pytorch/blob/a288d337821716ad67125127b5dd96a1cd833391/segmentation_models_pytorch/base/model.py",
+      "sha256": "a0ef6925aa82aa0384f1bd34f19eb518610e34973989009a8fbdb632c625b38a",
+      "bytes": 1209,
+      "kind": "public_text_only"
+    },
+    {
+      "path": "torch1102_losses.txt",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/71f889c7d265b9636b93ede9d651c0a9c4bee191/torch/nn/modules/loss.py",
+      "sha256": "69c04d18ce4dc1e7c2aa3362857663e9345e86eaeb18d81baa4031d0254f9601",
+      "bytes": 88112,
+      "kind": "fixed_dependency_public_source_text"
+    },
+    {
+      "path": "vision0113_functional.txt",
+      "url": "https://raw.githubusercontent.com/pytorch/vision/05eae32f9663bbecad10a8d367ccbec50130e2f5/torchvision/transforms/functional.py",
+      "sha256": "6e04538f38871e6daa9693b82f019eddfca56f0d671841746ecd156d45a165b1",
+      "bytes": 58052,
+      "kind": "fixed_dependency_public_source_text"
+    },
+    {
+      "path": "smp021_fixed_unet.txt",
+      "url": "https://raw.githubusercontent.com/qubvel-org/segmentation_models.pytorch/a288d337821716ad67125127b5dd96a1cd833391/segmentation_models_pytorch/unet/model.py",
+      "sha256": "b56a71b2b09d6fd4d71ccf67d16d86f725307ba9423f83a5c67d204943a86bdd",
+      "bytes": 4638,
+      "kind": "fixed_dependency_public_source_text"
+    },
+    {
+      "path": "smp021_fixed_base.txt",
+      "url": "https://raw.githubusercontent.com/qubvel-org/segmentation_models.pytorch/a288d337821716ad67125127b5dd96a1cd833391/segmentation_models_pytorch/base/model.py",
+      "sha256": "a0ef6925aa82aa0384f1bd34f19eb518610e34973989009a8fbdb632c625b38a",
+      "bytes": 1209,
+      "kind": "fixed_dependency_public_source_text"
+    }
+  ],
+  "excerpts": [
+    {
+      "url": "https://github.com/cliffbb/OpenEarthMap-SAR/blob/e1c99716e4d53f12795e978a9c4407d37053ec3a/src/Semantic_Segemtation/source/dataset.py#L13-L15",
+      "lines": [
+        13,
+        15
+      ],
+      "text": "def load_grayscale(path):\n    src = rasterio.open(path, \"r\")\n    return (src.read(1)).astype(np.uint8)"
+    },
+    {
+      "url": "https://github.com/cliffbb/OpenEarthMap-SAR/blob/e1c99716e4d53f12795e978a9c4407d37053ec3a/src/Semantic_Segemtation/source/transforms.py#L15-L22",
+      "lines": [
+        15,
+        22
+      ],
+      "text": "    def __call__(self, sample):\n        msks = [(sample[\"mask\"] == v) for v in self.classes]\n        msk = np.stack(msks, axis=-1).astype(np.float32)\n        background = 1 - msk.sum(axis=-1, keepdims=True)\n        sample[\"mask\"] = TF.to_tensor(np.concatenate((background, msk), axis=-1))\n\n        for key in [k for k in sample.keys() if k != \"mask\"]:\n            sample[key] = TF.to_tensor(sample[key].astype(np.float32) / 255.0)"
+    },
+    {
+      "url": "https://github.com/cliffbb/OpenEarthMap-SAR/blob/e1c99716e4d53f12795e978a9c4407d37053ec3a/src/Semantic_Segemtation/source/losses.py#L40-L48",
+      "lines": [
+        40,
+        48
+      ],
+      "text": "class CEWithLogitsLoss(nn.Module):\n    def __init__(self, weights, device=\"cuda\"):\n        super().__init__()\n        self.weight = torch.from_numpy(weights).float().to(device)\n        self.criterion = nn.CrossEntropyLoss(weight=self.weight)\n        self.name = \"CELoss\"\n\n    def forward(self, input, target):\n        loss = self.criterion(input, target.argmax(dim=1))"
+    },
+    {
+      "url": "https://github.com/cliffbb/OpenEarthMap-SAR/blob/e1c99716e4d53f12795e978a9c4407d37053ec3a/src/Semantic_Segemtation/test.py#L31-L41",
+      "lines": [
+        31,
+        41
+      ],
+      "text": "# class labels\nclass_gray = {\n    \"Bareland\": 1,\n    \"Grass\": 2,\n    \"Pavement\": 3,\n    \"Road\": 4,\n    \"Tree\": 5,\n    \"Water\": 6,\n    \"Cropland\": 7,\n    \"buildings\": 8,\n}"
+    },
+    {
+      "url": "https://github.com/cliffbb/OpenEarthMap-SAR/blob/e1c99716e4d53f12795e978a9c4407d37053ec3a/src/Semantic_Segemtation/test.py#L105-L115",
+      "lines": [
+        105,
+        115
+      ],
+      "text": "    n_classes = len(args.classes)+1\n    model = smp.Unet(\n        classes=n_classes,\n        in_channels = 1,\n        activation=None,\n        encoder_weights=\"imagenet\",\n        encoder_name=\"efficientnet-b4\",\n        decoder_attention_type=\"scse\",\n    )\n    model.load_state_dict(torch.load(args.pretrained_model))\n    model.to(device).eval()"
+    },
+    {
+      "url": "https://github.com/cliffbb/OpenEarthMap-SAR/blob/e1c99716e4d53f12795e978a9c4407d37053ec3a/src/Semantic_Segemtation/requirements.txt#L1-L12",
+      "lines": [
+        1,
+        12
+      ],
+      "text": "-f https://download.pytorch.org/whl/cu113/torch_stable.html\n\ntqdm==4.64.1\nnumpy==1.23.4\nmatplotlib==3.6.1\nopencv-python==4.6.0.66\npyyaml==5.4.1\n\ntorch==1.10.2+cu113\ntorchvision==0.11.3+cu113\n\nsegmentation-models-pytorch"
+    }
+  ],
+  "unavailable_requests": [
+    {
+      "key": "author",
+      "url": "https://cliffbb.github.io/",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "profile",
+      "url": "https://api.github.com/users/cliffbb",
+      "error": "HTTP Error 403: rate limit exceeded"
+    },
+    {
+      "key": "contest",
+      "url": "https://www.grss-ieee.org/community/technical-committees/2025-ieee-grss-data-fusion-contest-all-weather-land-cover-mapping/",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "grss",
+      "url": "https://www.grss-ieee.org/technical-committees/image-analysis-and-data-fusion/",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "key": "dfc_readme",
+      "url": "https://raw.githubusercontent.com/cliffbb/DFC2025-OEM-SAR-Baseline/main/README.md",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://zenodo.org/records/14622048",
+      "error": "HTTP403 from earlier public-page fetch this task"
+    },
+    {
+      "url": "https://zenodo.org/api/records/14622048",
+      "error": "HTTP403 from earlier public-metadata fetch this task"
+    }
+  ],
+  "identity_scope": "Official project Code page links same-account SAR baseline; test.py byte-identical. No direct official-page link to aggregate repository found.",
+  "smp_reference_version_only": {
+    "tag": "v0.2.1",
+    "commit": "a288d337821716ad67125127b5dd96a1cd833391",
+    "original_training_version": "UNKNOWN"
+  },
+  "dependency_checks": {
+    "torch_cross_entropy_default_ignore_index": {
+      "version": "1.10.2",
+      "commit": "71f889c7d265b9636b93ede9d651c0a9c4bee191",
+      "path": "torch/nn/modules/loss.py",
+      "lines": [
+        1143,
+        1148
+      ],
+      "value": -100
+    },
+    "torchvision_uint8_to_tensor": {
+      "version": "0.11.3",
+      "commit": "05eae32f9663bbecad10a8d367ccbec50130e2f5",
+      "path": "torchvision/transforms/functional.py",
+      "lines": [
+        101,
+        150
+      ],
+      "uint8_scale": "/255",
+      "float_input_additional_scaling": false
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "openearthmap_sar_audit_manifest.v1",
+  "scope": "this audit directory only",
+  "files": [
+    {
+      "path": "CANDIDATE_PROVENANCE.md",
+      "bytes": 6236,
+      "sha256": "d6642d3ab1767064e69a07bcd28124266be5e3144d343a3066f593d53d054f06"
+    },
+    {
+      "path": "CLASS_CONTRACT.md",
+      "bytes": 5146,
+      "sha256": "882f66ffa1ba60906ae120342c360e9fc97dcd97041f1627d8d10202314330f6"
+    },
+    {
+      "path": "INPUT_COMPATIBILITY.md",
+      "bytes": 3875,
+      "sha256": "0dcca602f1ae08c52e25a9745b35073b13247120b1d96cdb2295fde8e8e150dd"
+    },
+    {
+      "path": "MODEL_AND_PREPROCESS.md",
+      "bytes": 7100,
+      "sha256": "f1a3b9c4e4225bed93aeceaaabe89be3f524eccc0cf28d58312f12de6e40c6ad"
+    },
+    {
+      "path": "NEXT_STAGE_PLAN.md",
+      "bytes": 8106,
+      "sha256": "09e0ad1d912c8026f81df4e1ded816e059aaa684fde732f329d38f18240f7350"
+    },
+    {
+      "path": "REVIEW_SUMMARY.md",
+      "bytes": 4377,
+      "sha256": "93cffb98eefebd4acd406750ccf55493b602cd2f74ba189f2eb5a83fcf66e5e6"
+    },
+    {
+      "path": "evidence_index.json",
+      "bytes": 15997,
+      "sha256": "5ec49ac5406a9e5f87b00a95a63d25535c35cb6981fc73a0a3d7a04aa8c73312"
+    },
+    {
+      "path": "teacher_candidate.json",
+      "bytes": 7736,
+      "sha256": "94c3366177764fdfb125006f83b8efff0b1178955d3d91bd5f009c5d454641d2"
+    },
+    {
+      "path": "verification.json",
+      "bytes": 2643,
+      "sha256": "005d421a23bdb78411df95dd39c39a112384d9fe8a28885dc39822738d44b067"
+    }
+  ],
+  "self_included": false
+}

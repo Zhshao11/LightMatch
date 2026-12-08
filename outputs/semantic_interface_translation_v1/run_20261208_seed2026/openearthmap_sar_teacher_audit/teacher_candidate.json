@@ -1,0 +1,236 @@
+{
+  "schema": "openearthmap_sar_teacher_audit.v1",
+  "audit_date": "2026-12-08",
+  "experiment_status": "BLOCKED_TEACHER",
+  "recommendation": "需要先补外部说明",
+  "admission_status": "PENDING_WEIGHT_SPECIFIC_CONTRACT",
+  "execution_enabled": false,
+  "workspace": {
+    "local_start_commit": "2b916374791a3c2cc9f0c1a204bf39d7b097d566",
+    "branch": "codex/openearthmap-sar-teacher-audit-v1",
+    "server_observed_commit": "c68a3011a74978cba5d70475392f03d7fdb83ba7",
+    "changes_scope": "new audit directory only"
+  },
+  "upstream": {
+    "repo": "https://github.com/cliffbb/OpenEarthMap-SAR",
+    "commit": "e1c99716e4d53f12795e978a9c4407d37053ec3a",
+    "semantic_source_path": "src/Semantic_Segemtation",
+    "identity_scope": "Official project Code page links same-account SAR baseline; test.py byte-identical. No direct official-page link to aggregate repository found."
+  },
+  "old_sar": {
+    "status": "暂退出可执行候选：具体权重的输出类别合同缺失",
+    "retained": true,
+    "further_investigation": false,
+    "tensorflow_installation": false
+  },
+  "labeling_scenario": "Pseudo labels + 5 real labels per region",
+  "architecture_table": "U-Net with EfficientNet-B4",
+  "candidates": [
+    {
+      "modality": "sar",
+      "drive_id": "1BSe2ywsFbAcf0CS_7j9_fvWTe5Z89TlC",
+      "url": "https://drive.google.com/file/d/1BSe2ywsFbAcf0CS_7j9_fvWTe5Z89TlC/view",
+      "table_lines": [
+        61,
+        72
+      ],
+      "page_title": "SAR_Mix_5_u-efficientnet-b4.pth",
+      "page_reported_bytes": 82056380,
+      "landing_page_http": 200,
+      "actual_download_access": "UNKNOWN",
+      "weights_license": "UNKNOWN",
+      "checkpoint_sha256": null,
+      "checkpoint_structure_verified": false,
+      "weight_specific_input_channels": "UNKNOWN",
+      "weight_specific_output_classes": "UNKNOWN",
+      "weight_specific_class_order": "UNKNOWN",
+      "weight_specific_preprocessing": "UNKNOWN; public SAR pseudo baseline is available"
+    },
+    {
+      "modality": "optical",
+      "drive_id": "1hyHlC6stjt4OQ9BWXIv4OP87YkOLpQHr",
+      "url": "https://drive.google.com/file/d/1hyHlC6stjt4OQ9BWXIv4OP87YkOLpQHr/view",
+      "table_lines": [
+        45,
+        55
+      ],
+      "page_title": "RGB_Mix_5_u-efficientnet-b4.pth",
+      "page_reported_bytes": 82059836,
+      "landing_page_http": 200,
+      "actual_download_access": "UNKNOWN",
+      "weights_license": "UNKNOWN",
+      "checkpoint_sha256": null,
+      "checkpoint_structure_verified": false,
+      "weight_specific_input_channels": "UNKNOWN",
+      "weight_specific_output_classes": "UNKNOWN",
+      "weight_specific_class_order": "UNKNOWN",
+      "weight_specific_preprocessing": "UNKNOWN",
+      "gray_input_status": "UNVALIDATED_GRAY_INPUT; shape proposal only"
+    }
+  ],
+  "public_sar_pseudo_baseline_only": {
+    "model": "segmentation_models_pytorch.Unet",
+    "encoder_name": "efficientnet-b4",
+    "encoder_weights": "imagenet",
+    "in_channels": 1,
+    "classes": 9,
+    "activation": null,
+    "decoder_attention_type": "scse",
+    "smp_version": "UNKNOWN (unversioned requirement)",
+    "torch": "1.10.2+cu113",
+    "torchvision": "0.11.3+cu113",
+    "checkpoint_format_code": "model.state_dict()",
+    "load_strict_code": true,
+    "input_decode": "rasterio read(1), cast uint8",
+    "extra_intensity_transform": null,
+    "mean_std_normalization": null,
+    "scale": "uint8 / 255 via torchvision to_tensor at inference",
+    "resize": "square 2**ceil(log2(height)), OpenCV linear",
+    "inference_ensemble": "four flips, inverse-flip softmax mean",
+    "postprocess": "argmax all channels then nearest resize, no index offset",
+    "class_contract": [
+      {
+        "channel": 0,
+        "target_id": 0,
+        "raw_label_values": "all values outside 1..8",
+        "name": "background/complement"
+      },
+      {
+        "channel": 1,
+        "target_id": 1,
+        "raw_label_values": [
+          1
+        ],
+        "name": "Bareland"
+      },
+      {
+        "channel": 2,
+        "target_id": 2,
+        "raw_label_values": [
+          2
+        ],
+        "name": "Grass"
+      },
+      {
+        "channel": 3,
+        "target_id": 3,
+        "raw_label_values": [
+          3
+        ],
+        "name": "Pavement"
+      },
+      {
+        "channel": 4,
+        "target_id": 4,
+        "raw_label_values": [
+          4
+        ],
+        "name": "Road"
+      },
+      {
+        "channel": 5,
+        "target_id": 5,
+        "raw_label_values": [
+          5
+        ],
+        "name": "Tree"
+      },
+      {
+        "channel": 6,
+        "target_id": 6,
+        "raw_label_values": [
+          6
+        ],
+        "name": "Water"
+      },
+      {
+        "channel": 7,
+        "target_id": 7,
+        "raw_label_values": [
+          7
+        ],
+        "name": "Cropland"
+      },
+      {
+        "channel": 8,
+        "target_id": 8,
+        "raw_label_values": [
+          8
+        ],
+        "name": "buildings"
+      }
+    ],
+    "cross_entropy_ignore_index": -100,
+    "zero_target_ignored": false,
+    "checkpoint_specificity": "NOT verified for either supplied Mix5 weight"
+  },
+  "common_taxonomy": {
+    "nominal_landcover_classes": 8,
+    "max_unordered_pairs": 28,
+    "weight_specific_shared_order_verified": false,
+    "admitted_mapping": null,
+    "proposed_if_confirmed": {
+      "0": -1,
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5,
+      "6": 6,
+      "7": 7,
+      "8": 8
+    },
+    "remove_zero_logit_before_argmax": false,
+    "actual_common_interfaces": "UNKNOWN"
+  },
+  "current_inputs": {
+    "optical_headers_evidence": "outputs/semantic_interface_translation_v1/run_20261208_seed2026/teacher_adaptation_review/optical_png_headers_unbuffered.json",
+    "optical_headers_evidence_sha256": "cd091ef0bf94a92ee581a0543ad5f66cb8f35c91038faa12a85f0e0afc01a711",
+    "optical_frozen30_storage": "8bit grayscale PNG 256x256",
+    "sar_decoded_contract": "uint8 grayscale 256x256",
+    "sar_native_storage_channels": "UNKNOWN (no new SAR header access)",
+    "sar_polarization": "UNKNOWN",
+    "sar_radiometric_calibration": "UNKNOWN",
+    "nominal_gsd_m": 1,
+    "per_patch_actual_gsd": "UNKNOWN",
+    "actual_pixel_minmax": "UNKNOWN"
+  },
+  "missing_contract_fields": [
+    "optical Mix5 construction and RGB/BGR/band order, normalization, resize/pad",
+    "both specific Mix5 raw-label to channel order and zero/background rules",
+    "original or officially supported fixed SMP/encoder dependency version",
+    "SAR Mix5 linkage to public pseudo baseline configuration"
+  ],
+  "next_stage_plan": {
+    "authorized_now": false,
+    "precondition": "resolve missing public/official weight-specific contract and obtain new execution authorization",
+    "sample_manifest_sha256": "f2247fe7150050dc08dc97f0e339d3f226cb849c225405e558cf9ff6469330e9",
+    "sample_ids": [
+      "osdataset/256/train/1118",
+      "osdataset/256/train/1545"
+    ],
+    "model_input": "own-side original image only",
+    "geometry_truth_input": false,
+    "device_proposal": "CPU FP32 batch1",
+    "max_single_view_forwards": 4,
+    "strict_complete_load": true,
+    "extra_pretrained_downloads": false,
+    "parameter_updates": 0,
+    "correction": false,
+    "validation_test_images": false,
+    "gray_repetition_semantics_validated": false,
+    "whole_experiment_status_after_smoke": "does not automatically leave BLOCKED_TEACHER"
+  },
+  "actual_counts": {
+    "real_image_pixel_reads": 0,
+    "real_image_header_reads": 0,
+    "real_teacher_forwards": 0,
+    "correction_experiments": 0,
+    "parameter_updates": 0,
+    "checkpoint_downloads": 0,
+    "dataset_downloads": 0,
+    "dependency_installs_or_upgrades": 0,
+    "gpu_use": 0,
+    "project_data_uploads": 0
+  }
+}
