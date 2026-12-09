@@ -1,0 +1,177 @@
+{
+  "captured_at_utc": "2026-12-09T12:34:40.132692+00:00",
+  "files": {
+    "status.json": {
+      "status": "TRAINING",
+      "timestamp_utc": "2026-12-09T12:22:12.631128+00:00",
+      "workers": {
+        "A": 766118,
+        "B": 766120
+      }
+    },
+    "STOP.json": {
+      "status": "FAILURE",
+      "group": null,
+      "mode": "supervise",
+      "at": "2026-12-09T12:31:45.209967+00:00"
+    },
+    "A/status.json": {
+      "status": "RUNNING",
+      "group": "A",
+      "epoch": 3,
+      "next_batch": 25,
+      "updates": 775,
+      "last_loss": 11.288125038146973,
+      "native_targets": 1,
+      "auxiliary_targets": 64,
+      "last_lr": 9.967148053065844e-05,
+      "updated_at_utc": "2026-12-09T12:31:24.824143+00:00"
+    },
+    "B/status.json": {
+      "status": "RUNNING",
+      "group": "B",
+      "epoch": 3,
+      "next_batch": 200,
+      "updates": 950,
+      "last_loss": 11.319709777832031,
+      "native_targets": 0,
+      "auxiliary_targets": 64,
+      "last_lr": 9.932091433671075e-05,
+      "updated_at_utc": "2026-12-09T12:31:42.867325+00:00"
+    },
+    "A/failure_1796819503031877747.json": {
+      "mode": "worker",
+      "error": "Traceback (most recent call last):\n  File \"/mnt/sda/zhushihao/LightMatch/.local/prototrim_bl_train_v1/execution_v2/scripts/train_prototrim_pair.py\", line 661, in main\n    globals()[args.mode](args)\n  File \"/mnt/sda/zhushihao/LightMatch/.local/prototrim_bl_train_v1/execution_v2/scripts/train_prototrim_pair.py\", line 412, in worker\n    stop_check(out)\n  File \"/mnt/sda/zhushihao/LightMatch/.local/prototrim_bl_train_v1/execution_v2/scripts/train_prototrim_pair.py\", line 206, in stop_check\n    raise RuntimeError(\"Paired run stop marker exists; no automatic recipe fallback\")\nRuntimeError: Paired run stop marker exists; no automatic recipe fallback\n",
+      "at": "2026-12-09T12:31:43.031908+00:00",
+      "current_batch": {
+        "epoch": 3,
+        "batch": 47,
+        "update": 797,
+        "pair_ids": [
+          "osdataset/256/train/7481",
+          "osdataset/256/train/6976",
+          "osdataset/256/train/5408",
+          "osdataset/256/train/123"
+        ],
+        "presentation_tokens": [
+          17183,
+          17188,
+          17191,
+          17205
+        ]
+      },
+      "recovery_checkpoint_exists": true,
+      "no_recipe_fallback": true
+    },
+    "B/failure_1796819502972299546.json": {
+      "mode": "worker",
+      "error": "Traceback (most recent call last):\n  File \"/mnt/sda/zhushihao/LightMatch/.local/prototrim_bl_train_v1/execution_v2/scripts/train_prototrim_pair.py\", line 661, in main\n    globals()[args.mode](args)\n  File \"/mnt/sda/zhushihao/LightMatch/.local/prototrim_bl_train_v1/execution_v2/scripts/train_prototrim_pair.py\", line 417, in worker\n    core.gpu_exclusive(gpu)\n  File \"/mnt/sda/zhushihao/LightMatch/.local/prototrim_bl_train_v1/execution_v2/src/lightmatch/evaluation/registration_metrics.py\", line 429, in gpu_exclusive\n    raise RuntimeError('GPU not exclusive; discard this measurement: '\nRuntimeError: GPU not exclusive; discard this measurement: [775030]\n",
+      "at": "2026-12-09T12:31:42.972312+00:00",
+      "current_batch": {
+        "epoch": 3,
+        "batch": 199,
+        "update": 949,
+        "pair_ids": [
+          "osdataset/256/train/110",
+          "osdataset/256/train/2345",
+          "osdataset/256/train/2908",
+          "osdataset/256/train/5571"
+        ],
+        "presentation_tokens": [
+          20497,
+          20498,
+          20501,
+          20507
+        ]
+      },
+      "recovery_checkpoint_exists": true,
+      "no_recipe_fallback": true
+    },
+    "failure_1796819505209292377.json": {
+      "mode": "supervise",
+      "error": "Traceback (most recent call last):\n  File \"/mnt/sda/zhushihao/LightMatch/.local/prototrim_bl_train_v1/execution_v2/scripts/train_prototrim_pair.py\", line 661, in main\n    globals()[args.mode](args)\n  File \"/mnt/sda/zhushihao/LightMatch/.local/prototrim_bl_train_v1/execution_v2/scripts/train_prototrim_pair.py\", line 627, in supervise\n    raise RuntimeError(\"Paired training stopped: \" + str(failed))\nRuntimeError: Paired training stopped: {'A': 1, 'B': 1}\n",
+      "at": "2026-12-09T12:31:45.209331+00:00",
+      "current_batch": null,
+      "recovery_checkpoint_exists": false,
+      "no_recipe_fallback": true
+    }
+  },
+  "recovery": {
+    "A": {
+      "checkpoint_keys": [
+        "model",
+        "optimizer",
+        "progress",
+        "identity",
+        "rng",
+        "schedule"
+      ],
+      "progress": {
+        "epoch": 2,
+        "next_batch": 48,
+        "updates": 798,
+        "presentations": 3192,
+        "phase": "train",
+        "best_successes": 0,
+        "best_epoch": 1,
+        "best_sr": 0.0,
+        "timing": {
+          "training_seconds": 507.401029728353,
+          "validation_seconds": 13.862048936076462,
+          "checkpoint_seconds": 41.53463837597519
+        },
+        "epoch_candidate_total": 2319,
+        "epoch_native_target_total": 25
+      },
+      "identity": {
+        "code_commit": "0b46600e95d41d84bb9e88e2c354a7dab43f6f6b",
+        "source_tree_sha256": "429c66128c43930db7f9de8680e414700f540e377e4db7a526f01ab85b7ffedc",
+        "config_sha256": "d8a1c737a33cde6463d7c30d2586b1cfdc550d7b016a77874bc5d098dc8dd5cb",
+        "protocol_sha256": "dca2457eb0fc0324eb6fc729dd6eb3286a59cf51523cc6c874c9dcd05131a259",
+        "data_identity": "cece5ef14a72fe3dbd1ad14ffcec96c6347ce75cc57f2955157586632b9e06eb",
+        "run_plan_sha256": "5ae83d9b33435c439de578eb5bd9aee81aa2fc2486c7abcfaf007e0c6aaa78fb",
+        "weights_state_sha256": "a9d385457c1f06309eaaf806d4321b083bcda70aefa392f150c1a025c0955a5d"
+      },
+      "sha256": "84f1b5d67b950cc972b731be69eba5e415092a0122af6780c2bcc190af830a44"
+    },
+    "B": {
+      "checkpoint_keys": [
+        "model",
+        "optimizer",
+        "progress",
+        "identity",
+        "rng",
+        "schedule"
+      ],
+      "progress": {
+        "epoch": 2,
+        "next_batch": 200,
+        "updates": 950,
+        "presentations": 3800,
+        "phase": "train",
+        "best_successes": 0,
+        "best_epoch": 1,
+        "best_sr": 0.0,
+        "timing": {
+          "training_seconds": 508.81952687818557,
+          "validation_seconds": 13.985131338238716,
+          "checkpoint_seconds": 40.247543471865356
+        },
+        "epoch_candidate_total": 7229,
+        "epoch_native_target_total": 61
+      },
+      "identity": {
+        "code_commit": "0b46600e95d41d84bb9e88e2c354a7dab43f6f6b",
+        "source_tree_sha256": "429c66128c43930db7f9de8680e414700f540e377e4db7a526f01ab85b7ffedc",
+        "config_sha256": "5e20d1d38a659c63db8feef9b69f7d695dc554fe5193241f570b216659020df4",
+        "protocol_sha256": "dca2457eb0fc0324eb6fc729dd6eb3286a59cf51523cc6c874c9dcd05131a259",
+        "data_identity": "cece5ef14a72fe3dbd1ad14ffcec96c6347ce75cc57f2955157586632b9e06eb",
+        "run_plan_sha256": "5ae83d9b33435c439de578eb5bd9aee81aa2fc2486c7abcfaf007e0c6aaa78fb",
+        "weights_state_sha256": "188494680f739e1e187a932f049e688cce90f0e35e56e588624caac083598969"
+      },
+      "sha256": "c153d3d4c4cafdd83fc4fb2f4499a0a702417911c5bcf9a18be31b300fde3c88"
+    }
+  },
+  "gpu_processes": "GPU-7e84a85b-221b-2ac2-5a73-22ace2cc0f4c, 611354, 17830 MiB\nGPU-4d3e632e-f33a-916f-b5f7-861349229195, 611355, 17886 MiB\nGPU-4b6871b6-44d4-95df-2b99-6edc39f20b6b, 777265, 814 MiB\nGPU-0b96afe0-72d6-720f-826f-e822d3103aae, 777266, 768 MiB\nGPU-55ad72df-d420-d541-c138-16f58cb7abd5, 3596119, 818 MiB\nGPU-55ad72df-d420-d541-c138-16f58cb7abd5, 586315, 17796 MiB\nGPU-72100d30-413c-d44f-eae9-93e758cb5b9c, 586316, 17846 MiB\n",
+  "original_processes": "    PID STAT     ELAPSED COMMAND\n"
+}

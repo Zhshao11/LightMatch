@@ -1,0 +1,18 @@
+{
+  "schema": "prototrim.resource_interruption.v1",
+  "status": "STOPPED_RESOURCE_CONFLICT",
+  "execution_commit": "0b46600e95d41d84bb9e88e2c354a7dab43f6f6b",
+  "captured_at_utc": "2026-12-09T12:34:40.132692+00:00",
+  "files": [
+    {
+      "path": "REPORT.md",
+      "bytes": 2621,
+      "sha256": "738fb32ee3db2b3df166724129310ede2f0efce825bd6c2fed659a846ce98f1e"
+    },
+    {
+      "path": "interruption_snapshot.json",
+      "bytes": 7710,
+      "sha256": "24142e0f4a35266e6c6727642193a7864bc3ed2afd93979c6a7f37948a4079d3"
+    }
+  ]
+}
