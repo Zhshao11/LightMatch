@@ -1,0 +1,37 @@
+{
+  "schema": "lightmatch.bl_migration_delivery.v1",
+  "status": "PASS",
+  "source_code_commit": "77a673bf3ab757a2c48bcf24473d4b29cd61f141",
+  "frozen_training_protocol_commit": "bd2e5449f9937bf3da0dc23b19b8d9b0a4973525",
+  "target": "bl_tunnel",
+  "files": [
+    {
+      "path": "REPORT.md",
+      "bytes": 5101,
+      "sha256": "4145cf86f5782df7488b5860b5e1e7c4bf06e3bb653adbf0b79d9caf4befaba1"
+    },
+    {
+      "path": "REPRODUCE_zh.md",
+      "bytes": 2388,
+      "sha256": "f73651134c21515dfcedd355b7cd62ee5c86e1954af323c218a6fcd449517178"
+    },
+    {
+      "path": "image_rsync.log.gz",
+      "bytes": 53700,
+      "sha256": "1a1bf2c888b2cc384f75b178254dcf22057e13141818cd50f0c92579149e109b"
+    },
+    {
+      "path": "transfer_plan.json",
+      "bytes": 3690,
+      "sha256": "5b5dcedf4224fb62a87f6f1b40ef9f912f1532678e743f3c6134b3f3f6c8212a"
+    },
+    {
+      "path": "verification.json",
+      "bytes": 1978,
+      "sha256": "7173eaec11dc3391e2591a40984b516c29483cf6844692a57301af7a77db6b77"
+    }
+  ],
+  "real_images_in_git": false,
+  "weights_in_git": false,
+  "training_started": false
+}

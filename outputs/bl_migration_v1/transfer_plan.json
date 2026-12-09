@@ -1,0 +1,69 @@
+{
+  "schema": "lightmatch.bl_migration_plan.v1",
+  "source_host": "zzvr",
+  "target_host": "bl_tunnel",
+  "source_model_audit_anchor": "dbad6532d2f6fcc20d462782b1b22ff65d9d0b96",
+  "frozen_training_protocol_commit": "bd2e5449f9937bf3da0dc23b19b8d9b0a4973525",
+  "transferred_code_commit": "77a673bf3ab757a2c48bcf24473d4b29cd61f141",
+  "target_repository": "/mnt/sda/zhushihao/LightMatch",
+  "target_dataset_root": "/mnt/sda/zhushihao/data/lightmatch_module_v3_train1500_dev176",
+  "target_reference_root": "/mnt/sda/zhushihao/LightMatch/.local/bl_transfer_20261209_v1/references",
+  "target_environment_file": "/mnt/sda/zhushihao/LightMatch/.local/bl_transfer_20261209_v1/environment.sh",
+  "target_manifest": "/mnt/sda/zhushihao/LightMatch/.local/bl_transfer_20261209_v1/lightmatch-bl-data-manifest.json",
+  "roles": {
+    "module_train": 1500,
+    "module_val": 176
+  },
+  "total_image_files": 3352,
+  "total_image_bytes": 148127035,
+  "source_image_hashes_match_frozen_manifests": true,
+  "data_manifest_sha256": "6fdc9e163a050243c184213c267981868bc0fca8cd3ccfb9c536c61ce4067550",
+  "code_manifest_sha256": "fb59481d858a4678e9245b9fb12d659b470707bb6d56d45343f03da90beb01f9",
+  "git_bundle_sha256": "f0db1ecc4938b06371ee6f0e5b682fef2700a33956f39c2e2a94145cea243832",
+  "tracked_files_transferred_and_target_verified": 593,
+  "reference_files": [
+    {
+      "path": "plan.json",
+      "bytes": 5926738,
+      "sha256": "6a982d8af5b6c186b2224a6c521faf87d50c19864a8606947f32e8f2173d4caf",
+      "expected_protocol_sha256": "6a982d8af5b6c186b2224a6c521faf87d50c19864a8606947f32e8f2173d4caf"
+    },
+    {
+      "path": "groups.json",
+      "bytes": 601724,
+      "sha256": "dda1fa5451f8d86b815769da8c9b7bc86c34b6aa692718a18370766da37cae80",
+      "expected_protocol_sha256": "dda1fa5451f8d86b815769da8c9b7bc86c34b6aa692718a18370766da37cae80"
+    },
+    {
+      "path": "data_config.json",
+      "bytes": 1211,
+      "sha256": "a52d8c6fa66b19c26c916f7669fb60e7f76614859e5c0bf38acda735c5c569ad",
+      "expected_protocol_sha256": "a52d8c6fa66b19c26c916f7669fb60e7f76614859e5c0bf38acda735c5c569ad"
+    },
+    {
+      "path": "freeze.json",
+      "bytes": 1087,
+      "sha256": "d47152957e35fe91f8f315a94e3c4acfcde38399908a4fdb46b7cd7a9c2f6631",
+      "expected_protocol_sha256": null
+    }
+  ],
+  "test_images_selected": 0,
+  "test316_sealed": true,
+  "only_metadata_contains_sealed_test_paths": true,
+  "teacher_weights_transferred": false,
+  "trained_checkpoints_transferred": false,
+  "dependencies_installed": false,
+  "training_started": false,
+  "temporary_auth": "dedicated local agent with time-limited existing identity forwarded only for direct server rsync; no private key copied; agent stopped after transfer",
+  "transport_notes": [
+    "Initial SCP suffered a tunnel disconnect and left an incomplete /tmp bundle; clone rejected it and no partial repository was accepted.",
+    "A complete second bundle passed SHA256 and was cloned; existing target repository path was absent before creation.",
+    "Local relay rsync was stopped as slow; actual image transfer uses target Linux rsync over authenticated direct SSH from bl_tunnel to zzvr.",
+    "An unused source intermediate tar was stopped; it was never accepted as the image transfer artifact."
+  ],
+  "overwriting_existing_user_files": false,
+  "status": "TRANSFER_AND_HASH_VERIFICATION_PASS",
+  "temporary_agent_terminated": true,
+  "code_source": "committed local Git bundle, not the dirty original zzvr checkout",
+  "target_verification_script_compatibility": "Target system Python lacks Path.is_relative_to; isolated verification helper uses Path.relative_to instead; no dependency install or repository source change."
+}
