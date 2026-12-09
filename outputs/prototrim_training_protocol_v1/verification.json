@@ -1,0 +1,14 @@
+{
+  "status": "PASS_DOCUMENT_METADATA_CONSISTENCY_ONLY",
+  "model_execution": false,
+  "network_loss_config_protocol_diff": false,
+  "pending_choices_not_silently_filled": true,
+  "server_anchor_and_local55_hashes_match": true,
+  "metadata_counts_verified": [
+    1500,
+    176,
+    316
+  ],
+  "real_image_reads": 0,
+  "optimizer_steps": 0
+}

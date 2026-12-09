@@ -1,0 +1,39 @@
+{
+  "schema": "prototrim_training_protocol_document_delivery.v1",
+  "anchor_commit": "dbad6532d2f6fcc20d462782b1b22ff65d9d0b96",
+  "status": "INVARIANTS_FROZEN_DECISIONS_PENDING_NOT_EXECUTABLE",
+  "files": [
+    {
+      "path": "PROTOCOL_zh.md",
+      "bytes": 11469,
+      "sha256": "6146580f340f94cae820662444399c2ce2c03da6f9ca27234c5998d3b109eb1b"
+    },
+    {
+      "path": "REVIEW.md",
+      "bytes": 1751,
+      "sha256": "17daabeec13145f7540ddc008d3a27243b02bcce0be9b8eb06c6d0953d8a0c9f"
+    },
+    {
+      "path": "data_metadata_verification.json",
+      "bytes": 2887,
+      "sha256": "7f22c646f2c872e73ea9ccb48b7f5f1a81657f979c387d924bd0d9a3c4229224"
+    },
+    {
+      "path": "protocol.json",
+      "bytes": 20765,
+      "sha256": "71cc83c2398099883bdfd1c0332b4949f862ca67ff5dccdcc7dbd8957039c47f"
+    },
+    {
+      "path": "server_identity.json",
+      "bytes": 6332,
+      "sha256": "f1821ab7cacf7309171e1a01dc723019338f73e86329cc1546d90add1e78e5cc"
+    },
+    {
+      "path": "verification.json",
+      "bytes": 342,
+      "sha256": "29bf72537d7a4070bbe63b4b5590178e4701939528d7cef51b0b994d5d93aa81"
+    }
+  ],
+  "execution_authorized": false,
+  "delivery_commit_resolution": "git log -1 --format=%H -- outputs/prototrim_training_protocol_v1"
+}

@@ -1,0 +1,384 @@
+{
+  "schema": "lightmatch.prototrim_training_protocol.v1",
+  "status": "INVARIANTS_FROZEN_DECISIONS_PENDING_NOT_EXECUTABLE",
+  "anchor_commit": "dbad6532d2f6fcc20d462782b1b22ff65d9d0b96",
+  "scope": "documents/metadata only; no network edits, model construction, images, GPU or training",
+  "training_authorized": false,
+  "execution_commit": null,
+  "run_plan_sha256": null,
+  "initial_step0_sha256": null,
+  "source_config_protocol_hashes": {
+    "configs/foundation_train30_seed2026.json": "27249a46061f8ef58128fd62e520c3ef5445a7c7b9e1fb9bf8012820402089d6",
+    "configs/foundation_v0.json": "d3e68bf468428c9b4d9b303c030ebbb229c4bb8acb2a8790393206366fea83b0",
+    "configs/prototrim_v1.json": "c5251c3bfc02d898c02ab0c753c59dc7ef682f9b11cc15fb34eab971dec5e69d",
+    "configs/prototrim_v1_no_scan.json": "a552ae99aa57200a25f5b9e1335b006ddcd6d06d465962056f2d94f1491fa1ff",
+    "configs/semantic_interface_translation_v1.yaml": "627efbc2a660f8170d27b6ee189f6d6c9397c8723cc678238b1590c8c5ad7a4f",
+    "protocols/SOURCES.json": "24b9748203d9b89878b52b964ecc35d269a1acfb5055ef0b8a3f815398d76a87",
+    "protocols/eight_metrics_zh.md": "d0520bfe4cefb4e0308fcc09fe8e7f0ee2c24978cbee90771665c57a3d93aa89",
+    "protocols/eloftr_source_audit.json": "86e72da701c0d6c70a99692af20d8df6d7d39580c96b502175b577830b84b2ef",
+    "protocols/extracted_fields.json": "1bf5bc0e6fcef17c97ac7050dbb5217e4042255e15f67f3ed1b2b66d3e3ec1cf",
+    "protocols/module_v3.json": "dca2457eb0fc0324eb6fc729dd6eb3286a59cf51523cc6c874c9dcd05131a259",
+    "protocols/subsets/evaluation_instances.json": "e3c5236773bd00295e3bddbe70d5ec71dbd853859f688bfeea5a6296557a791b",
+    "protocols/subsets/freeze.json": "ffdf961886b06ba422396b83d08ed4379a489e8b4439173a12124758f8214a7f",
+    "protocols/subsets/groups.json": "eede721cb2846ee9ac06f51573ecd5ba4e3314f6d2e33a5797b103cefd566407",
+    "protocols/subsets/membership.json": "14c5ce1fd51af383f3fdd6f98959306d8e28556b580408108e3dce19d186a73a",
+    "protocols/subsets/subset_plan.json": "bf4e348286402c65069c89b878c81aec7e9d6342304b2013589cbf12c2ac8b16",
+    "src/lightmatch/__init__.py": "b172e1ee0dca0b84021717191814e91b6b1c47b866981b0c8eae8ba91a6d9118",
+    "src/lightmatch/batching.py": "a80c5531036718bba45e908e38ce33c164aea00394d523af716aa73453f43508",
+    "src/lightmatch/data/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/lightmatch/data/inputs.py": "6e0eb99fecf207645f9a2568f6c0ed30c6bab565d896c45985ce128c184c9772",
+    "src/lightmatch/data/osdataset.py": "b1cd663a09d79e6a63534545d2a352dc6cbb7bde88970f1849e9146c8a716623",
+    "src/lightmatch/data/protocol.py": "6966317d4f14642654d20e81f997bd3eadded90feed1d75907d142a82c1d3fd7",
+    "src/lightmatch/evaluation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/lightmatch/evaluation/adapter.py": "4528bfebd6e708c96faf12eb1b80366fca76b0f15a1d61f3feec28fe4d6caea6",
+    "src/lightmatch/evaluation/module_summary.py": "cdcb646c041a56b9336bfd5975f2575033e64aeb222ebe6a310c35bc3a0b0b0e",
+    "src/lightmatch/evaluation/registration_metrics.py": "f8d39e34579a7b39f8cd9946813a4e81e9a18ecaa1e126255556ee2edf5c7b7d",
+    "src/lightmatch/experiments/__init__.py": "756d25486f66b38bf1775dcbed32c1e76eaf8ff51599112ca2be3267fabc4070",
+    "src/lightmatch/experiments/semantic_access.py": "fccfa60da9d344b50f23eff526120a8eb668cde61686e14de030a6806a874581",
+    "src/lightmatch/experiments/semantic_translation.py": "9074a182a332da0d886a2f716d3128ff4e3d8682af696473118bc1c8e492c88d",
+    "src/lightmatch/fixed_recipe.py": "fdc624385d9459c88b86937c7ca019a48df33f6887ffd78fdaa88071a114b91c",
+    "src/lightmatch/geometry.py": "35c0d210e77593a7f0a79c1be6850d2fd699dad1550237591ab747c825cc78d4",
+    "src/lightmatch/identity.py": "ee1e4b65a947c2a42264ad19b3b10292e7072082eb9c20bd06737826d6464430",
+    "src/lightmatch/losses/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/lightmatch/losses/diagnostics.py": "b108b9a9c860b0c1ad4d159d4f537f956c56be87ed7305c96ad0d30ab0bd639e",
+    "src/lightmatch/losses/proto_losses.py": "d574f6abdbd6ec37da79877d3e336c4db2f1f47d5432d1bdc5871e47c93c1321",
+    "src/lightmatch/losses/sampling.py": "bdd7247ae3e9ddf5f19254f0ab066266d3fd28afc7047ff233ad3a4e32cf90dc",
+    "src/lightmatch/losses/supervision.py": "73937a48922c50457bff8fabfccce81e8e0348721c04571e98b6435c46342160",
+    "src/lightmatch/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/lightmatch/models/backbone/LICENSE.EfficientLoFTR": "8efca11dbcac37a13b1869cbe69ff986805ed87c4cb8881f8b732d698e3e1cc5",
+    "src/lightmatch/models/backbone/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/lightmatch/models/backbone/adapter.py": "1e6f8b3fba299537e6d7111b27f23aba91ae82c56ace656a4ba6034ea90e8269",
+    "src/lightmatch/models/backbone/directional.py": "de3e8034260ae6e8433467e0612869a858d8d3282dad45a52f65009ff9b7e4fa",
+    "src/lightmatch/models/backbone/repvgg.py": "41f7281587bfe666c675676dfd76c7fc001e9d64c7583d476dbff05cc8d26115",
+    "src/lightmatch/models/coarse/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/lightmatch/models/coarse/global_match.py": "2804ba296c44895dcafd4d218654ecc6d2c4485d0f79b0fe49202282a8ec29f2",
+    "src/lightmatch/models/context/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/lightmatch/models/context/proto_trim.py": "6eae83c93c6ead8e46fea4d7c5b5a1811a6cf287dce71dc9dbd23fd7f08895d5",
+    "src/lightmatch/models/context/simple.py": "c1fbbf63dba1f1a1100dda43ff8afadf634ca8d4aef08cb4b28a763ae7659cfa",
+    "src/lightmatch/models/fine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/lightmatch/models/fine/local.py": "da4d677628b25aaf8a8af93a7ead195f1c86c7e10fb05b497526ab17e79864e8",
+    "src/lightmatch/models/matcher.py": "0ac127f3daa821aeecdf808bd9df7f928fb72a479bde7a85873ac87a788139b9",
+    "src/lightmatch/models/semantic/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/lightmatch/models/semantic/contract.py": "0106ad898805525382aea02446a316aa767956e8c63ac8a3e6fd9a62fad91f6b",
+    "src/lightmatch/models/semantic/distill.py": "a2d863dd7f22b4c71a227f5e5e83b8a3f1794f07f60b13365e1b13f200ad365a",
+    "src/lightmatch/observation.py": "9f2feecccc8a481b8c1089281a360ae090a6ced81f2dba5c7c557a9402ed17c4",
+    "src/lightmatch/training.py": "1a9e1b21507a535af619c9ba0e71ecafa3f6390df0a2fe67b1123b80c25dacf9"
+  },
+  "fixed_model_spec": {
+    "schema": "lightmatch.v1",
+    "backbone": {
+      "channels": [
+        24,
+        48,
+        96
+      ],
+      "separate_stems": true,
+      "share_trunk_convolutions": true,
+      "share_normalization_statistics": false,
+      "share_normalization_affine": false,
+      "directional_sar_stem": true,
+      "deploy": false
+    },
+    "context": {
+      "type": "proto_trim",
+      "dim": 64,
+      "dim_sem": 32,
+      "router_layers": 2,
+      "num_prototypes": 32,
+      "keep_ratio": 0.25,
+      "bg_bin": 4,
+      "heads": 4,
+      "proto_temp": 0.1
+    },
+    "coarse": {
+      "dim": 32,
+      "temperature": 0.1,
+      "threshold": 1e-05,
+      "budget": 64,
+      "dustbin_initial": 0.0
+    },
+    "fine": {
+      "window": 9,
+      "dim": 32,
+      "temperature": 0.1
+    },
+    "semantic": {
+      "enabled": false,
+      "mode": "train_only_subspace_distill",
+      "teacher_weights": "/mnt/sda/zhushihao/Semantically-guided-disambiguation-matching/external/semantic_teacher_v1/dinov2_vits14_pretrain.pth"
+    },
+    "supervision": {
+      "positive_radius_px": 6.0,
+      "ignore_radius_px": 10.0,
+      "fine_beta_px": 2.0,
+      "coarse_weight": 1.0,
+      "fine_weight": 1.0,
+      "matchability_weight": 0.3,
+      "proto_weight": 0.1,
+      "distill_weight": 0.0,
+      "distill_temp": 0.1,
+      "distill_max_anchors": 128,
+      "training_auxiliary_budget": 16,
+      "reliability": "nominal_geometry_only",
+      "fine_sigma_px": 2.0,
+      "auxiliary_strata": [
+        4,
+        4
+      ],
+      "auxiliary_sampling": "spatial_stratified_unique_source_v1"
+    },
+    "protocol_sha256": "dca2457eb0fc0324eb6fc729dd6eb3286a59cf51523cc6c874c9dcd05131a259",
+    "input_mask_policy": "raster_support_only_no_reference_v1"
+  },
+  "allowed_scan_values": [
+    1,
+    0
+  ],
+  "fixed_runtime": {
+    "input_hw": [
+      256,
+      256
+    ],
+    "actual_batch": 4,
+    "gradient_accumulation": false,
+    "precision": "FP32",
+    "AMP": false,
+    "TF32": false,
+    "deploy_fusion": false,
+    "teacher_enabled": false,
+    "router_layers": 2,
+    "teacher_weights_load": false,
+    "diagnostics_during_training": false
+  },
+  "data": {
+    "roles": {
+      "module_train": {
+        "count": 1500,
+        "canonical_sha256": "18681f0279f6f7d5135b44cb5632e59f2edb85df1f826bda0f648364d773c11e",
+        "parents": 372,
+        "within_role_duplicate_content": {
+          "optical_sha256": 0,
+          "sar_sha256": 0
+        }
+      },
+      "module_val": {
+        "count": 176,
+        "canonical_sha256": "687206b98e930bf76c364c2b7fba084a393dc418f03404caa7f936cc5de227ba",
+        "parents": 44,
+        "within_role_duplicate_content": {
+          "optical_sha256": 0,
+          "sar_sha256": 0
+        }
+      },
+      "module_test": {
+        "count": 316,
+        "canonical_sha256": "8287a8af72929bbee86782a75c9e846e165a3054ebfbca709c13de2a150990a1",
+        "parents": 78,
+        "within_role_duplicate_content": {
+          "optical_sha256": 0,
+          "sar_sha256": 0
+        }
+      }
+    },
+    "metadata_file_sha256": {
+      "protocols/SOURCES.json": "24b9748203d9b89878b52b964ecc35d269a1acfb5055ef0b8a3f815398d76a87",
+      "protocols/eight_metrics_zh.md": "d0520bfe4cefb4e0308fcc09fe8e7f0ee2c24978cbee90771665c57a3d93aa89",
+      "protocols/eloftr_source_audit.json": "86e72da701c0d6c70a99692af20d8df6d7d39580c96b502175b577830b84b2ef",
+      "protocols/extracted_fields.json": "1bf5bc0e6fcef17c97ac7050dbb5217e4042255e15f67f3ed1b2b66d3e3ec1cf",
+      "protocols/module_v3.json": "dca2457eb0fc0324eb6fc729dd6eb3286a59cf51523cc6c874c9dcd05131a259",
+      "protocols/subsets/evaluation_instances.json": "e3c5236773bd00295e3bddbe70d5ec71dbd853859f688bfeea5a6296557a791b",
+      "protocols/subsets/freeze.json": "ffdf961886b06ba422396b83d08ed4379a489e8b4439173a12124758f8214a7f",
+      "protocols/subsets/groups.json": "eede721cb2846ee9ac06f51573ecd5ba4e3314f6d2e33a5797b103cefd566407",
+      "protocols/subsets/membership.json": "14c5ce1fd51af383f3fdd6f98959306d8e28556b580408108e3dce19d186a73a",
+      "protocols/subsets/subset_plan.json": "bf4e348286402c65069c89b878c81aec7e9d6342304b2013589cbf12c2ac8b16"
+    },
+    "stream": {
+      "base_seed": 20261204,
+      "augmentation": "fresh_online_per_presentation",
+      "epoch_index_origin": 0,
+      "record_order": "训练plan按整数文件ID升序；不排序或去重验证/测试列表。",
+      "epoch_permutation": "torch.randperm(8044, generator=torch.Generator().manual_seed(base_seed + epoch))",
+      "presentation_token": "epoch * 8044 + position_in_epoch，position从0起，先按整轮置乱序列编号，再分microbatch。",
+      "local_seed": "int.from_bytes(SHA256(f\"{base_seed}/{pair_id}/{presentation_token}/OS8044-online-v1\".encode()).digest()[:8], \"little\")",
+      "rng": "numpy.random.default_rng(local_seed)",
+      "sampling_sequence": [
+        "angle = rng.uniform(-10,10)",
+        "scale = rng.uniform(0.9,1.1)，两轴共用该值",
+        "translation_xy = rng.uniform(-16,16,size=2)",
+        "shear_xy_deg = rng.uniform(-5,5,size=2)，再逐轴取tan(deg*pi/180)"
+      ],
+      "positive_rotation": "图像坐标+x转向+y，视觉顺时针",
+      "center_xy": [
+        127.5,
+        127.5
+      ],
+      "linear_part": "R(angle) @ [[1,tan(shear_x)],[tan(shear_y),1]] @ diag(scale,scale)",
+      "translation_column": "center + translation_xy - linear_part @ center",
+      "homogeneous_composition_rightmost_first": "T_translation @ T_center @ R_rotation @ H_shear_xy @ S_uniform @ T_minus_center",
+      "geometric_supervision": "利用相同前向映射生成该实现所需的对应/无匹配及有效域监督，不伪造深度或相机参数；自监督机制按原生方法登记。",
+      "subset_execution": {
+        "module_train_pairs": 1500,
+        "original_train_records": 8044,
+        "parent_epoch_permutation": "torch.randperm(8044, generator=torch.Generator().manual_seed(20261204+epoch))",
+        "filter": "先给完整8044置乱序列编号，再保留module_train成员；不重新置乱1500条或重排原plan。",
+        "augmentation_token": "epoch*8044+原完整置乱序列position；不得用过滤后的rank替代。",
+        "batching": "过滤之后组成microbatch；position仍指完整父序列；不读被过滤影像。",
+        "resume": "保存epoch、完整父置乱游标、过滤后呈现计数、累积状态、模型/优化器/调度器和各RNG。"
+      }
+    },
+    "shuffle": "frozen 8044 permutation then filter; no fresh randperm(1500)",
+    "training_drop_last": true,
+    "dropped_pairs_per_epoch": 0,
+    "development_drop_last": false,
+    "S": 375,
+    "nominal_geometry_only": true,
+    "mask_policy": {
+      "inference": "own raster image_valid only",
+      "supervision": "nominal reference support",
+      "evaluation": "frozen metric support"
+    },
+    "test": {
+      "pairs": 316,
+      "sealed": true,
+      "decode": false,
+      "inference": false,
+      "timing": false,
+      "metrics": false
+    }
+  },
+  "selection": {
+    "split": "module_val",
+    "pairs": 176,
+    "metric": "SR@5px",
+    "definition": "independent 16x16 probe nominal-reference transform RMSE strictly <5 pixels",
+    "threshold_boundary": "strict_less_than",
+    "failure_denominator": "all 176 including geometry failures",
+    "tie": "earliest epoch; only strictly higher successful-pair count updates best",
+    "validation": "eval/no_grad; preserve all model parameters/buffers and training RNG; restore train mode/RNG",
+    "native_hard_inference": true,
+    "training_auxiliary_for_selection": false
+  },
+  "geometry": {
+    "model": "full_affine_6DoF_2D",
+    "input_stage": "各实现原生阈值/匹配流程后的预测对应；恢复原256坐标后进行公共过滤。",
+    "filter": [
+      "两端坐标与公共分数有限",
+      "两端均在[0,255]×[0,255]",
+      "两端有效掩码经OpenCV线性采样严格>0.999",
+      "公共分数>=0.0"
+    ],
+    "scores": "RANSAC为不加权拟合，公共分数只做有效性门限；缺少分数时可登记使用常数1，原生负分数需登记无GT的接口转换，不能默默过滤。",
+    "match_budget": "不新增统一topK，不按GT挑点；保留并登记原生内部预算。",
+    "duplicates": "公共过滤不额外去重预测对应，数量与原生重复处理必须记录。",
+    "solver": "cv2.estimateAffine2D",
+    "method": "cv2.RANSAC",
+    "ransac_reprojection_threshold_px": 3,
+    "max_iterations": 5000,
+    "confidence": 0.999,
+    "refine_iterations": 10,
+    "minimum_correspondences_to_attempt": 3,
+    "minimum_final_inliers": 6,
+    "rng_seed": 20261125,
+    "rng_reset": "每对拟合前cv2.setRNGSeed(20261125 % (2**31-1))，各对相同；多线程不得共享未隔离的全局RNG。",
+    "degeneracy": "拟合前源坐标中心化矩阵rank<2失败；拟合后矩阵元素非有限或2×2线性部分rank<2失败；rank判定沿冻结NumPy实现，记录版本。",
+    "numerical_input": "公共对应保存float64；调用OpenCV估计时源/目标转float32。",
+    "GT_in_estimation": false,
+    "native_internal_geometry": "原生内部必要几何步骤可以保留并计时，公共末端估计不据此省略；完整原生系统另标路线。"
+  },
+  "metrics_core_sha256": "f8d39e34579a7b39f8cd9946813a4e81e9a18ecaa1e126255556ee2edf5c7b7d",
+  "stopping_rules": {
+    "immediate_pre_step": [
+      "OOM in forward/loss/backward/optimizer: stop; save failure context and last complete boundary; never continue from partial optimizer mutation",
+      "nonfinite loss, gradient, model/buffer/optimizer state: stop; no clipping/replacement/skipping",
+      "source/config/protocol/metadata mismatch: stop",
+      "full batch has coarse_rows=0 OR native_fine_targets+auxiliary_fine_targets=0: stop before step, even if matchability/prototype regularizer makes total loss nonzero",
+      "illegal shape, mask, sample identity or cross-sample index: stop"
+    ],
+    "per_epoch_before_next_epoch": [
+      "native_candidate_total=0 over all 1500 training pairs: stop",
+      "native_effective_fine_target_total=0 over all 1500 training pairs: stop"
+    ],
+    "individual_pair_policy": "A legal single empty candidate set or zero native fine target is logged, not automatically a failure; auxiliary supervision remains separate; no sample replacement.",
+    "coverage_definition": "Report per-pair and epoch counts/denominators for eligible coarse rows, native/aux windows, supported fine targets and spatial strata; zero-count gates above are the only minimum thresholds, no unapproved percentage.",
+    "if_group_stops": "Pause paired comparison; do not expand budget or compare unequal completed budgets as a clean ablation; retain both histories.",
+    "recovery": "Environment-only interruption may resume exactly from full cleared update boundary with model/optimizer/RNG/parent-cursor state; replay unfinished batch under same presentation token; do not use a diagnostic failure checkpoint for continuation.",
+    "fallbacks_allowed": false
+  },
+  "paired_comparison_contract": {
+    "only_structure_change": "context.mamba_layers",
+    "shared_non_scan_initial_state": true,
+    "identical_data_order_and_presentation_tokens": true,
+    "identical_preprocessing_augmentation_optimizer_schedule_budget": true,
+    "identical_candidate_rules_and_geometry_backend": true,
+    "checks": "per-epoch ordered sample_id/token digest equality, matching update/LR logs; no run-dependent RNG for data order",
+    "analysis": "per-variant best selected independently by development strict SR@5px; a single paired seed is descriptive, not a multi-seed accuracy claim"
+  },
+  "confirmed_choices": {
+    "objective": null,
+    "initialization": null,
+    "seed": null,
+    "optimizer": null,
+    "learning_rate": null,
+    "epochs": null,
+    "total_updates": null,
+    "checkpoint_policy": null
+  },
+  "proposal": {
+    "status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+    "objective": "paired scan-on/off comparison",
+    "initialization": {
+      "source": "fresh CPU PyTorch random construction",
+      "seed": 2026,
+      "pretrained_or_trained_checkpoint": null,
+      "shared_state": "construct scan-on original state; strict-load every non-mamba key into scan-off; verify tied parameters and common initial state SHA256; save separate original step0",
+      "load_scope": "no external weights; all trainable from start"
+    },
+    "epochs_per_variant": 30,
+    "updates_per_epoch": 375,
+    "total_updates_per_variant": 11250,
+    "warmup_updates": 375,
+    "optimizer": {
+      "name": "AdamW",
+      "lr_peak": 0.0001,
+      "lr_min": 1e-06,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0001,
+      "groups": "all unique trainable parameters, including bias/norm"
+    },
+    "learning_rate": {
+      "u_range": "0..11249",
+      "warmup": "1e-6+(1e-4-1e-6)*u/(375-1) for u<375",
+      "cosine": "1e-6+0.5*(1e-4-1e-6)*(1+cos(pi*(u-375)/(11250-1-375))) for u>=375",
+      "apply": "before optimizer.step, no stacked scheduler"
+    },
+    "checkpoints": [
+      "original_step0",
+      "every_completed_update_recovery_overwrite_own_run_only",
+      "every_epoch_full_state",
+      "best",
+      "last"
+    ],
+    "no_early_stop_for_performance": true,
+    "no_extra_epochs": true,
+    "clipping": false,
+    "EMA": false
+  },
+  "launch_blockers": [
+    "human choice of experiment objective",
+    "explicit initialization and budget choice; old recipe not inherited",
+    "future launcher must support proto auxiliary full loss, teacher-off config and new run identity; old foundation_train30 runner is v0-specific",
+    "before any later training authorization: bind future execution commit, fully expanded actual config, original step0 hash, resource/storage preflight and all run identity hashes"
+  ],
+  "sealed_test_override": "User seal overrides historical module_v3 automatic-test wording; original protocol file remains unchanged",
+  "counts": {
+    "real_image_reads": 0,
+    "teacher_inference": 0,
+    "model_instantiations": 0,
+    "optimizer_steps": 0,
+    "network_changes": 0
+  }
+}

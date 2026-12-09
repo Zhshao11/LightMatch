@@ -1,0 +1,74 @@
+{
+  "status": "PASS_METADATA_ONLY",
+  "roles": {
+    "module_train": {
+      "count": 1500,
+      "canonical_sha256": "18681f0279f6f7d5135b44cb5632e59f2edb85df1f826bda0f648364d773c11e",
+      "parents": 372,
+      "within_role_duplicate_content": {
+        "optical_sha256": 0,
+        "sar_sha256": 0
+      }
+    },
+    "module_val": {
+      "count": 176,
+      "canonical_sha256": "687206b98e930bf76c364c2b7fba084a393dc418f03404caa7f936cc5de227ba",
+      "parents": 44,
+      "within_role_duplicate_content": {
+        "optical_sha256": 0,
+        "sar_sha256": 0
+      }
+    },
+    "module_test": {
+      "count": 316,
+      "canonical_sha256": "8287a8af72929bbee86782a75c9e846e165a3054ebfbca709c13de2a150990a1",
+      "parents": 78,
+      "within_role_duplicate_content": {
+        "optical_sha256": 0,
+        "sar_sha256": 0
+      }
+    }
+  },
+  "cross_role_checks": [
+    {
+      "role_a": "module_train",
+      "role_b": "module_val",
+      "shared_pair_ids": 0,
+      "shared_parents": 0,
+      "shared_optical_content_hashes": 0,
+      "shared_sar_content_hashes": 0
+    },
+    {
+      "role_a": "module_train",
+      "role_b": "module_test",
+      "shared_pair_ids": 0,
+      "shared_parents": 0,
+      "shared_optical_content_hashes": 0,
+      "shared_sar_content_hashes": 0
+    },
+    {
+      "role_a": "module_val",
+      "role_b": "module_test",
+      "shared_pair_ids": 0,
+      "shared_parents": 0,
+      "shared_optical_content_hashes": 0,
+      "shared_sar_content_hashes": 0
+    }
+  ],
+  "data_identity": "cece5ef14a72fe3dbd1ad14ffcec96c6347ce75cc57f2955157586632b9e06eb",
+  "file_sha256": {
+    "protocols/SOURCES.json": "24b9748203d9b89878b52b964ecc35d269a1acfb5055ef0b8a3f815398d76a87",
+    "protocols/eight_metrics_zh.md": "d0520bfe4cefb4e0308fcc09fe8e7f0ee2c24978cbee90771665c57a3d93aa89",
+    "protocols/eloftr_source_audit.json": "86e72da701c0d6c70a99692af20d8df6d7d39580c96b502175b577830b84b2ef",
+    "protocols/extracted_fields.json": "1bf5bc0e6fcef17c97ac7050dbb5217e4042255e15f67f3ed1b2b66d3e3ec1cf",
+    "protocols/module_v3.json": "dca2457eb0fc0324eb6fc729dd6eb3286a59cf51523cc6c874c9dcd05131a259",
+    "protocols/subsets/evaluation_instances.json": "e3c5236773bd00295e3bddbe70d5ec71dbd853859f688bfeea5a6296557a791b",
+    "protocols/subsets/freeze.json": "ffdf961886b06ba422396b83d08ed4379a489e8b4439173a12124758f8214a7f",
+    "protocols/subsets/groups.json": "eede721cb2846ee9ac06f51573ecd5ba4e3314f6d2e33a5797b103cefd566407",
+    "protocols/subsets/membership.json": "14c5ce1fd51af383f3fdd6f98959306d8e28556b580408108e3dce19d186a73a",
+    "protocols/subsets/subset_plan.json": "bf4e348286402c65069c89b878c81aec7e9d6342304b2013589cbf12c2ac8b16"
+  },
+  "scene_independence": "UNKNOWN beyond detectable distributed512 parent groups; not claimed",
+  "image_reads": 0,
+  "image_hashes_source": "frozen metadata; image file contents not opened this round"
+}
