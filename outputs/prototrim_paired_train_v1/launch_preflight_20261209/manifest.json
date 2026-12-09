@@ -1,0 +1,22 @@
+{
+  "schema": "prototrim_launch_preflight_delivery.v1",
+  "status": "BLOCKED_GPU_BUSY",
+  "training_started": false,
+  "files": [
+    {
+      "path": "REPORT.md",
+      "bytes": 2834,
+      "sha256": "f7c370379932e9cf6cc490707c0b5c70fc1436bad6ea1090b9ceb92153acb7d9"
+    },
+    {
+      "path": "authorization.json",
+      "bytes": 1078,
+      "sha256": "95b9ddad7068ee531c1bff6895f3110b2fb39944c4aa406daf13e541c178b57e"
+    },
+    {
+      "path": "preflight.json",
+      "bytes": 10541,
+      "sha256": "2df9567d1a0c0ad87e66298b0e66768d63052f33fb316d454ade5a27851947c5"
+    }
+  ]
+}

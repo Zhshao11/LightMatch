@@ -1,0 +1,22 @@
+{
+  "schema": "prototrim.paired_training_authorization.v1",
+  "authorization_source": "direct human message: 启动训练",
+  "authorization_recorded": true,
+  "training_authorized": true,
+  "scope": "execute the frozen paired A(scan-on)/B(scan-off) training protocol; no recipe changes and no test316 access",
+  "frozen_protocol_commit": "bd2e5449f9937bf3da0dc23b19b8d9b0a4973525",
+  "frozen_protocol_file_sha256": "04d99191587589232c31cf284150f4550cc6bf4d6a69484852a0608cd7489145",
+  "frozen_protocol_lock_sha256": "007b64e62f33787c604f27cd2d8055b92a217527b7ae6f05bcff137ec23f7aa4",
+  "seed": 2026,
+  "epochs_per_group": 30,
+  "updates_per_group": 11250,
+  "total_updates": 22500,
+  "training_started": false,
+  "status": "BLOCKED_GPU_BUSY",
+  "actual_training_execution_commit": null,
+  "original_step0_created": false,
+  "resource_policy": "Do not occupy GPUs with other compute jobs or alter their processes; stopped at resource preflight.",
+  "training_launch_authorization_persists": true,
+  "no_automatic_monitor_or_queued_job_created": true,
+  "test316_sealed": true
+}
