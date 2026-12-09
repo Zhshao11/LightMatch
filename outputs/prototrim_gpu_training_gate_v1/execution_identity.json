@@ -1,0 +1,55 @@
+{
+  "baseline_delivery_commit": "4b685c25f768515b9971cc327141899c161aa9c6",
+  "execution_commit": "56467aec431b545731185614b6e70b30b1f56e6e",
+  "initial_failed_attempt_commit": "76f24ec",
+  "model_loss_config_changed": false,
+  "shared_initial_state_sha256": "9f8b85fb458624a79020985a4ecda1506484f80a02f7e6e80041eeb3b8151049",
+  "initial_state_sha256_by_scan": {
+    "1": "0994f278ec50c15d098a22dd98eefcef3f503c888327225b9187476997b51743",
+    "0": "9f8b85fb458624a79020985a4ecda1506484f80a02f7e6e80041eeb3b8151049"
+  },
+  "synthetic_post_update_checkpoints": [
+    {
+      "case": "all_invalid_scan_0",
+      "sha256": "5ec854ebb0fd48067484aa607dbf9fa333f7a15c0c0309ffd381b45cf321ff2a",
+      "state_sha256": "fcd3f53120cdba1030ca83efaa5eecd109a749669b91a067f4eff547db1c7131",
+      "server_path": "/mnt/sda/zhushihao/LightMatch/.local/prototrim_gpu_training_gate_v1/run_20261209_v2/all_invalid_scan_0/isolated_state.pt"
+    },
+    {
+      "case": "all_invalid_scan_1",
+      "sha256": "e3e5369e7594b006adbb7adb10ef072b9cf31e1dc2598c5995bc883941ab771b",
+      "state_sha256": "3b6e8e62f768063b68cdb880b4a7a5c11c080d2fac0117ee74463bf19cd1a32c",
+      "server_path": "/mnt/sda/zhushihao/LightMatch/.local/prototrim_gpu_training_gate_v1/run_20261209_v2/all_invalid_scan_1/isolated_state.pt"
+    },
+    {
+      "case": "partial_support_scan_0",
+      "sha256": "3e2fe0053bd20787aaf2e4a882a2dde3f9b1a80db452b15ce0c05be12abb5a2b",
+      "state_sha256": "e3306cda7a897c4d91471e348b40327a7696293402cb91d644710f0316e98a59",
+      "server_path": "/mnt/sda/zhushihao/LightMatch/.local/prototrim_gpu_training_gate_v1/run_20261209_v2/partial_support_scan_0/isolated_state.pt"
+    },
+    {
+      "case": "partial_support_scan_1",
+      "sha256": "afecd52cf33c16494202025e70d49ca1602dd71fc80b7e715799f597210b51ec",
+      "state_sha256": "286840d1d59906289fedcd87ee09e974094bb6fbe3ccd038bf04cfb835a4af8f",
+      "server_path": "/mnt/sda/zhushihao/LightMatch/.local/prototrim_gpu_training_gate_v1/run_20261209_v2/partial_support_scan_1/isolated_state.pt"
+    },
+    {
+      "case": "valid_scan_0",
+      "sha256": "bd6e337d085663ba4805e1362c697faadc89cf709b23b0db322c25c95779c82a",
+      "state_sha256": "0c4ba624a959bdfe3a5acebfd10d22dafe00cdd0ba0aed28fef627369f3a52d0",
+      "server_path": "/mnt/sda/zhushihao/LightMatch/.local/prototrim_gpu_training_gate_v1/run_20261209_v2/valid_scan_0/isolated_state.pt"
+    },
+    {
+      "case": "valid_scan_1",
+      "sha256": "8714569ca488f81077bc0e32944b770ddc972c237f38801924bc353bd11c82a3",
+      "state_sha256": "d7bc17f81ed0bd9a6bafaa9533dab6b5ac1d8a16519e4bb0cb850ee42ce1401a",
+      "server_path": "/mnt/sda/zhushihao/LightMatch/.local/prototrim_gpu_training_gate_v1/run_20261209_v2/valid_scan_1/isolated_state.pt"
+    }
+  ],
+  "delivery_commit_resolution": "git log -1 --format=%H -- outputs/prototrim_gpu_training_gate_v1; exact full commit supplied in final reply",
+  "total_synthetic_optimizer_steps": 6,
+  "failed_attempt_optimizer_steps": 0,
+  "real_parameter_updates": 0,
+  "readiness": "GPU_SYNTHETIC_GATE_PASS_REQUIRES_SEPARATE_REAL_TRAINING_PLAN",
+  "test316_sealed": true
+}

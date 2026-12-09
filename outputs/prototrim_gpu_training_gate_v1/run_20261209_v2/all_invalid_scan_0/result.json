@@ -1,0 +1,280 @@
+{
+  "status": "PASS",
+  "fixture": "all_invalid",
+  "scan": 0,
+  "size": 256,
+  "actual_batch": 4,
+  "seed": 20261204,
+  "initial_state_sha256": "9f8b85fb458624a79020985a4ecda1506484f80a02f7e6e80041eeb3b8151049",
+  "common_initial_state_sha256": "9f8b85fb458624a79020985a4ecda1506484f80a02f7e6e80041eeb3b8151049",
+  "fixture_sha256": "465aff23ef3ceadcc61b9e135af0bb344fc6dc83211ce5e118d82702d660e8a8",
+  "config_sha256": "a79417b5a3fd5ba1222147ce37f685944164ef12a466f7366a83e24d930cf552",
+  "execution_commit": "56467aec431b545731185614b6e70b30b1f56e6e",
+  "environment": {
+    "python": "3.10.20 (main, Mar 11 2026, 17:46:40) [GCC 14.3.0]",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "cudnn": 91900,
+    "device": "NVIDIA GeForce RTX 5090",
+    "gpu_uuid": "GPU-f9bb936e-507e-1808-bdc2-b522996093cc",
+    "tf32_matmul": false,
+    "tf32_cudnn": false,
+    "AMP": false,
+    "deterministic_algorithms": true,
+    "cublas_workspace_config": ":4096:8"
+  },
+  "precision_dtypes": [
+    "torch.float32"
+  ],
+  "backbone_calls": [
+    {
+      "shape": [
+        4,
+        1,
+        256,
+        256
+      ],
+      "modality": "optical"
+    },
+    {
+      "shape": [
+        4,
+        1,
+        256,
+        256
+      ],
+      "modality": "sar"
+    }
+  ],
+  "parameter_count": 127764,
+  "loss": 3.2371849591627687e-16,
+  "loss_reconstruction": 3.237185012102328e-16,
+  "coarse_rows": 0,
+  "native_fine_targets": 0,
+  "auxiliary_fine_targets": 0,
+  "native_candidates": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "supervision_counts_per_pair": [
+    {
+      "coarse": 0,
+      "native": 0,
+      "auxiliary": 0
+    },
+    {
+      "coarse": 0,
+      "native": 0,
+      "auxiliary": 0
+    },
+    {
+      "coarse": 0,
+      "native": 0,
+      "auxiliary": 0
+    },
+    {
+      "coarse": 0,
+      "native": 0,
+      "auxiliary": 0
+    }
+  ],
+  "path_gradients_and_updates": {
+    "backbone.optical.0.": {
+      "parameter_tensors": 6,
+      "gradient_tensors": 6,
+      "nonzero_gradient_tensors": 0,
+      "changed_tensors": 4,
+      "gradient_l1": 0.0,
+      "update_l1": 0.00028351166110951453,
+      "required_nonzero": false
+    },
+    "backbone.sar.0.": {
+      "parameter_tensors": 12,
+      "gradient_tensors": 12,
+      "nonzero_gradient_tensors": 0,
+      "changed_tensors": 8,
+      "gradient_l1": 0.0,
+      "update_l1": 0.0005554490489885211,
+      "required_nonzero": false
+    },
+    "backbone.optical.1.": {
+      "parameter_tensors": 6,
+      "gradient_tensors": 6,
+      "nonzero_gradient_tensors": 0,
+      "changed_tensors": 4,
+      "gradient_l1": 0.0,
+      "update_l1": 0.0016881487099453807,
+      "required_nonzero": false
+    },
+    "backbone.sar.1.": {
+      "parameter_tensors": 4,
+      "gradient_tensors": 4,
+      "nonzero_gradient_tensors": 0,
+      "changed_tensors": 2,
+      "gradient_l1": 0.0,
+      "update_l1": 0.000286102294921875,
+      "required_nonzero": false
+    },
+    "backbone.optical.2.": {
+      "parameter_tensors": 6,
+      "gradient_tensors": 6,
+      "nonzero_gradient_tensors": 0,
+      "changed_tensors": 4,
+      "gradient_l1": 0.0,
+      "update_l1": 0.00453180237673223,
+      "required_nonzero": false
+    },
+    "backbone.sar.2.": {
+      "parameter_tensors": 4,
+      "gradient_tensors": 4,
+      "nonzero_gradient_tensors": 0,
+      "changed_tensors": 2,
+      "gradient_l1": 0.0,
+      "update_l1": 0.00057220458984375,
+      "required_nonzero": false
+    },
+    "context.in_proj.": {
+      "parameter_tensors": 4,
+      "gradient_tensors": 4,
+      "nonzero_gradient_tensors": 0,
+      "changed_tensors": 3,
+      "gradient_l1": 0.0,
+      "update_l1": 0.0011376996408216655,
+      "required_nonzero": false
+    },
+    "context.compressor.predictor.": {
+      "parameter_tensors": 4,
+      "gradient_tensors": 4,
+      "nonzero_gradient_tensors": 0,
+      "changed_tensors": 4,
+      "gradient_l1": 0.0,
+      "update_l1": 0.00040464740595780313,
+      "required_nonzero": false
+    },
+    "context.router.prototypes": {
+      "parameter_tensors": 1,
+      "gradient_tensors": 1,
+      "nonzero_gradient_tensors": 1,
+      "changed_tensors": 1,
+      "gradient_l1": 1.6535334879108632e-08,
+      "update_l1": 0.0006433996604755521,
+      "required_nonzero": false
+    },
+    "context.router.blocks.0.": {
+      "parameter_tensors": 34,
+      "gradient_tensors": 34,
+      "nonzero_gradient_tensors": 0,
+      "changed_tensors": 31,
+      "gradient_l1": 0.0,
+      "update_l1": 0.004880514752585441,
+      "required_nonzero": false
+    },
+    "context.router.blocks.1.": {
+      "parameter_tensors": 34,
+      "gradient_tensors": 34,
+      "nonzero_gradient_tensors": 0,
+      "changed_tensors": 31,
+      "gradient_l1": 0.0,
+      "update_l1": 0.004858291176788043,
+      "required_nonzero": false
+    },
+    "coarse.project.": {
+      "parameter_tensors": 2,
+      "gradient_tensors": 2,
+      "nonzero_gradient_tensors": 0,
+      "changed_tensors": 2,
+      "gradient_l1": 0.0,
+      "update_l1": 0.00037997483741492033,
+      "required_nonzero": false
+    },
+    "coarse.dustbin": {
+      "parameter_tensors": 1,
+      "gradient_tensors": 1,
+      "nonzero_gradient_tensors": 0,
+      "changed_tensors": 0,
+      "gradient_l1": 0.0,
+      "update_l1": 0.0,
+      "required_nonzero": false
+    },
+    "fine.enhance.": {
+      "parameter_tensors": 4,
+      "gradient_tensors": 0,
+      "nonzero_gradient_tensors": 0,
+      "changed_tensors": 0,
+      "gradient_l1": 0.0,
+      "update_l1": 0.0,
+      "required_nonzero": false
+    }
+  },
+  "all_gradients_parameters_buffers_optimizer_finite": true,
+  "gradient_present_tensors": 118,
+  "gradient_nonzero_tensors": 1,
+  "changed_parameter_tensors": 96,
+  "optimizer_state_parameters": 118,
+  "optimizer_state_lazy_allocated": true,
+  "memory": {
+    "before_allocation": {
+      "allocated_MiB": 0.0,
+      "reserved_MiB": 0.0,
+      "peak_allocated_MiB": 0.0,
+      "peak_reserved_MiB": 0.0
+    },
+    "model_inputs_optimizer_no_moments": {
+      "allocated_MiB": 3.53857421875,
+      "reserved_MiB": 4.0,
+      "peak_allocated_MiB": 3.53857421875,
+      "peak_reserved_MiB": 4.0
+    },
+    "after_forward": {
+      "allocated_MiB": 152.931640625,
+      "reserved_MiB": 178.0,
+      "peak_allocated_MiB": 153.71142578125,
+      "peak_reserved_MiB": 178.0
+    },
+    "after_full_training_loss": {
+      "allocated_MiB": 160.02978515625,
+      "reserved_MiB": 186.0,
+      "peak_allocated_MiB": 161.208984375,
+      "peak_reserved_MiB": 186.0
+    },
+    "after_backward": {
+      "allocated_MiB": 94.0048828125,
+      "reserved_MiB": 218.0,
+      "peak_allocated_MiB": 192.4248046875,
+      "peak_reserved_MiB": 218.0
+    },
+    "after_optimizer_step": {
+      "allocated_MiB": 94.912109375,
+      "reserved_MiB": 218.0,
+      "peak_allocated_MiB": 192.4248046875,
+      "peak_reserved_MiB": 218.0
+    },
+    "after_finiteness_audit": {
+      "allocated_MiB": 94.912109375,
+      "reserved_MiB": 218.0,
+      "peak_allocated_MiB": 192.4248046875,
+      "peak_reserved_MiB": 218.0
+    }
+  },
+  "memory_unit": "MiB",
+  "elapsed_full_case_seconds": 1.854570699040778,
+  "elapsed_is_not_a_benchmark": true,
+  "counts": {
+    "real_image_read_attempts": 0,
+    "teacher_calls": 0,
+    "optimizer_steps": 1
+  },
+  "real_training_updates": 0,
+  "dataset_loader_imported": false,
+  "teacher_explicitly_disabled": true,
+  "unfused": true,
+  "router_layers": 2,
+  "final_state_sha256": "fcd3f53120cdba1030ca83efaa5eecd109a749669b91a067f4eff547db1c7131",
+  "checkpoint_file_sha256": "5ec854ebb0fd48067484aa607dbf9fa333f7a15c0c0309ffd381b45cf321ff2a",
+  "checkpoint_storage": "/mnt/sda/zhushihao/LightMatch/.local/prototrim_gpu_training_gate_v1/run_20261209_v2/all_invalid_scan_0/isolated_state.pt",
+  "persisted_state": "post-update synthetic model and AdamW",
+  "initial_state_storage": "reproducible CPU seeded construction; full state hash, no pretrained load",
+  "all_invalid_note": "No geometric/fine/matchability supervision; prototype orthogonality may remain nonzero. Zero-grad tensors may change through AdamW weight decay."
+}

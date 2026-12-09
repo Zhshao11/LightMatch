@@ -1,0 +1,1422 @@
+{
+  "backbone.optical.0.rbr_dense.conv.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 216,
+    "l1": 3.6659140586853027,
+    "l2": 0.32380321621894836,
+    "changed_elements": 216,
+    "update_l1": 0.06479746848344803,
+    "update_max_abs": 0.00030097365379333496
+  },
+  "backbone.optical.0.rbr_dense.bn.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 24,
+    "l1": 0.2641892731189728,
+    "l2": 0.0689515620470047,
+    "changed_elements": 24,
+    "update_l1": 0.007188558578491211,
+    "update_max_abs": 0.00030297040939331055
+  },
+  "backbone.optical.0.rbr_dense.bn.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 24,
+    "l1": 0.18219465017318726,
+    "l2": 0.04597371444106102,
+    "changed_elements": 24,
+    "update_l1": 0.0071999793872237206,
+    "update_max_abs": 0.0002999998687300831
+  },
+  "backbone.optical.0.rbr_1x1.conv.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 24,
+    "l1": 0.02428843080997467,
+    "l2": 0.01846104860305786,
+    "changed_elements": 24,
+    "update_l1": 0.007139604538679123,
+    "update_max_abs": 0.00030165910720825195
+  },
+  "backbone.optical.0.rbr_1x1.bn.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 24,
+    "l1": 0.27376672625541687,
+    "l2": 0.06581543385982513,
+    "changed_elements": 24,
+    "update_l1": 0.007188558578491211,
+    "update_max_abs": 0.00030297040939331055
+  },
+  "backbone.optical.0.rbr_1x1.bn.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 24,
+    "l1": 0.18219465017318726,
+    "l2": 0.04597371444106102,
+    "changed_elements": 24,
+    "update_l1": 0.0071999793872237206,
+    "update_max_abs": 0.0002999998687300831
+  },
+  "backbone.optical.1.rbr_dense.conv.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 10368,
+    "l1": 143.37448120117188,
+    "l2": 1.7954466342926025,
+    "changed_elements": 10368,
+    "update_l1": 3.1103899478912354,
+    "update_max_abs": 0.0003001987934112549
+  },
+  "backbone.optical.1.rbr_dense.bn.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 48,
+    "l1": 0.23175311088562012,
+    "l2": 0.04153844341635704,
+    "changed_elements": 48,
+    "update_l1": 0.014395058155059814,
+    "update_max_abs": 0.00030297040939331055
+  },
+  "backbone.optical.1.rbr_dense.bn.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 48,
+    "l1": 0.17038902640342712,
+    "l2": 0.03128152713179588,
+    "changed_elements": 48,
+    "update_l1": 0.014399881474673748,
+    "update_max_abs": 0.0002999996650032699
+  },
+  "backbone.optical.1.rbr_1x1.conv.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 1152,
+    "l1": 17.721351623535156,
+    "l2": 0.6674454808235168,
+    "changed_elements": 1152,
+    "update_l1": 0.34560054540634155,
+    "update_max_abs": 0.0003006160259246826
+  },
+  "backbone.optical.1.rbr_1x1.bn.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 48,
+    "l1": 0.19887791574001312,
+    "l2": 0.03555258736014366,
+    "changed_elements": 48,
+    "update_l1": 0.014406859874725342,
+    "update_max_abs": 0.00030297040939331055
+  },
+  "backbone.optical.1.rbr_1x1.bn.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 48,
+    "l1": 0.17038902640342712,
+    "l2": 0.03128152713179588,
+    "changed_elements": 48,
+    "update_l1": 0.014399881474673748,
+    "update_max_abs": 0.0002999996650032699
+  },
+  "backbone.optical.2.rbr_dense.conv.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 41472,
+    "l1": 312.6053466796875,
+    "l2": 1.9845889806747437,
+    "changed_elements": 41472,
+    "update_l1": 12.441451072692871,
+    "update_max_abs": 0.00030014291405677795
+  },
+  "backbone.optical.2.rbr_dense.bn.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 96,
+    "l1": 0.40300828218460083,
+    "l2": 0.05354653298854828,
+    "changed_elements": 96,
+    "update_l1": 0.02877187728881836,
+    "update_max_abs": 0.00030297040939331055
+  },
+  "backbone.optical.2.rbr_dense.bn.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 96,
+    "l1": 0.4605709910392761,
+    "l2": 0.05661460757255554,
+    "changed_elements": 96,
+    "update_l1": 0.028799792751669884,
+    "update_max_abs": 0.0002999997523147613
+  },
+  "backbone.optical.2.rbr_1x1.conv.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 4608,
+    "l1": 40.27733612060547,
+    "l2": 0.7770971655845642,
+    "changed_elements": 4608,
+    "update_l1": 1.3823925256729126,
+    "update_max_abs": 0.00030043721199035645
+  },
+  "backbone.optical.2.rbr_1x1.bn.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 96,
+    "l1": 0.397431343793869,
+    "l2": 0.053095173090696335,
+    "changed_elements": 96,
+    "update_l1": 0.028789520263671875,
+    "update_max_abs": 0.00030297040939331055
+  },
+  "backbone.optical.2.rbr_1x1.bn.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 96,
+    "l1": 0.4605709910392761,
+    "l2": 0.05661460757255554,
+    "changed_elements": 96,
+    "update_l1": 0.028799792751669884,
+    "update_max_abs": 0.0002999997523147613
+  },
+  "backbone.sar.0.rbr_dense.0.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 216,
+    "l1": 2.6967086791992188,
+    "l2": 0.24285031855106354,
+    "changed_elements": 216,
+    "update_l1": 0.06479839980602264,
+    "update_max_abs": 0.00030097365379333496
+  },
+  "backbone.sar.0.rbr_dense.1.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 24,
+    "l1": 0.18296578526496887,
+    "l2": 0.05009269714355469,
+    "changed_elements": 24,
+    "update_l1": 0.007212281227111816,
+    "update_max_abs": 0.00030297040939331055
+  },
+  "backbone.sar.0.rbr_dense.1.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 24,
+    "l1": 0.15082310140132904,
+    "l2": 0.03735201805830002,
+    "changed_elements": 24,
+    "update_l1": 0.007199975661933422,
+    "update_max_abs": 0.00029999983962625265
+  },
+  "backbone.sar.0.rbr_horiz.0.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 72,
+    "l1": 1.190129280090332,
+    "l2": 0.24014198780059814,
+    "changed_elements": 72,
+    "update_l1": 0.021597329527139664,
+    "update_max_abs": 0.00030171871185302734
+  },
+  "backbone.sar.0.rbr_horiz.1.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 24,
+    "l1": 0.16519372165203094,
+    "l2": 0.044630266726017,
+    "changed_elements": 24,
+    "update_l1": 0.007224082946777344,
+    "update_max_abs": 0.00030297040939331055
+  },
+  "backbone.sar.0.rbr_horiz.1.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 24,
+    "l1": 0.15082310140132904,
+    "l2": 0.03735201805830002,
+    "changed_elements": 24,
+    "update_l1": 0.007199975661933422,
+    "update_max_abs": 0.00029999983962625265
+  },
+  "backbone.sar.0.rbr_vert.0.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 72,
+    "l1": 0.799127995967865,
+    "l2": 0.1386379897594452,
+    "changed_elements": 72,
+    "update_l1": 0.02159048244357109,
+    "update_max_abs": 0.00030153989791870117
+  },
+  "backbone.sar.0.rbr_vert.1.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 24,
+    "l1": 0.1800180971622467,
+    "l2": 0.04622362554073334,
+    "changed_elements": 24,
+    "update_l1": 0.00718843936920166,
+    "update_max_abs": 0.00030297040939331055
+  },
+  "backbone.sar.0.rbr_vert.1.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 24,
+    "l1": 0.15082310140132904,
+    "l2": 0.03735201805830002,
+    "changed_elements": 24,
+    "update_l1": 0.007199975661933422,
+    "update_max_abs": 0.00029999983962625265
+  },
+  "backbone.sar.0.rbr_1x1.0.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 24,
+    "l1": 0.0025058111641556025,
+    "l2": 0.0019301542779430747,
+    "changed_elements": 24,
+    "update_l1": 0.007074063643813133,
+    "update_max_abs": 0.000301361083984375
+  },
+  "backbone.sar.0.rbr_1x1.1.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 24,
+    "l1": 0.17145197093486786,
+    "l2": 0.05005628615617752,
+    "changed_elements": 24,
+    "update_l1": 0.007170736789703369,
+    "update_max_abs": 0.00030297040939331055
+  },
+  "backbone.sar.0.rbr_1x1.1.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 24,
+    "l1": 0.15082310140132904,
+    "l2": 0.03735201805830002,
+    "changed_elements": 24,
+    "update_l1": 0.007199975661933422,
+    "update_max_abs": 0.00029999983962625265
+  },
+  "backbone.sar.1.rbr_dense.bn.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 48,
+    "l1": 0.19943362474441528,
+    "l2": 0.035493865609169006,
+    "changed_elements": 48,
+    "update_l1": 0.014406859874725342,
+    "update_max_abs": 0.00030297040939331055
+  },
+  "backbone.sar.1.rbr_dense.bn.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 48,
+    "l1": 0.17287832498550415,
+    "l2": 0.03262995928525925,
+    "changed_elements": 48,
+    "update_l1": 0.014399513602256775,
+    "update_max_abs": 0.0002999997523147613
+  },
+  "backbone.sar.1.rbr_1x1.bn.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 48,
+    "l1": 0.2073141634464264,
+    "l2": 0.038327135145664215,
+    "changed_elements": 48,
+    "update_l1": 0.014412760734558105,
+    "update_max_abs": 0.00030297040939331055
+  },
+  "backbone.sar.1.rbr_1x1.bn.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 48,
+    "l1": 0.17287832498550415,
+    "l2": 0.03262995928525925,
+    "changed_elements": 48,
+    "update_l1": 0.014399513602256775,
+    "update_max_abs": 0.0002999997523147613
+  },
+  "backbone.sar.2.rbr_dense.bn.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 96,
+    "l1": 0.38610151410102844,
+    "l2": 0.047664888203144073,
+    "changed_elements": 96,
+    "update_l1": 0.02874845266342163,
+    "update_max_abs": 0.00030297040939331055
+  },
+  "backbone.sar.2.rbr_dense.bn.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 96,
+    "l1": 0.4744277894496918,
+    "l2": 0.059193216264247894,
+    "changed_elements": 96,
+    "update_l1": 0.028795095160603523,
+    "update_max_abs": 0.0002999997523147613
+  },
+  "backbone.sar.2.rbr_1x1.bn.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 96,
+    "l1": 0.36893612146377563,
+    "l2": 0.04631403088569641,
+    "changed_elements": 96,
+    "update_l1": 0.02884763479232788,
+    "update_max_abs": 0.00030297040939331055
+  },
+  "backbone.sar.2.rbr_1x1.bn.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 96,
+    "l1": 0.4744277894496918,
+    "l2": 0.059193216264247894,
+    "changed_elements": 96,
+    "update_l1": 0.028795095160603523,
+    "update_max_abs": 0.0002999997523147613
+  },
+  "context.in_proj.0.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 6144,
+    "l1": 140.80296325683594,
+    "l2": 2.6075832843780518,
+    "changed_elements": 6144,
+    "update_l1": 1.8431713581085205,
+    "update_max_abs": 0.0003003031015396118
+  },
+  "context.in_proj.0.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 64,
+    "l1": 2.047422409057617,
+    "l2": 0.3675455152988434,
+    "changed_elements": 64,
+    "update_l1": 0.019199524074792862,
+    "update_max_abs": 0.0003002956509590149
+  },
+  "context.in_proj.1.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 64,
+    "l1": 1.2060887813568115,
+    "l2": 0.22989089787006378,
+    "changed_elements": 64,
+    "update_l1": 0.019230663776397705,
+    "update_max_abs": 0.00030297040939331055
+  },
+  "context.in_proj.1.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 64,
+    "l1": 1.1923365592956543,
+    "l2": 0.22476989030838013,
+    "changed_elements": 64,
+    "update_l1": 0.01919994130730629,
+    "update_max_abs": 0.0002999999560415745
+  },
+  "context.mamba.0.norm.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 64,
+    "l1": 0.06448692083358765,
+    "l2": 0.011088423430919647,
+    "changed_elements": 64,
+    "update_l1": 0.01925879716873169,
+    "update_max_abs": 0.00030297040939331055
+  },
+  "context.mamba.0.norm.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 64,
+    "l1": 0.10158869624137878,
+    "l2": 0.01609090156853199,
+    "changed_elements": 64,
+    "update_l1": 0.01919887773692608,
+    "update_max_abs": 0.00029999949038028717
+  },
+  "context.mamba.0.in_proj.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 4096,
+    "l1": 4.737208366394043,
+    "l2": 0.15342508256435394,
+    "changed_elements": 4096,
+    "update_l1": 1.2025684118270874,
+    "update_max_abs": 0.00030037015676498413
+  },
+  "context.mamba.0.in_proj.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 64,
+    "l1": 0.1258096843957901,
+    "l2": 0.029598670080304146,
+    "changed_elements": 64,
+    "update_l1": 0.018951596692204475,
+    "update_max_abs": 0.0003003627061843872
+  },
+  "context.mamba.0.local_branch.0.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 288,
+    "l1": 0.6423444151878357,
+    "l2": 0.052306246012449265,
+    "changed_elements": 288,
+    "update_l1": 0.08642124384641647,
+    "update_max_abs": 0.00030097365379333496
+  },
+  "context.mamba.0.local_branch.0.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.2827611565589905,
+    "l2": 0.060626715421676636,
+    "changed_elements": 32,
+    "update_l1": 0.009596061892807484,
+    "update_max_abs": 0.00030091404914855957
+  },
+  "context.mamba.0.row_scan.dwconv.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 96,
+    "l1": 0.0002572318771854043,
+    "l2": 4.672917566495016e-05,
+    "changed_elements": 96,
+    "update_l1": 0.028111085295677185,
+    "update_max_abs": 0.0003014802932739258
+  },
+  "context.mamba.0.row_scan.dwconv.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.0003001394507009536,
+    "l2": 7.525865657953545e-05,
+    "changed_elements": 32,
+    "update_l1": 0.009560935199260712,
+    "update_max_abs": 0.00030159950256347656
+  },
+  "context.mamba.0.row_scan.gate_proj.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 2048,
+    "l1": 0.0021829018369317055,
+    "l2": 0.00011040268873330206,
+    "changed_elements": 2048,
+    "update_l1": 0.4766503572463989,
+    "update_max_abs": 0.00030021369457244873
+  },
+  "context.mamba.0.row_scan.gate_proj.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 64,
+    "l1": 0.0004636329540517181,
+    "l2": 0.00010846593067981303,
+    "changed_elements": 64,
+    "update_l1": 0.017494894564151764,
+    "update_max_abs": 0.0003004223108291626
+  },
+  "context.mamba.0.row_scan.out_proj.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 1024,
+    "l1": 0.0025657406076788902,
+    "l2": 0.0002547367475926876,
+    "changed_elements": 1024,
+    "update_l1": 0.2911832332611084,
+    "update_max_abs": 0.00030037760734558105
+  },
+  "context.mamba.0.row_scan.out_proj.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.008726753294467926,
+    "l2": 0.0030444746371358633,
+    "changed_elements": 32,
+    "update_l1": 0.009591901674866676,
+    "update_max_abs": 0.000300481915473938
+  },
+  "context.mamba.0.col_scan.dwconv.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 96,
+    "l1": 0.0044079069048166275,
+    "l2": 0.0007609377498738468,
+    "changed_elements": 96,
+    "update_l1": 0.02872977778315544,
+    "update_max_abs": 0.00030159950256347656
+  },
+  "context.mamba.0.col_scan.dwconv.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.017372412607073784,
+    "l2": 0.004423936363309622,
+    "changed_elements": 32,
+    "update_l1": 0.009605745784938335,
+    "update_max_abs": 0.0003014504909515381
+  },
+  "context.mamba.0.col_scan.gate_proj.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 2048,
+    "l1": 0.13543735444545746,
+    "l2": 0.007317239884287119,
+    "changed_elements": 2048,
+    "update_l1": 0.5692780613899231,
+    "update_max_abs": 0.0003005117177963257
+  },
+  "context.mamba.0.col_scan.gate_proj.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 64,
+    "l1": 0.027175523340702057,
+    "l2": 0.00725932139903307,
+    "changed_elements": 64,
+    "update_l1": 0.01899397000670433,
+    "update_max_abs": 0.0003005117177963257
+  },
+  "context.mamba.0.col_scan.out_proj.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 1024,
+    "l1": 0.2113908976316452,
+    "l2": 0.010642064735293388,
+    "changed_elements": 1024,
+    "update_l1": 0.30667605996131897,
+    "update_max_abs": 0.0003005117177963257
+  },
+  "context.mamba.0.col_scan.out_proj.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.6612432599067688,
+    "l2": 0.14383937418460846,
+    "changed_elements": 32,
+    "update_l1": 0.009598774835467339,
+    "update_max_abs": 0.0003005117177963257
+  },
+  "context.mamba.0.out_proj.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 4096,
+    "l1": 14.71092700958252,
+    "l2": 0.3362407386302948,
+    "changed_elements": 4096,
+    "update_l1": 1.2287887334823608,
+    "update_max_abs": 0.00030037015676498413
+  },
+  "context.mamba.0.out_proj.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 64,
+    "l1": 2.1384804248809814,
+    "l2": 0.34454765915870667,
+    "changed_elements": 64,
+    "update_l1": 0.019197074696421623,
+    "update_max_abs": 0.0003003627061843872
+  },
+  "context.compressor.predictor.0.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 2080,
+    "l1": 2.9093782901763916,
+    "l2": 0.1016741544008255,
+    "changed_elements": 2080,
+    "update_l1": 0.6239153742790222,
+    "update_max_abs": 0.0003003627061843872
+  },
+  "context.compressor.predictor.0.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.0718827024102211,
+    "l2": 0.017013171687722206,
+    "changed_elements": 32,
+    "update_l1": 0.009597082622349262,
+    "update_max_abs": 0.0003003552556037903
+  },
+  "context.compressor.predictor.2.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.254489004611969,
+    "l2": 0.05750895291566849,
+    "changed_elements": 32,
+    "update_l1": 0.009600028395652771,
+    "update_max_abs": 0.0003005117177963257
+  },
+  "context.compressor.predictor.2.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 1,
+    "l1": 0.047313492745161057,
+    "l2": 0.047313492745161057,
+    "changed_elements": 1,
+    "update_l1": 0.00030025094747543335,
+    "update_max_abs": 0.00030025094747543335
+  },
+  "context.router.prototypes": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 1024,
+    "l1": 1.435843586921692,
+    "l2": 0.07946554571390152,
+    "changed_elements": 1024,
+    "update_l1": 0.3071577847003937,
+    "update_max_abs": 0.00030177831649780273
+  },
+  "context.router.blocks.0.tok_k.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 1024,
+    "l1": 0.08397125452756882,
+    "l2": 0.0042364271357655525,
+    "changed_elements": 1024,
+    "update_l1": 0.3066965937614441,
+    "update_max_abs": 0.0003005117177963257
+  },
+  "context.router.blocks.0.tok_k.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.006738720461726189,
+    "l2": 0.0014994943048804998,
+    "changed_elements": 32,
+    "update_l1": 0.009598311968147755,
+    "update_max_abs": 0.00030040740966796875
+  },
+  "context.router.blocks.0.tok_v.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 1024,
+    "l1": 1.5042803287506104,
+    "l2": 0.0911436676979065,
+    "changed_elements": 1024,
+    "update_l1": 0.30711954832077026,
+    "update_max_abs": 0.00030052661895751953
+  },
+  "context.router.blocks.0.tok_v.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.18100470304489136,
+    "l2": 0.04303526133298874,
+    "changed_elements": 32,
+    "update_l1": 0.009601054713129997,
+    "update_max_abs": 0.00030052661895751953
+  },
+  "context.router.blocks.0.proto_q.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 1024,
+    "l1": 0.09729684144258499,
+    "l2": 0.004187932703644037,
+    "changed_elements": 1024,
+    "update_l1": 0.30702465772628784,
+    "update_max_abs": 0.0003005117177963257
+  },
+  "context.router.blocks.0.proto_q.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.005409226752817631,
+    "l2": 0.0012007170589640737,
+    "changed_elements": 32,
+    "update_l1": 0.009597336873412132,
+    "update_max_abs": 0.0003004521131515503
+  },
+  "context.router.blocks.0.proto_cross.q.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 1024,
+    "l1": 0.0004063146188855171,
+    "l2": 2.425199272693135e-05,
+    "changed_elements": 1024,
+    "update_l1": 0.26425886154174805,
+    "update_max_abs": 0.0002998560667037964
+  },
+  "context.router.blocks.0.proto_cross.q.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 6.24810199951753e-05,
+    "l2": 1.7107373423641548e-05,
+    "changed_elements": 32,
+    "update_l1": 0.009189199656248093,
+    "update_max_abs": 0.0003000795841217041
+  },
+  "context.router.blocks.0.proto_cross.k.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 1024,
+    "l1": 0.0007301149307750165,
+    "l2": 3.679123256006278e-05,
+    "changed_elements": 1024,
+    "update_l1": 0.28372007608413696,
+    "update_max_abs": 0.00029969215393066406
+  },
+  "context.router.blocks.0.proto_cross.k.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 31,
+    "l1": 1.4638956713497464e-11,
+    "l2": 3.876400936353441e-12,
+    "changed_elements": 32,
+    "update_l1": 9.04873013496399e-06,
+    "update_max_abs": 5.066394805908203e-07
+  },
+  "context.router.blocks.0.proto_cross.v.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 1024,
+    "l1": 2.220907211303711,
+    "l2": 0.1057482659816742,
+    "changed_elements": 1024,
+    "update_l1": 0.3072013556957245,
+    "update_max_abs": 0.00030052661895751953
+  },
+  "context.router.blocks.0.proto_cross.v.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.34888312220573425,
+    "l2": 0.07593517750501633,
+    "changed_elements": 32,
+    "update_l1": 0.009596392512321472,
+    "update_max_abs": 0.0003004521131515503
+  },
+  "context.router.blocks.0.proto_cross.out.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 1024,
+    "l1": 2.3790392875671387,
+    "l2": 0.11266082525253296,
+    "changed_elements": 1024,
+    "update_l1": 0.30719244480133057,
+    "update_max_abs": 0.00030052661895751953
+  },
+  "context.router.blocks.0.proto_cross.out.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.7144762873649597,
+    "l2": 0.15702421963214874,
+    "changed_elements": 32,
+    "update_l1": 0.009599382989108562,
+    "update_max_abs": 0.00030046701431274414
+  },
+  "context.router.blocks.0.gate_mlp.0.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 3072,
+    "l1": 0.08557076752185822,
+    "l2": 0.0025688919704407454,
+    "changed_elements": 3072,
+    "update_l1": 0.9167812466621399,
+    "update_max_abs": 0.00030028074979782104
+  },
+  "context.router.blocks.0.gate_mlp.0.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.00609932467341423,
+    "l2": 0.001265242462977767,
+    "changed_elements": 32,
+    "update_l1": 0.009597689844667912,
+    "update_max_abs": 0.0003002583980560303
+  },
+  "context.router.blocks.0.gate_mlp.2.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.008278566412627697,
+    "l2": 0.001788661116734147,
+    "changed_elements": 32,
+    "update_l1": 0.009601406753063202,
+    "update_max_abs": 0.000300481915473938
+  },
+  "context.router.blocks.0.gate_mlp.2.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 1,
+    "l1": 0.004614254459738731,
+    "l2": 0.004614254459738731,
+    "changed_elements": 1,
+    "update_l1": 0.00029955804347991943,
+    "update_max_abs": 0.00029955804347991943
+  },
+  "context.router.blocks.0.norm_sem.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.3978337347507477,
+    "l2": 0.0924949049949646,
+    "changed_elements": 32,
+    "update_l1": 0.009600639343261719,
+    "update_max_abs": 0.00030297040939331055
+  },
+  "context.router.blocks.0.norm_sem.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.6017225384712219,
+    "l2": 0.13383279740810394,
+    "changed_elements": 32,
+    "update_l1": 0.009599613957107067,
+    "update_max_abs": 0.000299999926937744
+  },
+  "context.router.blocks.0.ffn_sem.0.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 2048,
+    "l1": 4.998326301574707,
+    "l2": 0.17392785847187042,
+    "changed_elements": 2048,
+    "update_l1": 0.6143895983695984,
+    "update_max_abs": 0.00030052661895751953
+  },
+  "context.router.blocks.0.ffn_sem.0.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 64,
+    "l1": 0.23546643555164337,
+    "l2": 0.04121239483356476,
+    "changed_elements": 64,
+    "update_l1": 0.019199855625629425,
+    "update_max_abs": 0.00030052661895751953
+  },
+  "context.router.blocks.0.ffn_sem.2.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 2048,
+    "l1": 7.2683587074279785,
+    "l2": 0.23566028475761414,
+    "changed_elements": 2048,
+    "update_l1": 0.6143684983253479,
+    "update_max_abs": 0.00030037015676498413
+  },
+  "context.router.blocks.0.ffn_sem.2.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.5851854085922241,
+    "l2": 0.13116177916526794,
+    "changed_elements": 32,
+    "update_l1": 0.00959986262023449,
+    "update_max_abs": 0.00030037015676498413
+  },
+  "context.router.blocks.0.norm_sem2.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.37065497040748596,
+    "l2": 0.08654187619686127,
+    "changed_elements": 32,
+    "update_l1": 0.009606540203094482,
+    "update_max_abs": 0.00030297040939331055
+  },
+  "context.router.blocks.0.norm_sem2.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.6014367938041687,
+    "l2": 0.13532647490501404,
+    "changed_elements": 32,
+    "update_l1": 0.009599986486136913,
+    "update_max_abs": 0.000299999926937744
+  },
+  "context.router.blocks.0.sem_to_struct.0.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 1024,
+    "l1": 0.31893181800842285,
+    "l2": 0.01762182079255581,
+    "changed_elements": 1024,
+    "update_l1": 0.30708637833595276,
+    "update_max_abs": 0.00030052661895751953
+  },
+  "context.router.blocks.0.sem_to_struct.0.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.016798539087176323,
+    "l2": 0.004633256234228611,
+    "changed_elements": 32,
+    "update_l1": 0.009599471464753151,
+    "update_max_abs": 0.0003005117177963257
+  },
+  "context.router.blocks.0.ffn_struct.0.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 2048,
+    "l1": 4.5811262130737305,
+    "l2": 0.15796317160129547,
+    "changed_elements": 2048,
+    "update_l1": 0.6143680810928345,
+    "update_max_abs": 0.00030052661895751953
+  },
+  "context.router.blocks.0.ffn_struct.0.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 64,
+    "l1": 0.40780898928642273,
+    "l2": 0.06428837776184082,
+    "changed_elements": 64,
+    "update_l1": 0.019197331741452217,
+    "update_max_abs": 0.00030052661895751953
+  },
+  "context.router.blocks.0.ffn_struct.2.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 2048,
+    "l1": 6.312475681304932,
+    "l2": 0.21812008321285248,
+    "changed_elements": 2048,
+    "update_l1": 0.6143773198127747,
+    "update_max_abs": 0.00030037015676498413
+  },
+  "context.router.blocks.0.ffn_struct.2.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.9303002953529358,
+    "l2": 0.21943053603172302,
+    "changed_elements": 32,
+    "update_l1": 0.009599103592336178,
+    "update_max_abs": 0.00030037015676498413
+  },
+  "context.router.blocks.0.norm_struct.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.48653873801231384,
+    "l2": 0.11848696321249008,
+    "changed_elements": 32,
+    "update_l1": 0.009600639343261719,
+    "update_max_abs": 0.00030297040939331055
+  },
+  "context.router.blocks.0.norm_struct.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.6123495101928711,
+    "l2": 0.14189568161964417,
+    "changed_elements": 32,
+    "update_l1": 0.00959998369216919,
+    "update_max_abs": 0.000299999926937744
+  },
+  "context.router.blocks.1.tok_k.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 1024,
+    "l1": 3.460265874862671,
+    "l2": 0.16537345945835114,
+    "changed_elements": 1024,
+    "update_l1": 0.3071678876876831,
+    "update_max_abs": 0.00030052661895751953
+  },
+  "context.router.blocks.1.tok_k.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.19527624547481537,
+    "l2": 0.042045701295137405,
+    "changed_elements": 32,
+    "update_l1": 0.009599776938557625,
+    "update_max_abs": 0.00030049681663513184
+  },
+  "context.router.blocks.1.tok_v.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 1024,
+    "l1": 1.5087954998016357,
+    "l2": 0.0701681524515152,
+    "changed_elements": 1024,
+    "update_l1": 0.30711883306503296,
+    "update_max_abs": 0.00030052661895751953
+  },
+  "context.router.blocks.1.tok_v.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.0915616825222969,
+    "l2": 0.019040288403630257,
+    "changed_elements": 32,
+    "update_l1": 0.009601795114576817,
+    "update_max_abs": 0.0003005117177963257
+  },
+  "context.router.blocks.1.proto_q.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 1024,
+    "l1": 2.8428266048431396,
+    "l2": 0.1280941665172577,
+    "changed_elements": 1024,
+    "update_l1": 0.30718302726745605,
+    "update_max_abs": 0.00030052661895751953
+  },
+  "context.router.blocks.1.proto_q.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.2804175615310669,
+    "l2": 0.05851178243756294,
+    "changed_elements": 32,
+    "update_l1": 0.009592931717634201,
+    "update_max_abs": 0.00030034035444259644
+  },
+  "context.router.blocks.1.proto_cross.q.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 1024,
+    "l1": 0.0015182590577751398,
+    "l2": 8.671386603964493e-05,
+    "changed_elements": 1024,
+    "update_l1": 0.29474568367004395,
+    "update_max_abs": 0.00030018389225006104
+  },
+  "context.router.blocks.1.proto_cross.q.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.00015960130258463323,
+    "l2": 4.3057378206867725e-05,
+    "changed_elements": 32,
+    "update_l1": 0.009532853960990906,
+    "update_max_abs": 0.0003002062439918518
+  },
+  "context.router.blocks.1.proto_cross.k.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 1024,
+    "l1": 0.001653552521020174,
+    "l2": 8.971793431555852e-05,
+    "changed_elements": 1024,
+    "update_l1": 0.29401516914367676,
+    "update_max_abs": 0.00030021369457244873
+  },
+  "context.router.blocks.1.proto_cross.k.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 1.41895384331292e-11,
+    "l2": 4.684211352135037e-12,
+    "changed_elements": 32,
+    "update_l1": 8.609145879745483e-06,
+    "update_max_abs": 5.21540641784668e-07
+  },
+  "context.router.blocks.1.proto_cross.v.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 1024,
+    "l1": 1.404468059539795,
+    "l2": 0.06844824552536011,
+    "changed_elements": 1024,
+    "update_l1": 0.3071673512458801,
+    "update_max_abs": 0.00030052661895751953
+  },
+  "context.router.blocks.1.proto_cross.v.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.1517123430967331,
+    "l2": 0.03509637713432312,
+    "changed_elements": 32,
+    "update_l1": 0.009599145501852036,
+    "update_max_abs": 0.000300481915473938
+  },
+  "context.router.blocks.1.proto_cross.out.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 1024,
+    "l1": 2.022789716720581,
+    "l2": 0.09922453761100769,
+    "changed_elements": 1024,
+    "update_l1": 0.30719679594039917,
+    "update_max_abs": 0.00030052661895751953
+  },
+  "context.router.blocks.1.proto_cross.out.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.30845528841018677,
+    "l2": 0.07110919058322906,
+    "changed_elements": 32,
+    "update_l1": 0.009599358774721622,
+    "update_max_abs": 0.000300481915473938
+  },
+  "context.router.blocks.1.gate_mlp.0.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 3072,
+    "l1": 0.12943239510059357,
+    "l2": 0.003871700493618846,
+    "changed_elements": 3072,
+    "update_l1": 0.9196580648422241,
+    "update_max_abs": 0.0003002956509590149
+  },
+  "context.router.blocks.1.gate_mlp.0.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.006317063234746456,
+    "l2": 0.0013543483801186085,
+    "changed_elements": 32,
+    "update_l1": 0.00959820207208395,
+    "update_max_abs": 0.00030028820037841797
+  },
+  "context.router.blocks.1.gate_mlp.2.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.007508591748774052,
+    "l2": 0.0016621033428236842,
+    "changed_elements": 32,
+    "update_l1": 0.00959818810224533,
+    "update_max_abs": 0.0003005117177963257
+  },
+  "context.router.blocks.1.gate_mlp.2.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 1,
+    "l1": 0.004769506398588419,
+    "l2": 0.004769506398588419,
+    "changed_elements": 1,
+    "update_l1": 0.0002998039126396179,
+    "update_max_abs": 0.0002998039126396179
+  },
+  "context.router.blocks.1.norm_sem.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.3967539072036743,
+    "l2": 0.09358258545398712,
+    "changed_elements": 32,
+    "update_l1": 0.009600639343261719,
+    "update_max_abs": 0.00030297040939331055
+  },
+  "context.router.blocks.1.norm_sem.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.5926133990287781,
+    "l2": 0.13625355064868927,
+    "changed_elements": 32,
+    "update_l1": 0.009599966928362846,
+    "update_max_abs": 0.000299999926937744
+  },
+  "context.router.blocks.1.ffn_sem.0.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 2048,
+    "l1": 5.323736190795898,
+    "l2": 0.1763063371181488,
+    "changed_elements": 2048,
+    "update_l1": 0.6143869161605835,
+    "update_max_abs": 0.00030052661895751953
+  },
+  "context.router.blocks.1.ffn_sem.0.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 64,
+    "l1": 0.2574557662010193,
+    "l2": 0.04201243445277214,
+    "changed_elements": 64,
+    "update_l1": 0.01920049451291561,
+    "update_max_abs": 0.00030052661895751953
+  },
+  "context.router.blocks.1.ffn_sem.2.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 2048,
+    "l1": 8.716665267944336,
+    "l2": 0.3070600628852844,
+    "changed_elements": 2048,
+    "update_l1": 0.6143831014633179,
+    "update_max_abs": 0.00030037015676498413
+  },
+  "context.router.blocks.1.ffn_sem.2.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.5847575068473816,
+    "l2": 0.13284029066562653,
+    "changed_elements": 32,
+    "update_l1": 0.009597199968993664,
+    "update_max_abs": 0.0003003627061843872
+  },
+  "context.router.blocks.1.norm_sem2.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.456439346075058,
+    "l2": 0.1173391342163086,
+    "changed_elements": 32,
+    "update_l1": 0.009594738483428955,
+    "update_max_abs": 0.00030297040939331055
+  },
+  "context.router.blocks.1.norm_sem2.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.6072547435760498,
+    "l2": 0.1393110305070877,
+    "changed_elements": 32,
+    "update_l1": 0.009599978104233742,
+    "update_max_abs": 0.000299999926937744
+  },
+  "context.router.blocks.1.sem_to_struct.0.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 1024,
+    "l1": 0.2101462483406067,
+    "l2": 0.009335647337138653,
+    "changed_elements": 1024,
+    "update_l1": 0.3070427179336548,
+    "update_max_abs": 0.0003005117177963257
+  },
+  "context.router.blocks.1.sem_to_struct.0.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.008934790268540382,
+    "l2": 0.001976149622350931,
+    "changed_elements": 32,
+    "update_l1": 0.00959617830812931,
+    "update_max_abs": 0.00030046701431274414
+  },
+  "context.router.blocks.1.ffn_struct.0.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 2048,
+    "l1": 4.1332221031188965,
+    "l2": 0.13178658485412598,
+    "changed_elements": 2048,
+    "update_l1": 0.6143913269042969,
+    "update_max_abs": 0.00030052661895751953
+  },
+  "context.router.blocks.1.ffn_struct.0.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 64,
+    "l1": 0.2260446846485138,
+    "l2": 0.03576817363500595,
+    "changed_elements": 64,
+    "update_l1": 0.019196055829524994,
+    "update_max_abs": 0.0003004521131515503
+  },
+  "context.router.blocks.1.ffn_struct.2.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 2048,
+    "l1": 6.723676681518555,
+    "l2": 0.24145829677581787,
+    "changed_elements": 2048,
+    "update_l1": 0.6143609881401062,
+    "update_max_abs": 0.00030037015676498413
+  },
+  "context.router.blocks.1.ffn_struct.2.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.4397323429584503,
+    "l2": 0.10346584767103195,
+    "changed_elements": 32,
+    "update_l1": 0.009598632343113422,
+    "update_max_abs": 0.0003003329038619995
+  },
+  "context.router.blocks.1.norm_struct.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.49951183795928955,
+    "l2": 0.12088073045015335,
+    "changed_elements": 32,
+    "update_l1": 0.009606540203094482,
+    "update_max_abs": 0.00030297040939331055
+  },
+  "context.router.blocks.1.norm_struct.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.5767241716384888,
+    "l2": 0.13634942471981049,
+    "changed_elements": 32,
+    "update_l1": 0.009599931538105011,
+    "update_max_abs": 0.0002999999560415745
+  },
+  "coarse.dustbin": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 1,
+    "l1": 0.09520479291677475,
+    "l2": 0.09520479291677475,
+    "changed_elements": 1,
+    "update_l1": 0.0002999999560415745,
+    "update_max_abs": 0.0002999999560415745
+  },
+  "coarse.project.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 2048,
+    "l1": 50.544315338134766,
+    "l2": 1.5047173500061035,
+    "changed_elements": 2048,
+    "update_l1": 0.6144036650657654,
+    "update_max_abs": 0.00030037015676498413
+  },
+  "coarse.project.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 1.304697036743164,
+    "l2": 0.27895018458366394,
+    "changed_elements": 32,
+    "update_l1": 0.009597348980605602,
+    "update_max_abs": 0.00030034035444259644
+  },
+  "fine.enhance.0.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 6912,
+    "l1": 41.23521423339844,
+    "l2": 0.7278956174850464,
+    "changed_elements": 6912,
+    "update_l1": 2.0735437870025635,
+    "update_max_abs": 0.0003001987934112549
+  },
+  "fine.enhance.0.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.24757862091064453,
+    "l2": 0.0644238144159317,
+    "changed_elements": 32,
+    "update_l1": 0.00960005633533001,
+    "update_max_abs": 0.00030017271637916565
+  },
+  "fine.enhance.2.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 9216,
+    "l1": 25.420732498168945,
+    "l2": 0.4441749155521393,
+    "changed_elements": 9216,
+    "update_l1": 2.764679193496704,
+    "update_max_abs": 0.0003001764416694641
+  },
+  "fine.enhance.2.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 32,
+    "l1": 0.356167733669281,
+    "l2": 0.09493819624185562,
+    "changed_elements": 32,
+    "update_l1": 0.009600634686648846,
+    "update_max_abs": 0.0003001764416694641
+  }
+}

@@ -1,0 +1,7 @@
+fixture,scan,status,loss,coarse_rows,native_fine_targets,auxiliary_fine_targets,native_candidates,peak_allocated_MiB,peak_reserved_MiB,gradient_present_tensors,gradient_nonzero_tensors,changed_parameter_tensors,optimizer_steps
+valid,1,PASS,12.342196464538574,1333,1,64,64/64/64/64,373.15673828125,408.0,142,142,142,1
+valid,0,PASS,12.269091606140137,1350,4,64,64/64/64/64,299.14599609375,334.0,122,122,122,1
+partial_support,1,PASS,12.665506362915039,1300,1,64,64/64/64/64,373.15673828125,408.0,142,142,142,1
+partial_support,0,PASS,12.710702896118164,1322,2,64,64/64/64/62,298.96923828125,332.0,122,122,122,1
+all_invalid,1,PASS,3.2371849591627687e-16,0,0,0,0/0/0/0,266.4951171875,292.0,138,1,115,1
+all_invalid,0,PASS,3.2371849591627687e-16,0,0,0,0/0/0/0,192.4248046875,218.0,118,1,96,1

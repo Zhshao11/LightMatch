@@ -1,0 +1,154 @@
+{
+  "execution_commit": "56467aec431b545731185614b6e70b30b1f56e6e",
+  "execution_status": "",
+  "delivery_baseline_head": "4b685c25f768515b9971cc327141899c161aa9c6",
+  "all_baseline_source_config_protocol_hashes_equal": true,
+  "source_files_checked": 55,
+  "saved_checkpoints": [
+    {
+      "case": "all_invalid_scan_0",
+      "checkpoint_sha256": "5ec854ebb0fd48067484aa607dbf9fa333f7a15c0c0309ffd381b45cf321ff2a",
+      "saved_state_hash_verified": true,
+      "optimizer_state_parameters": 118,
+      "all_saved_adam_steps": 1,
+      "checkpoint_bytes": 1796000
+    },
+    {
+      "case": "all_invalid_scan_1",
+      "checkpoint_sha256": "e3e5369e7594b006adbb7adb10ef072b9cf31e1dc2598c5995bc883941ab771b",
+      "saved_state_hash_verified": true,
+      "optimizer_state_parameters": 138,
+      "all_saved_adam_steps": 1,
+      "checkpoint_bytes": 2003824
+    },
+    {
+      "case": "partial_support_scan_0",
+      "checkpoint_sha256": "3e2fe0053bd20787aaf2e4a882a2dde3f9b1a80db452b15ce0c05be12abb5a2b",
+      "saved_state_hash_verified": true,
+      "optimizer_state_parameters": 122,
+      "all_saved_adam_steps": 1,
+      "checkpoint_bytes": 1928988
+    },
+    {
+      "case": "partial_support_scan_1",
+      "checkpoint_sha256": "afecd52cf33c16494202025e70d49ca1602dd71fc80b7e715799f597210b51ec",
+      "saved_state_hash_verified": true,
+      "optimizer_state_parameters": 142,
+      "all_saved_adam_steps": 1,
+      "checkpoint_bytes": 2136812
+    },
+    {
+      "case": "valid_scan_0",
+      "checkpoint_sha256": "bd6e337d085663ba4805e1362c697faadc89cf709b23b0db322c25c95779c82a",
+      "saved_state_hash_verified": true,
+      "optimizer_state_parameters": 122,
+      "all_saved_adam_steps": 1,
+      "checkpoint_bytes": 1928988
+    },
+    {
+      "case": "valid_scan_1",
+      "checkpoint_sha256": "8714569ca488f81077bc0e32944b770ddc972c237f38801924bc353bd11c82a3",
+      "saved_state_hash_verified": true,
+      "optimizer_state_parameters": 142,
+      "all_saved_adam_steps": 1,
+      "checkpoint_bytes": 2136748
+    }
+  ],
+  "original_worktree_files": [
+    {
+      "path": "configs/prototrim_v1.json",
+      "expected": "c5251c3bfc02d898c02ab0c753c59dc7ef682f9b11cc15fb34eab971dec5e69d",
+      "actual": "c5251c3bfc02d898c02ab0c753c59dc7ef682f9b11cc15fb34eab971dec5e69d",
+      "equal": true
+    },
+    {
+      "path": "outputs/pretrain_review_v1/resume_equivalence.json",
+      "expected": "24019e3b2d294f05114105d764581a750673d5b297a18b93b1b8348040f25fce",
+      "actual": "24019e3b2d294f05114105d764581a750673d5b297a18b93b1b8348040f25fce",
+      "equal": true
+    },
+    {
+      "path": "outputs/pretrain_review_v1/tests.json",
+      "expected": "d420188075cb4ee4ca3b2ec2fcf3d43278d6cc9c88b45f86e516e57d962525b6",
+      "actual": "d420188075cb4ee4ca3b2ec2fcf3d43278d6cc9c88b45f86e516e57d962525b6",
+      "equal": true
+    },
+    {
+      "path": "outputs/pretrain_review_v1/tests.log",
+      "expected": "273aa557fd1a33d0358ca60b8f1f171dd848b4ceff393bca75b0607b873dceaf",
+      "actual": "273aa557fd1a33d0358ca60b8f1f171dd848b4ceff393bca75b0607b873dceaf",
+      "equal": true
+    },
+    {
+      "path": "scripts/profile_prototrim.py",
+      "expected": "67b321d8d8447e59cac8f8652bd25c238cdc187c37e0126b3961973b5f8f3a04",
+      "actual": "67b321d8d8447e59cac8f8652bd25c238cdc187c37e0126b3961973b5f8f3a04",
+      "equal": true
+    },
+    {
+      "path": "src/lightmatch/identity.py",
+      "expected": "ee1e4b65a947c2a42264ad19b3b10292e7072082eb9c20bd06737826d6464430",
+      "actual": "ee1e4b65a947c2a42264ad19b3b10292e7072082eb9c20bd06737826d6464430",
+      "equal": true
+    },
+    {
+      "path": "src/lightmatch/losses/proto_losses.py",
+      "expected": "245daf8411583451be146a94ec5357c07de2d2f26194509bc8f8a122c48d765b",
+      "actual": "245daf8411583451be146a94ec5357c07de2d2f26194509bc8f8a122c48d765b",
+      "equal": true
+    },
+    {
+      "path": "src/lightmatch/losses/supervision.py",
+      "expected": "6313c31ce5965d03d65586ccd1de982e6075b2a6e7c5ea4d60688ec82cc9e738",
+      "actual": "6313c31ce5965d03d65586ccd1de982e6075b2a6e7c5ea4d60688ec82cc9e738",
+      "equal": true
+    },
+    {
+      "path": "src/lightmatch/models/backbone/adapter.py",
+      "expected": "1e6f8b3fba299537e6d7111b27f23aba91ae82c56ace656a4ba6034ea90e8269",
+      "actual": "1e6f8b3fba299537e6d7111b27f23aba91ae82c56ace656a4ba6034ea90e8269",
+      "equal": true
+    },
+    {
+      "path": "src/lightmatch/models/backbone/directional.py",
+      "expected": "de3e8034260ae6e8433467e0612869a858d8d3282dad45a52f65009ff9b7e4fa",
+      "actual": "de3e8034260ae6e8433467e0612869a858d8d3282dad45a52f65009ff9b7e4fa",
+      "equal": true
+    },
+    {
+      "path": "src/lightmatch/models/context/proto_trim.py",
+      "expected": "331455d029ca69e07ae95fc9a6fb9fc411cc66a14d980284093b7d900077c86c",
+      "actual": "331455d029ca69e07ae95fc9a6fb9fc411cc66a14d980284093b7d900077c86c",
+      "equal": true
+    },
+    {
+      "path": "src/lightmatch/models/matcher.py",
+      "expected": "0ac127f3daa821aeecdf808bd9df7f928fb72a479bde7a85873ac87a788139b9",
+      "actual": "0ac127f3daa821aeecdf808bd9df7f928fb72a479bde7a85873ac87a788139b9",
+      "equal": true
+    },
+    {
+      "path": "src/lightmatch/models/semantic/distill.py",
+      "expected": "03c1272b4f9f3da5021680b440f6013414b2549e16340c9b64d8b545784fe7e9",
+      "actual": "03c1272b4f9f3da5021680b440f6013414b2549e16340c9b64d8b545784fe7e9",
+      "equal": true
+    },
+    {
+      "path": "src/lightmatch/training.py",
+      "expected": "1a9e1b21507a535af619c9ba0e71ecafa3f6390df0a2fe67b1123b80c25dacf9",
+      "actual": "1a9e1b21507a535af619c9ba0e71ecafa3f6390df0a2fe67b1123b80c25dacf9",
+      "equal": true
+    },
+    {
+      "path": "tests/test_prototrim.py",
+      "expected": "a3fdf28953f403221e9ff9bbb07eee19be0a4437cf369478c2f8d9f196e14ca7",
+      "actual": "a3fdf28953f403221e9ff9bbb07eee19be0a4437cf369478c2f8d9f196e14ca7",
+      "equal": true
+    }
+  ],
+  "original_files_unchanged": true,
+  "resource_after_all": {
+    "gpu_csv": "0, GPU-6bd47ac9-8cc0-93ed-65dc-793f08f37981, NVIDIA GeForce RTX 5090, 13233 MiB, 32607 MiB, 2 %\n1, GPU-b7f6c419-e4fd-a708-fe7f-345b684b5d30, NVIDIA GeForce RTX 5090, 1309 MiB, 32607 MiB, 36 %\n2, GPU-0987694d-cce0-fc32-daa7-1967e1d37f55, NVIDIA GeForce RTX 5090, 3091 MiB, 32607 MiB, 1 %\n3, GPU-f9bb936e-507e-1808-bdc2-b522996093cc, NVIDIA GeForce RTX 5090, 15 MiB, 32607 MiB, 0 %\n4, GPU-cb2b0088-8405-6617-efa1-a749f688608a, NVIDIA GeForce RTX 5090, 15 MiB, 32607 MiB, 0 %\n5, GPU-97d1be50-3546-2fe2-a8c8-bfafd2ef1fdb, NVIDIA GeForce RTX 5090, 15 MiB, 32607 MiB, 0 %\n6, GPU-c32175d3-7e65-83aa-a3f6-fb85fe6a6c17, NVIDIA GeForce RTX 5090, 15 MiB, 32607 MiB, 0 %\n7, GPU-e0ef04e8-e8b6-4435-c3e7-c8827ae9e45b, NVIDIA GeForce RTX 5090, 1787 MiB, 32607 MiB, 0 %",
+    "compute_apps_csv": "GPU-6bd47ac9-8cc0-93ed-65dc-793f08f37981, 2657775, 3000 MiB\nGPU-6bd47ac9-8cc0-93ed-65dc-793f08f37981, 3080281, 10190 MiB\nGPU-b7f6c419-e4fd-a708-fe7f-345b684b5d30, 3085627, 1286 MiB\nGPU-0987694d-cce0-fc32-daa7-1967e1d37f55, 2657755, 3054 MiB\nGPU-e0ef04e8-e8b6-4435-c3e7-c8827ae9e45b, 2657731, 1758 MiB"
+  }
+}

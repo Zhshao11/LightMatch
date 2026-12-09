@@ -1,0 +1,178 @@
+{
+  "backbone.optical.0.rbr_dense.bn.running_mean": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.optical.0.rbr_dense.bn.running_var": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.optical.0.rbr_dense.bn.num_batches_tracked": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.optical.0.rbr_1x1.bn.running_mean": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.optical.0.rbr_1x1.bn.running_var": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.optical.0.rbr_1x1.bn.num_batches_tracked": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.optical.1.rbr_dense.bn.running_mean": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.optical.1.rbr_dense.bn.running_var": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.optical.1.rbr_dense.bn.num_batches_tracked": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.optical.1.rbr_1x1.bn.running_mean": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.optical.1.rbr_1x1.bn.running_var": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.optical.1.rbr_1x1.bn.num_batches_tracked": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.optical.2.rbr_dense.bn.running_mean": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.optical.2.rbr_dense.bn.running_var": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.optical.2.rbr_dense.bn.num_batches_tracked": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.optical.2.rbr_1x1.bn.running_mean": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.optical.2.rbr_1x1.bn.running_var": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.optical.2.rbr_1x1.bn.num_batches_tracked": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.sar.0.rbr_dense.1.running_mean": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.sar.0.rbr_dense.1.running_var": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.sar.0.rbr_dense.1.num_batches_tracked": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.sar.0.rbr_horiz.1.running_mean": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.sar.0.rbr_horiz.1.running_var": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.sar.0.rbr_horiz.1.num_batches_tracked": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.sar.0.rbr_vert.1.running_mean": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.sar.0.rbr_vert.1.running_var": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.sar.0.rbr_vert.1.num_batches_tracked": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.sar.0.rbr_1x1.1.running_mean": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.sar.0.rbr_1x1.1.running_var": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.sar.0.rbr_1x1.1.num_batches_tracked": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.sar.1.rbr_dense.bn.running_mean": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.sar.1.rbr_dense.bn.running_var": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.sar.1.rbr_dense.bn.num_batches_tracked": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.sar.1.rbr_1x1.bn.running_mean": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.sar.1.rbr_1x1.bn.running_var": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.sar.1.rbr_1x1.bn.num_batches_tracked": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.sar.2.rbr_dense.bn.running_mean": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.sar.2.rbr_dense.bn.running_var": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.sar.2.rbr_dense.bn.num_batches_tracked": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.sar.2.rbr_1x1.bn.running_mean": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.sar.2.rbr_1x1.bn.running_var": {
+    "changed": true,
+    "finite": true
+  },
+  "backbone.sar.2.rbr_1x1.bn.num_batches_tracked": {
+    "changed": true,
+    "finite": true
+  },
+  "context.compressor.box_kernel": {
+    "changed": false,
+    "finite": true
+  },
+  "fine.offsets": {
+    "changed": false,
+    "finite": true
+  }
+}

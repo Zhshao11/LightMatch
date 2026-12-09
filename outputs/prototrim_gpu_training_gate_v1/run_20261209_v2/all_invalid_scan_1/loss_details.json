@@ -1,0 +1,200 @@
+{
+  "batch_size": 4,
+  "sample_ids": [
+    "synthetic_all_invalid_0",
+    "synthetic_all_invalid_1",
+    "synthetic_all_invalid_2",
+    "synthetic_all_invalid_3"
+  ],
+  "pair_details": [
+    {
+      "coarse": 0.0,
+      "fine": 0.0,
+      "matchability": 0.0,
+      "proto_reg": 3.237185012102328e-15,
+      "distill": 0.0,
+      "coarse_rows": 0,
+      "reduction": {
+        "coarse_sum": 0.0,
+        "coarse_count": 0,
+        "native_fine_sum": 0.0,
+        "native_fine_count": 0,
+        "auxiliary_fine_sum": 0.0,
+        "auxiliary_fine_count": 0,
+        "fine_sum": 0.0,
+        "fine_count": 0
+      },
+      "native_fine_targets": 0,
+      "training_only_fine_targets": 0,
+      "training_only_ids": [],
+      "sampling_identity": {
+        "seed": 20261204,
+        "pair_id": "synthetic_all_invalid_0",
+        "presentation_token": 0
+      },
+      "auxiliary_seed": "16027885377275633784",
+      "native_path": {
+        "windows": 0,
+        "effective_supervised": 0,
+        "effective_supervision_ratio": 0.0,
+        "loss": 0.0,
+        "sample_id": "synthetic_all_invalid_0",
+        "batch_index": 0
+      },
+      "auxiliary_path": {
+        "windows": 0,
+        "effective_supervised": 0,
+        "effective_supervision_ratio": 0.0,
+        "loss": 0.0,
+        "sample_id": "synthetic_all_invalid_0",
+        "batch_index": 0
+      },
+      "coarse_labels": null,
+      "sample_id": "synthetic_all_invalid_0",
+      "batch_index": 0
+    },
+    {
+      "coarse": 0.0,
+      "fine": 0.0,
+      "matchability": 0.0,
+      "proto_reg": 3.237185012102328e-15,
+      "distill": 0.0,
+      "coarse_rows": 0,
+      "reduction": {
+        "coarse_sum": 0.0,
+        "coarse_count": 0,
+        "native_fine_sum": 0.0,
+        "native_fine_count": 0,
+        "auxiliary_fine_sum": 0.0,
+        "auxiliary_fine_count": 0,
+        "fine_sum": 0.0,
+        "fine_count": 0
+      },
+      "native_fine_targets": 0,
+      "training_only_fine_targets": 0,
+      "training_only_ids": [],
+      "sampling_identity": {
+        "seed": 20261204,
+        "pair_id": "synthetic_all_invalid_1",
+        "presentation_token": 0
+      },
+      "auxiliary_seed": "13245423950465269878",
+      "native_path": {
+        "windows": 0,
+        "effective_supervised": 0,
+        "effective_supervision_ratio": 0.0,
+        "loss": 0.0,
+        "sample_id": "synthetic_all_invalid_1",
+        "batch_index": 1
+      },
+      "auxiliary_path": {
+        "windows": 0,
+        "effective_supervised": 0,
+        "effective_supervision_ratio": 0.0,
+        "loss": 0.0,
+        "sample_id": "synthetic_all_invalid_1",
+        "batch_index": 1
+      },
+      "coarse_labels": null,
+      "sample_id": "synthetic_all_invalid_1",
+      "batch_index": 1
+    },
+    {
+      "coarse": 0.0,
+      "fine": 0.0,
+      "matchability": 0.0,
+      "proto_reg": 3.237185012102328e-15,
+      "distill": 0.0,
+      "coarse_rows": 0,
+      "reduction": {
+        "coarse_sum": 0.0,
+        "coarse_count": 0,
+        "native_fine_sum": 0.0,
+        "native_fine_count": 0,
+        "auxiliary_fine_sum": 0.0,
+        "auxiliary_fine_count": 0,
+        "fine_sum": 0.0,
+        "fine_count": 0
+      },
+      "native_fine_targets": 0,
+      "training_only_fine_targets": 0,
+      "training_only_ids": [],
+      "sampling_identity": {
+        "seed": 20261204,
+        "pair_id": "synthetic_all_invalid_2",
+        "presentation_token": 0
+      },
+      "auxiliary_seed": "5286555524327751299",
+      "native_path": {
+        "windows": 0,
+        "effective_supervised": 0,
+        "effective_supervision_ratio": 0.0,
+        "loss": 0.0,
+        "sample_id": "synthetic_all_invalid_2",
+        "batch_index": 2
+      },
+      "auxiliary_path": {
+        "windows": 0,
+        "effective_supervised": 0,
+        "effective_supervision_ratio": 0.0,
+        "loss": 0.0,
+        "sample_id": "synthetic_all_invalid_2",
+        "batch_index": 2
+      },
+      "coarse_labels": null,
+      "sample_id": "synthetic_all_invalid_2",
+      "batch_index": 2
+    },
+    {
+      "coarse": 0.0,
+      "fine": 0.0,
+      "matchability": 0.0,
+      "proto_reg": 3.237185012102328e-15,
+      "distill": 0.0,
+      "coarse_rows": 0,
+      "reduction": {
+        "coarse_sum": 0.0,
+        "coarse_count": 0,
+        "native_fine_sum": 0.0,
+        "native_fine_count": 0,
+        "auxiliary_fine_sum": 0.0,
+        "auxiliary_fine_count": 0,
+        "fine_sum": 0.0,
+        "fine_count": 0
+      },
+      "native_fine_targets": 0,
+      "training_only_fine_targets": 0,
+      "training_only_ids": [],
+      "sampling_identity": {
+        "seed": 20261204,
+        "pair_id": "synthetic_all_invalid_3",
+        "presentation_token": 0
+      },
+      "auxiliary_seed": "16151862453498884250",
+      "native_path": {
+        "windows": 0,
+        "effective_supervised": 0,
+        "effective_supervision_ratio": 0.0,
+        "loss": 0.0,
+        "sample_id": "synthetic_all_invalid_3",
+        "batch_index": 3
+      },
+      "auxiliary_path": {
+        "windows": 0,
+        "effective_supervised": 0,
+        "effective_supervision_ratio": 0.0,
+        "loss": 0.0,
+        "sample_id": "synthetic_all_invalid_3",
+        "batch_index": 3
+      },
+      "coarse_labels": null,
+      "sample_id": "synthetic_all_invalid_3",
+      "batch_index": 3
+    }
+  ],
+  "reduction": "mean_of_independently_normalized_pair_objectives",
+  "real_empty_supervision_pairs": 4,
+  "coarse_rows": 0,
+  "native_fine_targets": 0,
+  "training_only_fine_targets": 0
+}
