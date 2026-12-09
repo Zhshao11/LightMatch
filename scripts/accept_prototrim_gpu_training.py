@@ -263,7 +263,10 @@ def case_run(case, scan, fixture):
                               + [(f"image_mask{i}", m) for i, m in enumerate(image_masks)]
                               + [(f"supervision_support{i}", m) for i, m in enumerate(supports)])
     sample_ids = [f"synthetic_{fixture}_{i}" for i in range(B)]
-    identities = [dict(seed=seed, pair_id=s, presentation_token="isolated_step0") for s in sample_ids]
+    identities = [dict(seed=seed, pair_id=s, presentation_token=0) for s in sample_ids]
+    from lightmatch.losses.sampling import sampling_seed
+    for identity in identities:
+        sampling_seed(identity)  # Validate the public contract before creating a CUDA context.
     parameters_before = {n: p.detach().clone() for n, p in model.named_parameters()}
     buffers_before = {n: v.detach().clone() for n, v in model.named_buffers()}
     torch.cuda.init()
@@ -304,6 +307,7 @@ def case_run(case, scan, fixture):
     assert not optimizer.state
     optimizer.zero_grad(set_to_none=True)
     snapshot("model_inputs_optimizer_no_moments")
+    write(case / "progress.json", dict(stage="before_forward", optimizer_steps=0))
     backbone_calls = []
     hook = model.backbone.register_forward_pre_hook(
         lambda m, args: backbone_calls.append({"shape": list(args[0].shape), "modality": args[2]}))
@@ -315,12 +319,15 @@ def case_run(case, scan, fixture):
     assert backbone_calls == [{"shape": [4, 1, 256, 256], "modality": "optical"},
                               {"shape": [4, 1, 256, 256], "modality": "sar"}]
     snapshot("after_forward")
+    write(case / "progress.json", dict(stage="after_forward_before_loss", optimizer_steps=0))
     finite_tree(output)
     loss, details = training_loss(
         model, output, matrices, sampling_identity=identities,
         supervision_support_masks=tuple(supports), diagnostics=False,
         teacher=None, images=(image0, image1))
     snapshot("after_full_training_loss")
+    write(case / "progress.json", dict(stage="after_full_loss_before_backward", optimizer_steps=0,
+                                      loss=float(loss.detach()), memory=memory, counts=counts))
     assert loss.requires_grad and bool(torch.isfinite(loss))
     assert all(d["distill"] == 0.0 for d in details["pair_details"])
     expected = sum(
@@ -336,6 +343,8 @@ def case_run(case, scan, fixture):
         assert details["coarse_rows"] == details["native_fine_targets"] == details["training_only_fine_targets"] == 0
     loss.backward()
     snapshot("after_backward")
+    write(case / "progress.json", dict(stage="after_backward_before_step", optimizer_steps=0,
+                                      loss=float(loss.detach()), memory=memory, counts=counts))
     gradients = {}
     for n, p in model.named_parameters():
         if p.grad is None:
@@ -359,9 +368,12 @@ def case_run(case, scan, fixture):
             assert selected and any(r["present"] and r["nonzero_elements"] > 0 for r in selected), \
                 "Missing expected gradient path: " + prefix
     # Exactly one isolated update, including lazy first/second-moment allocation.
+    write(case / "progress.json", dict(stage="optimizer_step_attempt", optimizer_steps=0,
+                                      memory=memory, counts=counts))
     optimizer.step()
     counts["optimizer_steps"] += 1
     snapshot("after_optimizer_step")
+    write(case / "progress.json", dict(stage="after_step", optimizer_steps=1, memory=memory, counts=counts))
     finite_tree(model.state_dict())
     finite_tree(optimizer.state_dict())
     parameters = {}
