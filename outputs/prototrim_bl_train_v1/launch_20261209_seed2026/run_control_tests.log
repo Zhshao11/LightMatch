@@ -1,0 +1,10 @@
+/mnt/sda/zhushihao/data/anaconda3/envs/py3.10/lib/python3.10/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+test_atomic_recovery_and_log_reconciliation (test_prototrim_run_control.PairedRunControlTests) ... ok
+test_config_and_exact_original_common_state (test_prototrim_run_control.PairedRunControlTests) ... ok
+test_fixed_schedule_and_zero_coverage_guards (test_prototrim_run_control.PairedRunControlTests) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.361s
+
+OK

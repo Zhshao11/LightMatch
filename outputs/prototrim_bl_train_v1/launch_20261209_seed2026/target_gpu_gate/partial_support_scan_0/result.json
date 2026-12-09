@@ -1,0 +1,280 @@
+{
+  "status": "PASS",
+  "fixture": "partial_support",
+  "scan": 0,
+  "size": 256,
+  "actual_batch": 4,
+  "seed": 20261204,
+  "initial_state_sha256": "63bf98f40e3754ad6cdaa0849140fdb705517e7d7e7b12df1f69c2d6a6c7cc20",
+  "common_initial_state_sha256": "63bf98f40e3754ad6cdaa0849140fdb705517e7d7e7b12df1f69c2d6a6c7cc20",
+  "fixture_sha256": "a8ea9fca1b39f29090f325e43d780a4932865a14cbe86033cd7da85b71ccb24b",
+  "config_sha256": "a79417b5a3fd5ba1222147ce37f685944164ef12a466f7366a83e24d930cf552",
+  "execution_commit": "7834d2f676db77aaa0688c50bd523eb7d751ee4e",
+  "environment": {
+    "python": "3.10.12 (main, Jul  5 2023, 18:54:27) [GCC 11.2.0]",
+    "torch": "2.6.0+cu124",
+    "cuda": "12.4",
+    "cudnn": 90100,
+    "device": "NVIDIA GeForce RTX 4090",
+    "gpu_uuid": "GPU-c1ffb40c-539f-60cf-42d4-89bb5c25fe9d",
+    "tf32_matmul": false,
+    "tf32_cudnn": false,
+    "AMP": false,
+    "deterministic_algorithms": true,
+    "cublas_workspace_config": ":4096:8"
+  },
+  "precision_dtypes": [
+    "torch.float32"
+  ],
+  "backbone_calls": [
+    {
+      "shape": [
+        4,
+        1,
+        256,
+        256
+      ],
+      "modality": "optical"
+    },
+    {
+      "shape": [
+        4,
+        1,
+        256,
+        256
+      ],
+      "modality": "sar"
+    }
+  ],
+  "parameter_count": 127764,
+  "loss": 12.710704803466797,
+  "loss_reconstruction": 12.710704430937769,
+  "coarse_rows": 1322,
+  "native_fine_targets": 2,
+  "auxiliary_fine_targets": 64,
+  "native_candidates": [
+    64,
+    64,
+    64,
+    62
+  ],
+  "supervision_counts_per_pair": [
+    {
+      "coarse": 365,
+      "native": 0,
+      "auxiliary": 16
+    },
+    {
+      "coarse": 278,
+      "native": 1,
+      "auxiliary": 16
+    },
+    {
+      "coarse": 384,
+      "native": 1,
+      "auxiliary": 16
+    },
+    {
+      "coarse": 295,
+      "native": 0,
+      "auxiliary": 16
+    }
+  ],
+  "path_gradients_and_updates": {
+    "backbone.optical.0.": {
+      "parameter_tensors": 6,
+      "gradient_tensors": 6,
+      "nonzero_gradient_tensors": 6,
+      "changed_tensors": 6,
+      "gradient_l1": 4.724830711260438,
+      "update_l1": 0.10076216422021389,
+      "required_nonzero": true
+    },
+    "backbone.sar.0.": {
+      "parameter_tensors": 12,
+      "gradient_tensors": 12,
+      "nonzero_gradient_tensors": 12,
+      "changed_tensors": 12,
+      "gradient_l1": 6.115882649086416,
+      "update_l1": 0.1727240178734064,
+      "required_nonzero": true
+    },
+    "backbone.optical.1.": {
+      "parameter_tensors": 6,
+      "gradient_tensors": 6,
+      "nonzero_gradient_tensors": 6,
+      "changed_tensors": 6,
+      "gradient_l1": 164.94970911741257,
+      "update_l1": 3.51361520960927,
+      "required_nonzero": true
+    },
+    "backbone.sar.1.": {
+      "parameter_tensors": 4,
+      "gradient_tensors": 4,
+      "nonzero_gradient_tensors": 4,
+      "changed_tensors": 4,
+      "gradient_l1": 0.8985694646835327,
+      "update_l1": 0.05761915259063244,
+      "required_nonzero": true
+    },
+    "backbone.optical.2.": {
+      "parameter_tensors": 6,
+      "gradient_tensors": 6,
+      "nonzero_gradient_tensors": 6,
+      "changed_tensors": 6,
+      "gradient_l1": 372.7029777467251,
+      "update_l1": 13.939004842191935,
+      "required_nonzero": true
+    },
+    "backbone.sar.2.": {
+      "parameter_tensors": 4,
+      "gradient_tensors": 4,
+      "nonzero_gradient_tensors": 4,
+      "changed_tensors": 4,
+      "gradient_l1": 1.8767976462841034,
+      "update_l1": 0.1152125783264637,
+      "required_nonzero": true
+    },
+    "context.in_proj.": {
+      "parameter_tensors": 4,
+      "gradient_tensors": 4,
+      "nonzero_gradient_tensors": 4,
+      "changed_tensors": 4,
+      "gradient_l1": 166.5324889421463,
+      "update_l1": 1.9008130375295877,
+      "required_nonzero": true
+    },
+    "context.compressor.predictor.": {
+      "parameter_tensors": 4,
+      "gradient_tensors": 4,
+      "nonzero_gradient_tensors": 4,
+      "changed_tensors": 4,
+      "gradient_l1": 2.9603738263249397,
+      "update_l1": 0.6430479194968939,
+      "required_nonzero": true
+    },
+    "context.router.prototypes": {
+      "parameter_tensors": 1,
+      "gradient_tensors": 1,
+      "nonzero_gradient_tensors": 1,
+      "changed_tensors": 1,
+      "gradient_l1": 1.2773330211639404,
+      "update_l1": 0.3071981370449066,
+      "required_nonzero": true
+    },
+    "context.router.blocks.0.": {
+      "parameter_tensors": 34,
+      "gradient_tensors": 34,
+      "nonzero_gradient_tensors": 34,
+      "changed_tensors": 34,
+      "gradient_l1": 40.48701564196247,
+      "update_l1": 5.985430378466845,
+      "required_nonzero": true
+    },
+    "context.router.blocks.1.": {
+      "parameter_tensors": 34,
+      "gradient_tensors": 34,
+      "nonzero_gradient_tensors": 34,
+      "changed_tensors": 34,
+      "gradient_l1": 42.55210243364982,
+      "update_l1": 6.015192768536508,
+      "required_nonzero": true
+    },
+    "coarse.project.": {
+      "parameter_tensors": 2,
+      "gradient_tensors": 2,
+      "nonzero_gradient_tensors": 2,
+      "changed_tensors": 2,
+      "gradient_l1": 52.8759685754776,
+      "update_l1": 0.6240083109587431,
+      "required_nonzero": true
+    },
+    "coarse.dustbin": {
+      "parameter_tensors": 1,
+      "gradient_tensors": 1,
+      "nonzero_gradient_tensors": 1,
+      "changed_tensors": 1,
+      "gradient_l1": 0.09862439334392548,
+      "update_l1": 0.0002999999560415745,
+      "required_nonzero": true
+    },
+    "fine.enhance.": {
+      "parameter_tensors": 4,
+      "gradient_tensors": 4,
+      "nonzero_gradient_tensors": 4,
+      "changed_tensors": 4,
+      "gradient_l1": 61.481947004795074,
+      "update_l1": 4.857407265342772,
+      "required_nonzero": true
+    }
+  },
+  "all_gradients_parameters_buffers_optimizer_finite": true,
+  "gradient_present_tensors": 122,
+  "gradient_nonzero_tensors": 122,
+  "changed_parameter_tensors": 122,
+  "optimizer_state_parameters": 122,
+  "optimizer_state_lazy_allocated": true,
+  "memory": {
+    "before_allocation": {
+      "allocated_MiB": 0.0,
+      "reserved_MiB": 0.0,
+      "peak_allocated_MiB": 0.0,
+      "peak_reserved_MiB": 0.0
+    },
+    "model_inputs_optimizer_no_moments": {
+      "allocated_MiB": 3.53857421875,
+      "reserved_MiB": 4.0,
+      "peak_allocated_MiB": 3.53857421875,
+      "peak_reserved_MiB": 4.0
+    },
+    "after_forward": {
+      "allocated_MiB": 242.58837890625,
+      "reserved_MiB": 260.0,
+      "peak_allocated_MiB": 243.3388671875,
+      "peak_reserved_MiB": 260.0
+    },
+    "after_full_training_loss": {
+      "allocated_MiB": 260.9951171875,
+      "reserved_MiB": 280.0,
+      "peak_allocated_MiB": 267.20166015625,
+      "peak_reserved_MiB": 280.0
+    },
+    "after_backward": {
+      "allocated_MiB": 93.68017578125,
+      "reserved_MiB": 352.0,
+      "peak_allocated_MiB": 306.04638671875,
+      "peak_reserved_MiB": 352.0
+    },
+    "after_optimizer_step": {
+      "allocated_MiB": 94.71240234375,
+      "reserved_MiB": 352.0,
+      "peak_allocated_MiB": 306.04638671875,
+      "peak_reserved_MiB": 352.0
+    },
+    "after_finiteness_audit": {
+      "allocated_MiB": 94.71240234375,
+      "reserved_MiB": 352.0,
+      "peak_allocated_MiB": 306.04638671875,
+      "peak_reserved_MiB": 352.0
+    }
+  },
+  "memory_unit": "MiB",
+  "elapsed_full_case_seconds": 1.2974270870909095,
+  "elapsed_is_not_a_benchmark": true,
+  "counts": {
+    "real_image_read_attempts": 0,
+    "teacher_calls": 0,
+    "optimizer_steps": 1
+  },
+  "real_training_updates": 0,
+  "dataset_loader_imported": false,
+  "teacher_explicitly_disabled": true,
+  "unfused": true,
+  "router_layers": 2,
+  "final_state_sha256": "1f4fc204958a843e11e640cbc6b6eacb410738db80b73ffe65116b60d5d14693",
+  "checkpoint_file_sha256": "9c212ed3dcdad8e3bbdd0f0a5f53d2ba8ff52cc01a8f1afe30538c92b1aaacee",
+  "checkpoint_storage": "/mnt/sda/zhushihao/LightMatch/.local/prototrim_bl_train_v1/target_gpu_gate/partial_support_scan_0/isolated_state.pt",
+  "persisted_state": "post-update synthetic model and AdamW",
+  "initial_state_storage": "reproducible CPU seeded construction; full state hash, no pretrained load",
+  "all_invalid_note": null
+}

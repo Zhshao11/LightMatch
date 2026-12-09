@@ -1,0 +1,74 @@
+{
+  "schema": "prototrim.actual_launch_verification.v1",
+  "status": "PASS",
+  "captured_at_utc": "2026-12-09T12:25:22.614106+00:00",
+  "execution_commit": "0b46600e95d41d84bb9e88e2c354a7dab43f6f6b",
+  "execution_source_clean_and_hashes_match": true,
+  "run_plan_sha256": "5ae83d9b33435c439de578eb5bd9aee81aa2fc2486c7abcfaf007e0c6aaa78fb",
+  "common_original_state_exactly_equal": true,
+  "common_state_keys": 169,
+  "initial_optimizer_histories_empty": true,
+  "original_python_numpy_torch_cuda_rng_exactly_equal": true,
+  "common_logged_prefix_presentation_ids_tokens_lr_equal": true,
+  "test316_sealed": true,
+  "new_environment_created": false,
+  "step0": {
+    "A": {
+      "original_state_sha256": "dda121c157ca5446420f2487eef426deca7761352522311c64799d62e763f96f",
+      "checkpoint_sha256": "b75b15159a0ec9fd937599783bb3c75171654af1d6549490898009c34f0432ef",
+      "shared_initial_sha256": "8c14f424ac0224370b4f1dd48de05514ea5e0209cc6159dfb7cdc4d4dd9061b7",
+      "optimizer_state_empty": true,
+      "RNG_sha256": "3124a372d1babbc0af5a080fdd5acd30280c6d0c203784191d24ac5370e5a09d",
+      "cuda_rng_sha256": "a8f02cd10262012d33a1c2be90b4ab03bbf252d62bb11f5371301bcfccc7b1a7",
+      "run_plan_sha256": "5ae83d9b33435c439de578eb5bd9aee81aa2fc2486c7abcfaf007e0c6aaa78fb",
+      "execution_commit": "0b46600e95d41d84bb9e88e2c354a7dab43f6f6b",
+      "updates": 0,
+      "group": "A",
+      "gpu_uuid": "GPU-c1ffb40c-539f-60cf-42d4-89bb5c25fe9d",
+      "device": "NVIDIA GeForce RTX 4090"
+    },
+    "B": {
+      "original_state_sha256": "8c14f424ac0224370b4f1dd48de05514ea5e0209cc6159dfb7cdc4d4dd9061b7",
+      "checkpoint_sha256": "76804304cd1696b774c1670fa34bd5732594c138355c9e80f415b3e575a837a2",
+      "shared_initial_sha256": "8c14f424ac0224370b4f1dd48de05514ea5e0209cc6159dfb7cdc4d4dd9061b7",
+      "optimizer_state_empty": true,
+      "RNG_sha256": "3124a372d1babbc0af5a080fdd5acd30280c6d0c203784191d24ac5370e5a09d",
+      "cuda_rng_sha256": "a8f02cd10262012d33a1c2be90b4ab03bbf252d62bb11f5371301bcfccc7b1a7",
+      "run_plan_sha256": "5ae83d9b33435c439de578eb5bd9aee81aa2fc2486c7abcfaf007e0c6aaa78fb",
+      "execution_commit": "0b46600e95d41d84bb9e88e2c354a7dab43f6f6b",
+      "updates": 0,
+      "group": "B",
+      "gpu_uuid": "GPU-4b6871b6-44d4-95df-2b99-6edc39f20b6b",
+      "device": "NVIDIA GeForce RTX 4090"
+    }
+  },
+  "progress_at_capture": {
+    "A": {
+      "committed_log_updates": 310,
+      "last_update": 309,
+      "loss": 12.421984672546387,
+      "native_targets": 2,
+      "auxiliary_targets": 64,
+      "peak_allocated_MiB": 389.49853515625,
+      "peak_reserved_MiB": 428.0
+    },
+    "B": {
+      "committed_log_updates": 341,
+      "last_update": 340,
+      "loss": 12.151577949523926,
+      "native_targets": 0,
+      "auxiliary_targets": 64,
+      "peak_allocated_MiB": 315.36962890625,
+      "peak_reserved_MiB": 354.0
+    }
+  },
+  "processes": {
+    "supervisor_pid": 766105,
+    "workers": {
+      "A": 766118,
+      "B": 766120
+    },
+    "started_at_utc": "2026-12-09T12:22:09.621518+00:00"
+  },
+  "stop_marker_present": false
+}

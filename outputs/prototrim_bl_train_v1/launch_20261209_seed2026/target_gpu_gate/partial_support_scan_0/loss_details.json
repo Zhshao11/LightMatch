@@ -1,0 +1,460 @@
+{
+  "batch_size": 4,
+  "sample_ids": [
+    "synthetic_partial_support_0",
+    "synthetic_partial_support_1",
+    "synthetic_partial_support_2",
+    "synthetic_partial_support_3"
+  ],
+  "pair_details": [
+    {
+      "coarse": 6.706906318664551,
+      "fine": 5.510846138000488,
+      "matchability": 0.6856436133384705,
+      "proto_reg": 0.32990217208862305,
+      "distill": 0.0,
+      "coarse_rows": 365,
+      "reduction": {
+        "coarse_sum": 2448.020751953125,
+        "coarse_count": 365,
+        "native_fine_sum": 0.0,
+        "native_fine_count": 0,
+        "auxiliary_fine_sum": 88.17353820800781,
+        "auxiliary_fine_count": 16,
+        "fine_sum": 88.17353820800781,
+        "fine_count": 16
+      },
+      "native_fine_targets": 0,
+      "training_only_fine_targets": 16,
+      "training_only_ids": [
+        [
+          93,
+          214
+        ],
+        [
+          296,
+          296
+        ],
+        [
+          52,
+          104
+        ],
+        [
+          285,
+          285
+        ],
+        [
+          133,
+          266
+        ],
+        [
+          315,
+          315
+        ],
+        [
+          310,
+          227
+        ],
+        [
+          196,
+          305
+        ],
+        [
+          261,
+          261
+        ],
+        [
+          19,
+          272
+        ],
+        [
+          293,
+          293
+        ],
+        [
+          225,
+          303
+        ],
+        [
+          91,
+          1
+        ],
+        [
+          283,
+          149
+        ],
+        [
+          183,
+          317
+        ],
+        [
+          290,
+          290
+        ]
+      ],
+      "sampling_identity": {
+        "seed": 20261204,
+        "pair_id": "synthetic_partial_support_0",
+        "presentation_token": 0
+      },
+      "auxiliary_seed": "7436445146478112082",
+      "native_path": {
+        "windows": 64,
+        "effective_supervised": 0,
+        "effective_supervision_ratio": 0.0,
+        "loss": 0.0,
+        "sample_id": "synthetic_partial_support_0",
+        "batch_index": 0
+      },
+      "auxiliary_path": {
+        "windows": 16,
+        "effective_supervised": 16,
+        "effective_supervision_ratio": 1.0,
+        "loss": 5.510846138000488,
+        "sample_id": "synthetic_partial_support_0",
+        "batch_index": 0
+      },
+      "coarse_labels": null,
+      "sample_id": "synthetic_partial_support_0",
+      "batch_index": 0
+    },
+    {
+      "coarse": 6.869324207305908,
+      "fine": 6.026246547698975,
+      "matchability": 0.6872327923774719,
+      "proto_reg": 0.3302663564682007,
+      "distill": 0.0,
+      "coarse_rows": 278,
+      "reduction": {
+        "coarse_sum": 1909.672119140625,
+        "coarse_count": 278,
+        "native_fine_sum": 4.589087009429932,
+        "native_fine_count": 1,
+        "auxiliary_fine_sum": 97.85710144042969,
+        "auxiliary_fine_count": 16,
+        "fine_sum": 102.4461898803711,
+        "fine_count": 17
+      },
+      "native_fine_targets": 1,
+      "training_only_fine_targets": 16,
+      "training_only_ids": [
+        [
+          65,
+          70
+        ],
+        [
+          249,
+          12
+        ],
+        [
+          262,
+          262
+        ],
+        [
+          289,
+          289
+        ],
+        [
+          158,
+          290
+        ],
+        [
+          163,
+          293
+        ],
+        [
+          267,
+          14
+        ],
+        [
+          88,
+          318
+        ],
+        [
+          126,
+          316
+        ],
+        [
+          192,
+          207
+        ],
+        [
+          9,
+          312
+        ],
+        [
+          260,
+          260
+        ],
+        [
+          183,
+          204
+        ],
+        [
+          243,
+          130
+        ],
+        [
+          294,
+          294
+        ],
+        [
+          236,
+          168
+        ]
+      ],
+      "sampling_identity": {
+        "seed": 20261204,
+        "pair_id": "synthetic_partial_support_1",
+        "presentation_token": 0
+      },
+      "auxiliary_seed": "7621830967062077270",
+      "native_path": {
+        "windows": 64,
+        "effective_supervised": 1,
+        "effective_supervision_ratio": 0.015625,
+        "loss": 4.589087009429932,
+        "sample_id": "synthetic_partial_support_1",
+        "batch_index": 1
+      },
+      "auxiliary_path": {
+        "windows": 16,
+        "effective_supervised": 16,
+        "effective_supervision_ratio": 1.0,
+        "loss": 6.1160688400268555,
+        "sample_id": "synthetic_partial_support_1",
+        "batch_index": 1
+      },
+      "coarse_labels": null,
+      "sample_id": "synthetic_partial_support_1",
+      "batch_index": 1
+    },
+    {
+      "coarse": 6.85999059677124,
+      "fine": 5.723079204559326,
+      "matchability": 0.6867728233337402,
+      "proto_reg": 0.3162815570831299,
+      "distill": 0.0,
+      "coarse_rows": 384,
+      "reduction": {
+        "coarse_sum": 2634.236328125,
+        "coarse_count": 384,
+        "native_fine_sum": 8.479652404785156,
+        "native_fine_count": 1,
+        "auxiliary_fine_sum": 88.81269073486328,
+        "auxiliary_fine_count": 16,
+        "fine_sum": 97.29234313964844,
+        "fine_count": 17
+      },
+      "native_fine_targets": 1,
+      "training_only_fine_targets": 16,
+      "training_only_ids": [
+        [
+          253,
+          61
+        ],
+        [
+          243,
+          90
+        ],
+        [
+          178,
+          189
+        ],
+        [
+          99,
+          232
+        ],
+        [
+          48,
+          26
+        ],
+        [
+          228,
+          172
+        ],
+        [
+          70,
+          175
+        ],
+        [
+          294,
+          294
+        ],
+        [
+          300,
+          300
+        ],
+        [
+          273,
+          51
+        ],
+        [
+          264,
+          264
+        ],
+        [
+          68,
+          153
+        ],
+        [
+          267,
+          267
+        ],
+        [
+          33,
+          254
+        ],
+        [
+          311,
+          311
+        ],
+        [
+          91,
+          157
+        ]
+      ],
+      "sampling_identity": {
+        "seed": 20261204,
+        "pair_id": "synthetic_partial_support_2",
+        "presentation_token": 0
+      },
+      "auxiliary_seed": "14566362186010199180",
+      "native_path": {
+        "windows": 64,
+        "effective_supervised": 1,
+        "effective_supervision_ratio": 0.015625,
+        "loss": 8.479652404785156,
+        "sample_id": "synthetic_partial_support_2",
+        "batch_index": 2
+      },
+      "auxiliary_path": {
+        "windows": 16,
+        "effective_supervised": 16,
+        "effective_supervision_ratio": 1.0,
+        "loss": 5.550793170928955,
+        "sample_id": "synthetic_partial_support_2",
+        "batch_index": 2
+      },
+      "coarse_labels": null,
+      "sample_id": "synthetic_partial_support_2",
+      "batch_index": 2
+    },
+    {
+      "coarse": 6.692013740539551,
+      "fine": 5.49969482421875,
+      "matchability": 0.6887104511260986,
+      "proto_reg": 0.32563233375549316,
+      "distill": 0.0,
+      "coarse_rows": 295,
+      "reduction": {
+        "coarse_sum": 1974.14404296875,
+        "coarse_count": 295,
+        "native_fine_sum": 0.0,
+        "native_fine_count": 0,
+        "auxiliary_fine_sum": 87.9951171875,
+        "auxiliary_fine_count": 16,
+        "fine_sum": 87.9951171875,
+        "fine_count": 16
+      },
+      "native_fine_targets": 0,
+      "training_only_fine_targets": 16,
+      "training_only_ids": [
+        [
+          90,
+          146
+        ],
+        [
+          69,
+          314
+        ],
+        [
+          201,
+          247
+        ],
+        [
+          31,
+          284
+        ],
+        [
+          197,
+          137
+        ],
+        [
+          64,
+          18
+        ],
+        [
+          280,
+          280
+        ],
+        [
+          282,
+          282
+        ],
+        [
+          11,
+          251
+        ],
+        [
+          319,
+          319
+        ],
+        [
+          313,
+          313
+        ],
+        [
+          259,
+          259
+        ],
+        [
+          317,
+          317
+        ],
+        [
+          119,
+          288
+        ],
+        [
+          290,
+          197
+        ],
+        [
+          81,
+          256
+        ]
+      ],
+      "sampling_identity": {
+        "seed": 20261204,
+        "pair_id": "synthetic_partial_support_3",
+        "presentation_token": 0
+      },
+      "auxiliary_seed": "3104887442042922445",
+      "native_path": {
+        "windows": 62,
+        "effective_supervised": 0,
+        "effective_supervision_ratio": 0.0,
+        "loss": 0.0,
+        "sample_id": "synthetic_partial_support_3",
+        "batch_index": 3
+      },
+      "auxiliary_path": {
+        "windows": 16,
+        "effective_supervised": 16,
+        "effective_supervision_ratio": 1.0,
+        "loss": 5.49969482421875,
+        "sample_id": "synthetic_partial_support_3",
+        "batch_index": 3
+      },
+      "coarse_labels": null,
+      "sample_id": "synthetic_partial_support_3",
+      "batch_index": 3
+    }
+  ],
+  "reduction": "mean_of_independently_normalized_pair_objectives",
+  "real_empty_supervision_pairs": 0,
+  "coarse_rows": 1322,
+  "native_fine_targets": 2,
+  "training_only_fine_targets": 64
+}

@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "execution_commit": "7834d2f676db77aaa0688c50bd523eb7d751ee4e",
+  "cases": 6,
+  "optimizer_steps": 6,
+  "common_initial_state_identical": true,
+  "paired_fixture_tensors_identical": true,
+  "real_image_reads": 0,
+  "teacher_inference": 0,
+  "real_parameter_updates": 0,
+  "synthetic_optimizer_steps": 6,
+  "no_512_claim": true,
+  "no_real_training": true,
+  "no_accuracy_or_timing_claim": true
+}

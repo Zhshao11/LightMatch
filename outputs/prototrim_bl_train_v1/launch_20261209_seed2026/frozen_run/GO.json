@@ -1,0 +1,7 @@
+{
+  "shared_original_state_verified": true,
+  "independent_empty_optimizer_histories": true,
+  "original_CPU_CUDA_RNG_equal": true,
+  "run_plan_sha256": "5ae83d9b33435c439de578eb5bd9aee81aa2fc2486c7abcfaf007e0c6aaa78fb",
+  "released_at_utc": "2026-12-09T12:22:12.630738+00:00"
+}

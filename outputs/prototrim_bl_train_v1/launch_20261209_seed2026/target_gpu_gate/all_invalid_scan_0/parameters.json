@@ -1,0 +1,1222 @@
+{
+  "backbone.optical.0.rbr_dense.conv.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 216,
+    "update_l1": 0.00010378875595051795,
+    "update_max_abs": 9.834766387939453e-07
+  },
+  "backbone.optical.0.rbr_dense.bn.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 24,
+    "update_l1": 7.152557373046875e-05,
+    "update_max_abs": 2.9802322387695312e-06
+  },
+  "backbone.optical.0.rbr_dense.bn.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 0,
+    "update_l1": 0.0,
+    "update_max_abs": 0.0
+  },
+  "backbone.optical.0.rbr_1x1.conv.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 24,
+    "update_l1": 3.667175769805908e-05,
+    "update_max_abs": 2.8014183044433594e-06
+  },
+  "backbone.optical.0.rbr_1x1.bn.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 24,
+    "update_l1": 7.152557373046875e-05,
+    "update_max_abs": 2.9802322387695312e-06
+  },
+  "backbone.optical.0.rbr_1x1.bn.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 0,
+    "update_l1": 0.0,
+    "update_max_abs": 0.0
+  },
+  "backbone.optical.1.rbr_dense.conv.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 10368,
+    "update_l1": 0.0010504262754693627,
+    "update_max_abs": 2.0116567611694336e-07
+  },
+  "backbone.optical.1.rbr_dense.bn.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 48,
+    "update_l1": 0.0001430511474609375,
+    "update_max_abs": 2.9802322387695312e-06
+  },
+  "backbone.optical.1.rbr_dense.bn.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 0,
+    "update_l1": 0.0,
+    "update_max_abs": 0.0
+  },
+  "backbone.optical.1.rbr_1x1.conv.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 1152,
+    "update_l1": 0.00035162013955414295,
+    "update_max_abs": 6.109476089477539e-07
+  },
+  "backbone.optical.1.rbr_1x1.bn.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 48,
+    "update_l1": 0.0001430511474609375,
+    "update_max_abs": 2.9802322387695312e-06
+  },
+  "backbone.optical.1.rbr_1x1.bn.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 0,
+    "update_l1": 0.0,
+    "update_max_abs": 0.0
+  },
+  "backbone.optical.2.rbr_dense.conv.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 41472,
+    "update_l1": 0.002968032844364643,
+    "update_max_abs": 1.4156103134155273e-07
+  },
+  "backbone.optical.2.rbr_dense.bn.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 96,
+    "update_l1": 0.000286102294921875,
+    "update_max_abs": 2.9802322387695312e-06
+  },
+  "backbone.optical.2.rbr_dense.bn.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 0,
+    "update_l1": 0.0,
+    "update_max_abs": 0.0
+  },
+  "backbone.optical.2.rbr_1x1.conv.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 4608,
+    "update_l1": 0.000991564942523837,
+    "update_max_abs": 4.3213367462158203e-07
+  },
+  "backbone.optical.2.rbr_1x1.bn.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 96,
+    "update_l1": 0.000286102294921875,
+    "update_max_abs": 2.9802322387695312e-06
+  },
+  "backbone.optical.2.rbr_1x1.bn.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 0,
+    "update_l1": 0.0,
+    "update_max_abs": 0.0
+  },
+  "backbone.sar.0.rbr_dense.0.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 216,
+    "update_l1": 0.00010743364691734314,
+    "update_max_abs": 9.834766387939453e-07
+  },
+  "backbone.sar.0.rbr_dense.1.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 24,
+    "update_l1": 7.152557373046875e-05,
+    "update_max_abs": 2.9802322387695312e-06
+  },
+  "backbone.sar.0.rbr_dense.1.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 0,
+    "update_l1": 0.0,
+    "update_max_abs": 0.0
+  },
+  "backbone.sar.0.rbr_horiz.0.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 72,
+    "update_l1": 6.135879084467888e-05,
+    "update_max_abs": 1.7285346984863281e-06
+  },
+  "backbone.sar.0.rbr_horiz.1.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 24,
+    "update_l1": 7.152557373046875e-05,
+    "update_max_abs": 2.9802322387695312e-06
+  },
+  "backbone.sar.0.rbr_horiz.1.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 0,
+    "update_l1": 0.0,
+    "update_max_abs": 0.0
+  },
+  "backbone.sar.0.rbr_vert.0.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 72,
+    "update_l1": 6.396637763828039e-05,
+    "update_max_abs": 1.6689300537109375e-06
+  },
+  "backbone.sar.0.rbr_vert.1.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 24,
+    "update_l1": 7.152557373046875e-05,
+    "update_max_abs": 2.9802322387695312e-06
+  },
+  "backbone.sar.0.rbr_vert.1.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 0,
+    "update_l1": 0.0,
+    "update_max_abs": 0.0
+  },
+  "backbone.sar.0.rbr_1x1.0.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 24,
+    "update_l1": 3.658793866634369e-05,
+    "update_max_abs": 2.7418136596679688e-06
+  },
+  "backbone.sar.0.rbr_1x1.1.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 24,
+    "update_l1": 7.152557373046875e-05,
+    "update_max_abs": 2.9802322387695312e-06
+  },
+  "backbone.sar.0.rbr_1x1.1.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 0,
+    "update_l1": 0.0,
+    "update_max_abs": 0.0
+  },
+  "backbone.sar.1.rbr_dense.bn.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 48,
+    "update_l1": 0.0001430511474609375,
+    "update_max_abs": 2.9802322387695312e-06
+  },
+  "backbone.sar.1.rbr_dense.bn.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 0,
+    "update_l1": 0.0,
+    "update_max_abs": 0.0
+  },
+  "backbone.sar.1.rbr_1x1.bn.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 48,
+    "update_l1": 0.0001430511474609375,
+    "update_max_abs": 2.9802322387695312e-06
+  },
+  "backbone.sar.1.rbr_1x1.bn.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 0,
+    "update_l1": 0.0,
+    "update_max_abs": 0.0
+  },
+  "backbone.sar.2.rbr_dense.bn.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 96,
+    "update_l1": 0.000286102294921875,
+    "update_max_abs": 2.9802322387695312e-06
+  },
+  "backbone.sar.2.rbr_dense.bn.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 0,
+    "update_l1": 0.0,
+    "update_max_abs": 0.0
+  },
+  "backbone.sar.2.rbr_1x1.bn.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 96,
+    "update_l1": 0.000286102294921875,
+    "update_max_abs": 2.9802322387695312e-06
+  },
+  "backbone.sar.2.rbr_1x1.bn.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 0,
+    "update_l1": 0.0,
+    "update_max_abs": 0.0
+  },
+  "context.in_proj.0.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 6144,
+    "update_l1": 0.0009372116182930768,
+    "update_max_abs": 3.0547380447387695e-07
+  },
+  "context.in_proj.0.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 64,
+    "update_l1": 9.753159247338772e-06,
+    "update_max_abs": 2.980232238769531e-07
+  },
+  "context.in_proj.1.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 64,
+    "update_l1": 0.00019073486328125,
+    "update_max_abs": 2.9802322387695312e-06
+  },
+  "context.in_proj.1.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 0,
+    "update_l1": 0.0,
+    "update_max_abs": 0.0
+  },
+  "context.compressor.predictor.0.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 2080,
+    "update_l1": 0.00039046668098308146,
+    "update_max_abs": 3.725290298461914e-07
+  },
+  "context.compressor.predictor.0.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 32,
+    "update_l1": 5.780428182333708e-06,
+    "update_max_abs": 3.650784492492676e-07
+  },
+  "context.compressor.predictor.2.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 32,
+    "update_l1": 8.146977052092552e-06,
+    "update_max_abs": 5.066394805908203e-07
+  },
+  "context.compressor.predictor.2.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 1,
+    "update_l1": 2.5331974029541016e-07,
+    "update_max_abs": 2.5331974029541016e-07
+  },
+  "context.router.prototypes": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 1024,
+    "l1": 1.974462904286156e-08,
+    "l2": 8.4929019372737e-10,
+    "changed_elements": 1015,
+    "update_l1": 0.000709970248863101,
+    "update_max_abs": 4.231929779052734e-06
+  },
+  "context.router.blocks.0.tok_k.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 1024,
+    "update_l1": 0.00026993354549631476,
+    "update_max_abs": 5.21540641784668e-07
+  },
+  "context.router.blocks.0.tok_k.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 32,
+    "update_l1": 8.928589522838593e-06,
+    "update_max_abs": 5.21540641784668e-07
+  },
+  "context.router.blocks.0.tok_v.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 1024,
+    "update_l1": 0.00026454764883965254,
+    "update_max_abs": 5.21540641784668e-07
+  },
+  "context.router.blocks.0.tok_v.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 32,
+    "update_l1": 8.614850230515003e-06,
+    "update_max_abs": 5.21540641784668e-07
+  },
+  "context.router.blocks.0.proto_q.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 1024,
+    "update_l1": 0.0002650527167133987,
+    "update_max_abs": 5.21540641784668e-07
+  },
+  "context.router.blocks.0.proto_q.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 32,
+    "update_l1": 8.108559995889664e-06,
+    "update_max_abs": 5.21540641784668e-07
+  },
+  "context.router.blocks.0.proto_cross.q.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 1024,
+    "update_l1": 0.00026815023738890886,
+    "update_max_abs": 5.21540641784668e-07
+  },
+  "context.router.blocks.0.proto_cross.q.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 32,
+    "update_l1": 8.636154234409332e-06,
+    "update_max_abs": 5.066394805908203e-07
+  },
+  "context.router.blocks.0.proto_cross.k.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 1024,
+    "update_l1": 0.0002652190742082894,
+    "update_max_abs": 5.21540641784668e-07
+  },
+  "context.router.blocks.0.proto_cross.k.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 32,
+    "update_l1": 9.074807167053223e-06,
+    "update_max_abs": 4.917383193969727e-07
+  },
+  "context.router.blocks.0.proto_cross.v.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 1024,
+    "update_l1": 0.00026790431002154946,
+    "update_max_abs": 5.21540641784668e-07
+  },
+  "context.router.blocks.0.proto_cross.v.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 32,
+    "update_l1": 8.367002010345459e-06,
+    "update_max_abs": 5.066394805908203e-07
+  },
+  "context.router.blocks.0.proto_cross.out.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 1024,
+    "update_l1": 0.00027339858934283257,
+    "update_max_abs": 5.21540641784668e-07
+  },
+  "context.router.blocks.0.proto_cross.out.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 32,
+    "update_l1": 8.556526154279709e-06,
+    "update_max_abs": 5.066394805908203e-07
+  },
+  "context.router.blocks.0.gate_mlp.0.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 3072,
+    "update_l1": 0.00047142402036115527,
+    "update_max_abs": 3.0547380447387695e-07
+  },
+  "context.router.blocks.0.gate_mlp.0.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 32,
+    "update_l1": 5.699228495359421e-06,
+    "update_max_abs": 2.980232238769531e-07
+  },
+  "context.router.blocks.0.gate_mlp.2.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 32,
+    "update_l1": 7.909024134278297e-06,
+    "update_max_abs": 5.066394805908203e-07
+  },
+  "context.router.blocks.0.gate_mlp.2.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 1,
+    "update_l1": 4.470348358154297e-07,
+    "update_max_abs": 4.470348358154297e-07
+  },
+  "context.router.blocks.0.norm_sem.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 32,
+    "update_l1": 9.5367431640625e-05,
+    "update_max_abs": 2.9802322387695312e-06
+  },
+  "context.router.blocks.0.norm_sem.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 0,
+    "update_l1": 0.0,
+    "update_max_abs": 0.0
+  },
+  "context.router.blocks.0.ffn_sem.0.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 2048,
+    "update_l1": 0.0005492717609740794,
+    "update_max_abs": 5.21540641784668e-07
+  },
+  "context.router.blocks.0.ffn_sem.0.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 64,
+    "update_l1": 1.5830621123313904e-05,
+    "update_max_abs": 5.21540641784668e-07
+  },
+  "context.router.blocks.0.ffn_sem.2.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 2048,
+    "update_l1": 0.00038475863402709365,
+    "update_max_abs": 3.725290298461914e-07
+  },
+  "context.router.blocks.0.ffn_sem.2.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 32,
+    "update_l1": 6.672809831798077e-06,
+    "update_max_abs": 3.725290298461914e-07
+  },
+  "context.router.blocks.0.norm_sem2.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 32,
+    "update_l1": 9.5367431640625e-05,
+    "update_max_abs": 2.9802322387695312e-06
+  },
+  "context.router.blocks.0.norm_sem2.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 0,
+    "update_l1": 0.0,
+    "update_max_abs": 0.0
+  },
+  "context.router.blocks.0.sem_to_struct.0.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 1024,
+    "update_l1": 0.00026752467965707183,
+    "update_max_abs": 5.21540641784668e-07
+  },
+  "context.router.blocks.0.sem_to_struct.0.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 32,
+    "update_l1": 7.70576298236847e-06,
+    "update_max_abs": 5.21540641784668e-07
+  },
+  "context.router.blocks.0.ffn_struct.0.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 2048,
+    "update_l1": 0.0005355774192139506,
+    "update_max_abs": 5.21540641784668e-07
+  },
+  "context.router.blocks.0.ffn_struct.0.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 64,
+    "update_l1": 1.7902813851833344e-05,
+    "update_max_abs": 5.21540641784668e-07
+  },
+  "context.router.blocks.0.ffn_struct.2.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 2048,
+    "update_l1": 0.0003825851599685848,
+    "update_max_abs": 3.725290298461914e-07
+  },
+  "context.router.blocks.0.ffn_struct.2.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 32,
+    "update_l1": 6.610876880586147e-06,
+    "update_max_abs": 3.725290298461914e-07
+  },
+  "context.router.blocks.0.norm_struct.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 32,
+    "update_l1": 9.5367431640625e-05,
+    "update_max_abs": 2.9802322387695312e-06
+  },
+  "context.router.blocks.0.norm_struct.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 0,
+    "update_l1": 0.0,
+    "update_max_abs": 0.0
+  },
+  "context.router.blocks.1.tok_k.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 1024,
+    "update_l1": 0.0002763376396615058,
+    "update_max_abs": 5.21540641784668e-07
+  },
+  "context.router.blocks.1.tok_k.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 32,
+    "update_l1": 8.153030648827553e-06,
+    "update_max_abs": 5.066394805908203e-07
+  },
+  "context.router.blocks.1.tok_v.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 1024,
+    "update_l1": 0.00026590898050926626,
+    "update_max_abs": 5.21540641784668e-07
+  },
+  "context.router.blocks.1.tok_v.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 32,
+    "update_l1": 8.497212547808886e-06,
+    "update_max_abs": 5.066394805908203e-07
+  },
+  "context.router.blocks.1.proto_q.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 1024,
+    "update_l1": 0.00027391506591811776,
+    "update_max_abs": 5.21540641784668e-07
+  },
+  "context.router.blocks.1.proto_q.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 32,
+    "update_l1": 8.755363523960114e-06,
+    "update_max_abs": 5.21540641784668e-07
+  },
+  "context.router.blocks.1.proto_cross.q.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 1024,
+    "update_l1": 0.0002654783893376589,
+    "update_max_abs": 5.21540641784668e-07
+  },
+  "context.router.blocks.1.proto_cross.q.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 32,
+    "update_l1": 9.082832548301667e-06,
+    "update_max_abs": 5.21540641784668e-07
+  },
+  "context.router.blocks.1.proto_cross.k.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 1024,
+    "update_l1": 0.000265079434029758,
+    "update_max_abs": 5.21540641784668e-07
+  },
+  "context.router.blocks.1.proto_cross.k.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 32,
+    "update_l1": 8.521601557731628e-06,
+    "update_max_abs": 5.066394805908203e-07
+  },
+  "context.router.blocks.1.proto_cross.v.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 1024,
+    "update_l1": 0.00026798067847266793,
+    "update_max_abs": 5.21540641784668e-07
+  },
+  "context.router.blocks.1.proto_cross.v.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 32,
+    "update_l1": 8.688308298587799e-06,
+    "update_max_abs": 4.917383193969727e-07
+  },
+  "context.router.blocks.1.proto_cross.out.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 1024,
+    "update_l1": 0.0002689208195079118,
+    "update_max_abs": 5.21540641784668e-07
+  },
+  "context.router.blocks.1.proto_cross.out.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 32,
+    "update_l1": 9.473325917497277e-06,
+    "update_max_abs": 5.21540641784668e-07
+  },
+  "context.router.blocks.1.gate_mlp.0.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 3072,
+    "update_l1": 0.0004636863595806062,
+    "update_max_abs": 3.0547380447387695e-07
+  },
+  "context.router.blocks.1.gate_mlp.0.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 32,
+    "update_l1": 4.574190825223923e-06,
+    "update_max_abs": 2.980232238769531e-07
+  },
+  "context.router.blocks.1.gate_mlp.2.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 32,
+    "update_l1": 7.472001016139984e-06,
+    "update_max_abs": 5.21540641784668e-07
+  },
+  "context.router.blocks.1.gate_mlp.2.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 1,
+    "update_l1": 1.9371509552001953e-07,
+    "update_max_abs": 1.9371509552001953e-07
+  },
+  "context.router.blocks.1.norm_sem.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 32,
+    "update_l1": 9.5367431640625e-05,
+    "update_max_abs": 2.9802322387695312e-06
+  },
+  "context.router.blocks.1.norm_sem.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 0,
+    "update_l1": 0.0,
+    "update_max_abs": 0.0
+  },
+  "context.router.blocks.1.ffn_sem.0.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 2048,
+    "update_l1": 0.000532944337464869,
+    "update_max_abs": 5.21540641784668e-07
+  },
+  "context.router.blocks.1.ffn_sem.0.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 64,
+    "update_l1": 1.4912337064743042e-05,
+    "update_max_abs": 5.21540641784668e-07
+  },
+  "context.router.blocks.1.ffn_sem.2.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 2048,
+    "update_l1": 0.00038280131411738694,
+    "update_max_abs": 3.725290298461914e-07
+  },
+  "context.router.blocks.1.ffn_sem.2.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 32,
+    "update_l1": 6.183458026498556e-06,
+    "update_max_abs": 3.650784492492676e-07
+  },
+  "context.router.blocks.1.norm_sem2.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 32,
+    "update_l1": 9.5367431640625e-05,
+    "update_max_abs": 2.9802322387695312e-06
+  },
+  "context.router.blocks.1.norm_sem2.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 0,
+    "update_l1": 0.0,
+    "update_max_abs": 0.0
+  },
+  "context.router.blocks.1.sem_to_struct.0.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 1024,
+    "update_l1": 0.0002726094098761678,
+    "update_max_abs": 5.21540641784668e-07
+  },
+  "context.router.blocks.1.sem_to_struct.0.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 32,
+    "update_l1": 8.678995072841644e-06,
+    "update_max_abs": 5.21540641784668e-07
+  },
+  "context.router.blocks.1.ffn_struct.0.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 2048,
+    "update_l1": 0.0005311348359100521,
+    "update_max_abs": 5.21540641784668e-07
+  },
+  "context.router.blocks.1.ffn_struct.0.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 64,
+    "update_l1": 1.5557976439595222e-05,
+    "update_max_abs": 5.21540641784668e-07
+  },
+  "context.router.blocks.1.ffn_struct.2.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 2048,
+    "update_l1": 0.0003810104390140623,
+    "update_max_abs": 3.725290298461914e-07
+  },
+  "context.router.blocks.1.ffn_struct.2.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 32,
+    "update_l1": 5.636829882860184e-06,
+    "update_max_abs": 3.501772880554199e-07
+  },
+  "context.router.blocks.1.norm_struct.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 32,
+    "update_l1": 9.5367431640625e-05,
+    "update_max_abs": 2.9802322387695312e-06
+  },
+  "context.router.blocks.1.norm_struct.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 0,
+    "update_l1": 0.0,
+    "update_max_abs": 0.0
+  },
+  "coarse.dustbin": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 0,
+    "update_l1": 0.0,
+    "update_max_abs": 0.0
+  },
+  "coarse.project.weight": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 2048,
+    "update_l1": 0.00037426070775836706,
+    "update_max_abs": 3.725290298461914e-07
+  },
+  "coarse.project.bias": {
+    "present": true,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 32,
+    "update_l1": 5.7141296565532684e-06,
+    "update_max_abs": 3.650784492492676e-07
+  },
+  "fine.enhance.0.weight": {
+    "present": false,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 0,
+    "update_l1": 0.0,
+    "update_max_abs": 0.0
+  },
+  "fine.enhance.0.bias": {
+    "present": false,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 0,
+    "update_l1": 0.0,
+    "update_max_abs": 0.0
+  },
+  "fine.enhance.2.weight": {
+    "present": false,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 0,
+    "update_l1": 0.0,
+    "update_max_abs": 0.0
+  },
+  "fine.enhance.2.bias": {
+    "present": false,
+    "finite": true,
+    "nonzero_elements": 0,
+    "l1": 0.0,
+    "l2": 0.0,
+    "changed_elements": 0,
+    "update_l1": 0.0,
+    "update_max_abs": 0.0
+  }
+}

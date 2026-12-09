@@ -1,0 +1,47 @@
+{
+  "stage": "after_step",
+  "optimizer_steps": 1,
+  "memory": {
+    "before_allocation": {
+      "allocated_MiB": 0.0,
+      "reserved_MiB": 0.0,
+      "peak_allocated_MiB": 0.0,
+      "peak_reserved_MiB": 0.0
+    },
+    "model_inputs_optimizer_no_moments": {
+      "allocated_MiB": 3.53857421875,
+      "reserved_MiB": 4.0,
+      "peak_allocated_MiB": 3.53857421875,
+      "peak_reserved_MiB": 4.0
+    },
+    "after_forward": {
+      "allocated_MiB": 242.58837890625,
+      "reserved_MiB": 260.0,
+      "peak_allocated_MiB": 243.3388671875,
+      "peak_reserved_MiB": 260.0
+    },
+    "after_full_training_loss": {
+      "allocated_MiB": 260.9951171875,
+      "reserved_MiB": 280.0,
+      "peak_allocated_MiB": 267.20166015625,
+      "peak_reserved_MiB": 280.0
+    },
+    "after_backward": {
+      "allocated_MiB": 93.68017578125,
+      "reserved_MiB": 352.0,
+      "peak_allocated_MiB": 306.04638671875,
+      "peak_reserved_MiB": 352.0
+    },
+    "after_optimizer_step": {
+      "allocated_MiB": 94.71240234375,
+      "reserved_MiB": 352.0,
+      "peak_allocated_MiB": 306.04638671875,
+      "peak_reserved_MiB": 352.0
+    }
+  },
+  "counts": {
+    "real_image_read_attempts": 0,
+    "teacher_calls": 0,
+    "optimizer_steps": 1
+  }
+}
