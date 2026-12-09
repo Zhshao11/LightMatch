@@ -1,0 +1,115 @@
+{
+  "at_utc": "2026-12-09T12:48:07.436211+00:00",
+  "stop_exists": false,
+  "status.json": {
+    "status": "TRAINING",
+    "timestamp_utc": "2026-12-09T12:47:43.486073+00:00",
+    "workers": {
+      "A": 789732,
+      "B": 789734
+    }
+  },
+  "processes.json": {
+    "supervisor_pid": 789709,
+    "workers": {
+      "A": 789732,
+      "B": 789734
+    },
+    "started_at_utc": "2026-12-09T12:47:39.478985+00:00"
+  },
+  "A/status.json": {
+    "status": "RUNNING",
+    "group": "A",
+    "epoch": 3,
+    "next_batch": 75,
+    "updates": 825,
+    "last_loss": 11.523309707641602,
+    "native_targets": 0,
+    "auxiliary_targets": 64,
+    "last_lr": 9.958410864918062e-05,
+    "updated_at_utc": "2026-12-09T12:48:06.147201+00:00"
+  },
+  "B/status.json": {
+    "status": "RUNNING",
+    "group": "B",
+    "epoch": 3,
+    "next_batch": 225,
+    "updates": 975,
+    "last_loss": 11.231332778930664,
+    "native_targets": 0,
+    "auxiliary_targets": 64,
+    "last_lr": 9.9260623243047e-05,
+    "updated_at_utc": "2026-12-09T12:48:00.490415+00:00"
+  },
+  "interruptions/20261209T124737Z/resume_authorization_and_checks.json": {
+    "at_utc": "2026-12-09T12:47:37.805289+00:00",
+    "reason": "user authorized resume on currently idle cards; prior GPU3 occupant has exited",
+    "device_change": false,
+    "other_gpus_busy": true,
+    "resume_same_run": true,
+    "recipe_budget_unchanged": true,
+    "execution_commit": "0b46600e95d41d84bb9e88e2c354a7dab43f6f6b",
+    "run_plan_sha256": "5ae83d9b33435c439de578eb5bd9aee81aa2fc2486c7abcfaf007e0c6aaa78fb",
+    "pre_resume": {
+      "A": {
+        "updates": 798,
+        "epoch_zero_based": 2,
+        "next_batch": 48,
+        "recovery_sha256": "84f1b5d67b950cc972b731be69eba5e415092a0122af6780c2bcc190af830a44",
+        "gpu_uuid": "GPU-c1ffb40c-539f-60cf-42d4-89bb5c25fe9d",
+        "model_optimizer_finite": true,
+        "identity_verified": true
+      },
+      "B": {
+        "updates": 950,
+        "epoch_zero_based": 2,
+        "next_batch": 200,
+        "recovery_sha256": "c153d3d4c4cafdd83fc4fb2f4499a0a702417911c5bcf9a18be31b300fde3c88",
+        "gpu_uuid": "GPU-4b6871b6-44d4-95df-2b99-6edc39f20b6b",
+        "model_optimizer_finite": true,
+        "identity_verified": true
+      }
+    },
+    "archived_stop": {
+      "status": "FAILURE",
+      "group": null,
+      "mode": "supervise",
+      "at": "2026-12-09T12:31:45.209967+00:00"
+    },
+    "archive": "/mnt/sda/zhushihao/LightMatch/.local/prototrim_bl_train_v1/run_20261209_seed2026/interruptions/20261209T124737Z",
+    "supervisor_pid": 789709
+  },
+  "A_resume_events": [
+    {
+      "at": "2026-12-09T12:47:42.843488+00:00",
+      "progress_updates": 798,
+      "incomplete_batch_policy": "replay from persisted cleared boundary under original token"
+    }
+  ],
+  "A_console_tail": [
+    "    raise RuntimeError(\"Paired run stop marker exists; no automatic recipe fallback\")",
+    "RuntimeError: Paired run stop marker exists; no automatic recipe fallback",
+    "",
+    "/mnt/sda/zhushihao/data/anaconda3/envs/py3.10/lib/python3.10/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.",
+    "  import pynvml  # type: ignore[import]",
+    "A epoch=3/30 update=800/11250 loss=11.409635",
+    "A epoch=3/30 update=825/11250 loss=11.523310"
+  ],
+  "B_resume_events": [
+    {
+      "at": "2026-12-09T12:47:43.238229+00:00",
+      "progress_updates": 950,
+      "incomplete_batch_policy": "replay from persisted cleared boundary under original token"
+    }
+  ],
+  "B_console_tail": [
+    "  File \"/mnt/sda/zhushihao/LightMatch/.local/prototrim_bl_train_v1/execution_v2/src/lightmatch/evaluation/registration_metrics.py\", line 429, in gpu_exclusive",
+    "    raise RuntimeError('GPU not exclusive; discard this measurement: '",
+    "RuntimeError: GPU not exclusive; discard this measurement: [775030]",
+    "",
+    "/mnt/sda/zhushihao/data/anaconda3/envs/py3.10/lib/python3.10/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.",
+    "  import pynvml  # type: ignore[import]",
+    "B epoch=3/30 update=975/11250 loss=11.231333"
+  ],
+  "gpu_processes": "GPU-7e84a85b-221b-2ac2-5a73-22ace2cc0f4c, 611354, 17830 MiB\nGPU-4d3e632e-f33a-916f-b5f7-861349229195, 611355, 17886 MiB\nGPU-c1ffb40c-539f-60cf-42d4-89bb5c25fe9d, 789732, 1044 MiB\nGPU-4b6871b6-44d4-95df-2b99-6edc39f20b6b, 789734, 944 MiB\nGPU-0b96afe0-72d6-720f-826f-e822d3103aae, 777266, 776 MiB\nGPU-55ad72df-d420-d541-c138-16f58cb7abd5, 3596119, 818 MiB\nGPU-55ad72df-d420-d541-c138-16f58cb7abd5, 586315, 17810 MiB\nGPU-72100d30-413c-d44f-eae9-93e758cb5b9c, 586316, 17846 MiB\n"
+}
