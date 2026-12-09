@@ -275,7 +275,8 @@ def prepare(args):
         reference_hashes={p.name: sha(p) for p in Path(args.references).glob("*.json")},
         dataset_root=str(Path(args.dataset).resolve()),
         reference_root=str(Path(args.references).resolve()), datasets=ds.audit,
-        dataset_transfer_verification_sha256=sha(ROOT / ".local/bl_transfer_20261209_v1/verification.json"),
+        dataset_transfer_verification_file=str(Path(args.references).parent / "verification.json"),
+        dataset_transfer_verification_sha256=sha(Path(args.references).parent / "verification.json"),
         groups=groups, common_original_state_sha256=shared_hash, scan_only_keys=extra,
         only_runtime_overrides_from_planned_config={
             "execution.allow_formal_training": True, "execution.protocol_only": False},
@@ -314,6 +315,7 @@ def identity_for(plan, label, out):
 
 
 def worker(args):
+    wall_start = time.perf_counter()
     import torch
     from lightmatch.models.matcher import LightMatch
     from lightmatch.batching import collate_training_pairs
@@ -389,7 +391,6 @@ def worker(args):
             raise TimeoutError("Other worker did not reach original step0 barrier")
         time.sleep(0.25)
     model.train()
-    wall_start = time.perf_counter()
     groups = read(ROOT / "protocols/subsets/groups.json")
     torch.cuda.reset_peak_memory_stats()
     while progress["epoch"] < 30:
@@ -440,6 +441,7 @@ def worker(args):
                 lr = update_lr(u, 375)
                 for param_group in opt.param_groups:
                     param_group["lr"] = lr
+                stop_check(out)
                 opt.step()
                 opt.zero_grad(set_to_none=True)
                 if not finite_tree(model.state_dict()) or not finite_tree(opt.state_dict()):
@@ -491,7 +493,9 @@ def worker(args):
                 del samples, inputs, matrices, masks, output, details, loss, pair_records, pair, f0, record
         if progress["epoch_candidate_total"] == 0 or progress["epoch_native_target_total"] == 0:
             raise RuntimeError("Epoch has zero native candidates or native effective fine targets")
+        io_start = time.perf_counter()
         save_run_checkpoint(directory / f"epoch_{epoch+1:02d}_train.pt", model, opt, progress, identity, "cuda:0")
+        progress["timing"]["checkpoint_seconds"] += time.perf_counter()-io_start
         torch.cuda.synchronize()
         validation_start = time.perf_counter()
         rows = []
@@ -504,8 +508,8 @@ def worker(args):
                             sample["evaluation_support_mask0"][0].numpy(),
                             sample["evaluation_support_mask1"][0].numpy()))
         torch.cuda.synchronize()
-        validation_seconds = time.perf_counter()-validation_start
         summary = summarize_module(rows, [r["pair_id"] for r in ds.roles["module_val"]], groups)
+        validation_seconds = time.perf_counter()-validation_start
         successes = sum(r["rmse_px"] is not None and r["rmse_px"] < 5 for r in rows)
         better = successes > progress["best_successes"]
         if better:
@@ -520,6 +524,7 @@ def worker(args):
             schedule_sha256=schedule_hash, validation_seconds=validation_seconds,
             timing=progress["timing"], invocation_wall_seconds=time.perf_counter()-wall_start,
             source_commit=plan["execution_commit"], model_state_sha256=state_hash(model))
+        io_start = time.perf_counter()
         write(directory / f"validation_epoch_{epoch+1:02d}.json", dict(rows=rows, **epoch_record))
         write(directory / f"epoch_{epoch+1:02d}.json", epoch_record)
         progress.update(epoch=epoch+1, next_batch=0, phase="train",
@@ -529,6 +534,7 @@ def worker(args):
         if better:
             shutil.copyfile(directory / f"epoch_{epoch+1:02d}.pt", directory / "best.pt")
         save_run_checkpoint(recovery, model, opt, progress, identity, "cuda:0")
+        progress["timing"]["checkpoint_seconds"] += time.perf_counter()-io_start
         write(directory / "status.json", dict(status="TRAINING_COMPLETE" if epoch == 29 else "RUNNING",
               group=label, epochs_complete=epoch+1, updates=progress["updates"],
               best_epoch=progress["best_epoch"], best_SR5=progress["best_sr"], updated_at_utc=now()))
@@ -551,6 +557,11 @@ def worker(args):
         name: dict(path=str(directory / name), sha256=sha(directory / name))
         for name in ["step0.pt", "best.pt", "last.pt"] +
                     [f"epoch_{e:02d}.pt" for e in range(1, 31)]})
+    write(directory / "worker_timing.json", dict(
+        group=label, completed_update_and_validation_totals=progress["timing"],
+        current_invocation_total_wall_seconds=time.perf_counter()-wall_start,
+        total_wall_boundary="worker function entry including original preparation/barrier, through final checkpoint hashing",
+        comparison="fixed11250 updates; no equal-wall-time budget or system speed claim"))
     print(f"{label} COMPLETE: fixed30 epochs; test316 remains sealed", flush=True)
 
 
