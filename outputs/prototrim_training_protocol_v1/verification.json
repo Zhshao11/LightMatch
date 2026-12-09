@@ -1,14 +1,23 @@
 {
-  "status": "PASS_DOCUMENT_METADATA_CONSISTENCY_ONLY",
+  "status": "PASS_FROZEN_PROTOCOL_DOCUMENT_CONSISTENCY",
   "model_execution": false,
   "network_loss_config_protocol_diff": false,
-  "pending_choices_not_silently_filled": true,
-  "server_anchor_and_local55_hashes_match": true,
+  "confirmed_choices_recorded": true,
+  "planned_configs_only_differ_in_scan": true,
+  "protocol_frozen": true,
+  "training_authorized": false,
+  "initialization_constructed": false,
+  "future_runtime_hashes_not_fabricated": true,
+  "anchor_source55_hashes_unchanged": true,
   "metadata_counts_verified": [
     1500,
     176,
     316
   ],
+  "lr_arithmetic_endpoint_checks": "PASS_STANDARD_LIBRARY_ONLY",
+  "per_group_updates": 11250,
+  "total_updates": 22500,
   "real_image_reads": 0,
-  "optimizer_steps": 0
+  "optimizer_steps": 0,
+  "GPU_contexts": 0
 }

@@ -1,0 +1,19 @@
+{
+  "schema": "prototrim.planned_lr_arithmetic_check.v1",
+  "calculation_only": true,
+  "optimizer_or_scheduler_created": false,
+  "S": 375,
+  "T_per_group": 11250,
+  "W": 375,
+  "total_updates_both_groups": 22500,
+  "planned_updates_u0_to_Tminus1": true,
+  "endpoints": {
+    "0": 1e-06,
+    "374": 0.0001,
+    "375": 0.0001,
+    "11249": 1e-06
+  },
+  "trajectory_canonical_sha256": "6886aa26e5665dd57ffe1c8c65695ae879ef0e0ff38a9446b84340a3b63df437",
+  "trajectory_serialization": "json.dumps(list_of_binary64_lr_values,sort_keys=True,separators=(comma,colon),ensure_ascii=True); this is a planned trajectory, not an actual training log",
+  "same_trajectory_for_A_and_B": true
+}

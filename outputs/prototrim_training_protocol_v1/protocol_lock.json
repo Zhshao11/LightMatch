@@ -1,0 +1,26 @@
+{
+  "schema": "prototrim.protocol_document_lock.v1",
+  "status": "PROTOCOL_FROZEN_TRAINING_NOT_AUTHORIZED",
+  "anchor_commit": "dbad6532d2f6fcc20d462782b1b22ff65d9d0b96",
+  "revision": 2,
+  "training_authorized": false,
+  "protocol_file_sha256": "04d99191587589232c31cf284150f4550cc6bf4d6a69484852a0608cd7489145",
+  "protocol_canonical_sha256": "af6cf12866ac295e5fb59296cb672bc810c6039b17be8ec1755bebab65a2f7d5",
+  "planned_config_canonical_sha256": {
+    "A": "18f4500764d90485318ddc7950d9875223ff7c638c106c8a3f054f18e8a4468b",
+    "B": "01c53e586eb1243eeb44cf7ba91c2595f6f373784764c59db92c45c6d6bab887"
+  },
+  "files": {
+    "protocol.json": "04d99191587589232c31cf284150f4550cc6bf4d6a69484852a0608cd7489145",
+    "PROTOCOL_zh.md": "bb4b3a4ae05f63aa11242e9478213df1f0d4c94416a3ed515d957cf8cc203d95",
+    "CONFIRMATION.md": "b7ce7cd8b6788f51fc2755ae8c3d65d69b47febaec58dbba426d14524ed0c444",
+    "planned_group_configs.json": "c13978b5755bfe23e70631be5f74353ec083ad9e7332ef31bf3134e155d969c2",
+    "lr_plan_summary.json": "cd238626f7e37de6cd36c1dc870b88b9463adce9e8c6741972ba1049621ac6e7",
+    "server_identity.json": "f1821ab7cacf7309171e1a01dc723019338f73e86329cc1546d90add1e78e5cc",
+    "data_metadata_verification.json": "7f22c646f2c872e73ea9ccb48b7f5f1a81657f979c387d924bd0d9a3c4229224"
+  },
+  "not_an_execution_identity": true,
+  "actual_training_execution_commit": null,
+  "actual_step0_hashes": null,
+  "modification_policy": "Any future recipe change requires a distinct protocol revision and identity; this lock grants no training authorization."
+}

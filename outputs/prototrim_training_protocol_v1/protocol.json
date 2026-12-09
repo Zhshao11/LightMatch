@@ -1,6 +1,6 @@
 {
   "schema": "lightmatch.prototrim_training_protocol.v1",
-  "status": "INVARIANTS_FROZEN_DECISIONS_PENDING_NOT_EXECUTABLE",
+  "status": "PROTOCOL_FROZEN_TRAINING_NOT_AUTHORIZED",
   "anchor_commit": "dbad6532d2f6fcc20d462782b1b22ff65d9d0b96",
   "scope": "documents/metadata only; no network edits, model construction, images, GPU or training",
   "training_authorized": false,
@@ -311,27 +311,104 @@
     "identical_preprocessing_augmentation_optimizer_schedule_budget": true,
     "identical_candidate_rules_and_geometry_backend": true,
     "checks": "per-epoch ordered sample_id/token digest equality, matching update/LR logs; no run-dependent RNG for data order",
-    "analysis": "per-variant best selected independently by development strict SR@5px; a single paired seed is descriptive, not a multi-seed accuracy claim"
+    "analysis": "per-variant best selected independently by development strict SR@5px; a single paired seed is descriptive, not a multi-seed accuracy claim",
+    "equal_update_budget": true,
+    "equal_wall_time_budget": false,
+    "enforce_equal_candidate_counts": false,
+    "enforce_equal_candidate_ids": false,
+    "record_actual_native_candidates_and_refinement_counts": true,
+    "no_group_specific_extra_training": true,
+    "single_seed_limit": "one paired seed is descriptive; no cross-seed stability or proven-convergence claim",
+    "wall_time": {
+      "per_group": [
+        "training epoch wall time, including loading, forward, full loss, backward and optimizer step",
+        "development validation wall time",
+        "checkpoint I/O wall time",
+        "total run wall time, including preparation/validation/I/O"
+      ],
+      "timing_boundary": "host monotonic clock; synchronize the selected CUDA device at phase boundaries; no extra timed forwards or test access",
+      "not_a_system_speed_benchmark": true
+    }
   },
   "confirmed_choices": {
-    "objective": null,
-    "initialization": null,
-    "seed": null,
-    "optimizer": null,
-    "learning_rate": null,
-    "epochs": null,
-    "total_updates": null,
-    "checkpoint_policy": null
+    "objective": "paired controlled scan-on versus scan-off under equal update budget",
+    "initialization": {
+      "source": "fresh CPU PyTorch random construction",
+      "seed": 2026,
+      "pretrained_or_trained_checkpoint": null,
+      "shared_state": "construct original A before any forward/backward/update; derive full B expected keys from A excluding only context.mamba.*; strict=True complete load; verify exact equality of all shared parameters and relevant buffers, including deterministic nonpersistent buffers",
+      "load_scope": "no external weights; all trainable from start",
+      "scan_specific_rule": "CPU manual_seed(2026); construct scan-on A with pinned original module construction order and default initializers; keep its original context.mamba.* values",
+      "independent_optimizer_scheduler": "fresh optimizer and LR-control state for each group; optimizer history empty, planned update cursor zero; never restore synthetic or historical state",
+      "post_construction_rng": "reset Python/NumPy/Torch/target CUDA training RNG to 2026 independently for each group after construction, loading and device placement; record original RNG state",
+      "external_checkpoint_load": false,
+      "synthetic_checkpoint_load": false,
+      "historical_foundation_load": false,
+      "parameter_aliasing": "preserve and verify shared convolution Parameter identity before and after device placement"
+    },
+    "seed": 2026,
+    "optimizer": {
+      "name": "AdamW",
+      "lr_peak": 0.0001,
+      "lr_min": 1e-06,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0001,
+      "groups": "all unique trainable parameters, including bias/norm"
+    },
+    "learning_rate": {
+      "u_range": "0..11249",
+      "warmup": "1e-6+(1e-4-1e-6)*u/(375-1) for u<375",
+      "cosine": "1e-6+0.5*(1e-4-1e-6)*(1+cos(pi*(u-375)/(11250-1-375))) for u>=375",
+      "apply": "before optimizer.step, no stacked scheduler"
+    },
+    "epochs": 30,
+    "total_updates": 11250,
+    "total_updates_both_variants": 22500,
+    "checkpoint_policy": [
+      "original_step0",
+      "every_completed_update_recovery_overwrite_own_run_only",
+      "every_epoch_full_state",
+      "best",
+      "last"
+    ]
   },
-  "proposal": {
-    "status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+  "launch_blockers": [
+    "explicit future authorization to implement/run the real training stage is absent",
+    "future launcher must support proto auxiliary full loss, teacher-off config and new group/run identities; old foundation_train30 runner is v0-specific",
+    "before any later launch: bind actual execution commit, fully expanded actual config, original step0/shared initial-state hashes, resource/storage preflight and all run identity hashes"
+  ],
+  "sealed_test_override": "User seal overrides historical module_v3 automatic-test wording; original protocol file remains unchanged",
+  "counts": {
+    "real_image_reads": 0,
+    "teacher_inference": 0,
+    "model_instantiations": 0,
+    "optimizer_steps": 0,
+    "network_changes": 0
+  },
+  "revision": 2,
+  "confirmation_date": "2026-12-09",
+  "previous_protocol_delivery_commit": "46a8c5b0a175afd1d6410f2be681cc8c103ffa40",
+  "protocol_frozen": true,
+  "frozen_recipe": {
+    "status": "FROZEN_PROTOCOL_ONLY_TRAINING_NOT_AUTHORIZED",
     "objective": "paired scan-on/off comparison",
     "initialization": {
       "source": "fresh CPU PyTorch random construction",
       "seed": 2026,
       "pretrained_or_trained_checkpoint": null,
-      "shared_state": "construct scan-on original state; strict-load every non-mamba key into scan-off; verify tied parameters and common initial state SHA256; save separate original step0",
-      "load_scope": "no external weights; all trainable from start"
+      "shared_state": "construct original A before any forward/backward/update; derive full B expected keys from A excluding only context.mamba.*; strict=True complete load; verify exact equality of all shared parameters and relevant buffers, including deterministic nonpersistent buffers",
+      "load_scope": "no external weights; all trainable from start",
+      "scan_specific_rule": "CPU manual_seed(2026); construct scan-on A with pinned original module construction order and default initializers; keep its original context.mamba.* values",
+      "independent_optimizer_scheduler": "fresh optimizer and LR-control state for each group; optimizer history empty, planned update cursor zero; never restore synthetic or historical state",
+      "post_construction_rng": "reset Python/NumPy/Torch/target CUDA training RNG to 2026 independently for each group after construction, loading and device placement; record original RNG state",
+      "external_checkpoint_load": false,
+      "synthetic_checkpoint_load": false,
+      "historical_foundation_load": false,
+      "parameter_aliasing": "preserve and verify shared convolution Parameter identity before and after device placement"
     },
     "epochs_per_variant": 30,
     "updates_per_epoch": 375,
@@ -365,20 +442,58 @@
     "no_early_stop_for_performance": true,
     "no_extra_epochs": true,
     "clipping": false,
-    "EMA": false
+    "EMA": false,
+    "total_planned_updates_both_variants": 22500,
+    "training_presentations_per_variant": 45000,
+    "training_presentations_both_variants": 90000
   },
-  "launch_blockers": [
-    "human choice of experiment objective",
-    "explicit initialization and budget choice; old recipe not inherited",
-    "future launcher must support proto auxiliary full loss, teacher-off config and new run identity; old foundation_train30 runner is v0-specific",
-    "before any later training authorization: bind future execution commit, fully expanded actual config, original step0 hash, resource/storage preflight and all run identity hashes"
+  "confirmation_basis": {
+    "explicitly_confirmed": [
+      "paired scan-on/off controlled comparison",
+      "from-scratch training both groups",
+      "seed2026 both groups",
+      "30 epochs per group",
+      "exact alignment of common initial parameters/buffers",
+      "new independent optimizer/scheduler per group",
+      "identical data order and augmentation streams",
+      "same candidate rules, not enforced equal candidate counts",
+      "fixed update budgets, record actual elapsed time independently",
+      "test316 remains sealed",
+      "freeze protocol only; do not start training"
+    ],
+    "unchanged_recipe_source": "Optimizer/LR/checkpoint values are retained from the concrete prior protocol proposal under user instruction to keep remaining comparison conditions frozen; not inherited from GPU synthetic acceptance.",
+    "authorization_scope": "document freeze only"
+  },
+  "groups": [
+    {
+      "group": "A",
+      "name": "scan_on",
+      "mamba_layers": 1,
+      "epochs": 30,
+      "S": 375,
+      "T": 11250,
+      "W": 375
+    },
+    {
+      "group": "B",
+      "name": "scan_off",
+      "mamba_layers": 0,
+      "epochs": 30,
+      "S": 375,
+      "T": 11250,
+      "W": 375
+    }
   ],
-  "sealed_test_override": "User seal overrides historical module_v3 automatic-test wording; original protocol file remains unchanged",
-  "counts": {
-    "real_image_reads": 0,
-    "teacher_inference": 0,
-    "model_instantiations": 0,
-    "optimizer_steps": 0,
-    "network_changes": 0
+  "future_runtime_identity": {
+    "execution_commit": null,
+    "run_plan_sha256": null,
+    "group_A_step0_sha256": null,
+    "group_B_step0_sha256": null,
+    "common_initial_state_sha256": null,
+    "reason": "not constructed during document-only freeze; must be generated and verified under later authorization"
+  },
+  "planned_configs_sha256": {
+    "A": "18f4500764d90485318ddc7950d9875223ff7c638c106c8a3f054f18e8a4468b",
+    "B": "01c53e586eb1243eeb44cf7ba91c2595f6f373784764c59db92c45c6d6bab887"
   }
 }

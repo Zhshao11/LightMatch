@@ -1,17 +1,23 @@
 {
   "schema": "prototrim_training_protocol_document_delivery.v1",
+  "revision": 2,
   "anchor_commit": "dbad6532d2f6fcc20d462782b1b22ff65d9d0b96",
-  "status": "INVARIANTS_FROZEN_DECISIONS_PENDING_NOT_EXECUTABLE",
+  "status": "PROTOCOL_FROZEN_TRAINING_NOT_AUTHORIZED",
   "files": [
     {
+      "path": "CONFIRMATION.md",
+      "bytes": 2184,
+      "sha256": "b7ce7cd8b6788f51fc2755ae8c3d65d69b47febaec58dbba426d14524ed0c444"
+    },
+    {
       "path": "PROTOCOL_zh.md",
-      "bytes": 11469,
-      "sha256": "6146580f340f94cae820662444399c2ce2c03da6f9ca27234c5998d3b109eb1b"
+      "bytes": 14071,
+      "sha256": "bb4b3a4ae05f63aa11242e9478213df1f0d4c94416a3ed515d957cf8cc203d95"
     },
     {
       "path": "REVIEW.md",
-      "bytes": 1751,
-      "sha256": "17daabeec13145f7540ddc008d3a27243b02bcce0be9b8eb06c6d0953d8a0c9f"
+      "bytes": 2595,
+      "sha256": "f30836b55d7ab508dc717424fa79c6c431cc84a205d3270f96e4c943095582f5"
     },
     {
       "path": "data_metadata_verification.json",
@@ -19,9 +25,24 @@
       "sha256": "7f22c646f2c872e73ea9ccb48b7f5f1a81657f979c387d924bd0d9a3c4229224"
     },
     {
+      "path": "lr_plan_summary.json",
+      "bytes": 680,
+      "sha256": "cd238626f7e37de6cd36c1dc870b88b9463adce9e8c6741972ba1049621ac6e7"
+    },
+    {
+      "path": "planned_group_configs.json",
+      "bytes": 6749,
+      "sha256": "c13978b5755bfe23e70631be5f74353ec083ad9e7332ef31bf3134e155d969c2"
+    },
+    {
       "path": "protocol.json",
-      "bytes": 20765,
-      "sha256": "71cc83c2398099883bdfd1c0332b4949f862ca67ff5dccdcc7dbd8957039c47f"
+      "bytes": 26660,
+      "sha256": "04d99191587589232c31cf284150f4550cc6bf4d6a69484852a0608cd7489145"
+    },
+    {
+      "path": "protocol_lock.json",
+      "bytes": 1560,
+      "sha256": "007b64e62f33787c604f27cd2d8055b92a217527b7ae6f05bcff137ec23f7aa4"
     },
     {
       "path": "server_identity.json",
@@ -30,10 +51,11 @@
     },
     {
       "path": "verification.json",
-      "bytes": 342,
-      "sha256": "29bf72537d7a4070bbe63b4b5590178e4701939528d7cef51b0b994d5d93aa81"
+      "bytes": 664,
+      "sha256": "4ee80d378ec948bfff2139b0ae5bbfde6d7c1c6a1347215bb77218757ef10a21"
     }
   ],
   "execution_authorized": false,
+  "protocol_lock_sha256": "007b64e62f33787c604f27cd2d8055b92a217527b7ae6f05bcff137ec23f7aa4",
   "delivery_commit_resolution": "git log -1 --format=%H -- outputs/prototrim_training_protocol_v1"
 }
